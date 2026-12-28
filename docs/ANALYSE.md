@@ -4,9 +4,9 @@ Stand: 28. Dezember 2026. Nummern in eckigen Klammern verweisen auf [QUELLEN.md]
 
 ## 1. Das Wichtigste
 
-1. **Eine Zertifizierung ohne Projekt ist möglich, aber sie belegt nur Wissen.** IASSC prüft nur per Examen [8]. ASQ verlangt ab Black Belt ein abgeschlossenes Projekt mit unterschriebener Bestätigung [1, 2]. ESSC-D verlangt schon beim Green Belt ein selbständig durchgeführtes Projekt [10].
-2. **Der Master Black Belt lässt sich nicht abkürzen.** Alle geprüften Wege verlangen Praxisjahre, mehrere Projekte oder Coaching. Das Repo kann den Nachweis vorbereiten, aber nicht ersetzen.
-3. **Projekte scheitern vor allem an Führung und Menschen.** Am häufigsten genannt werden fehlende Unterstützung der Leitung, Widerstand gegen Veränderung, schwache Teams, Kommunikation und knappe Ressourcen [13, 14]. Ein Repo, das nur Statistik kann, löst das falsche Problem.
+1. **Eine Zertifizierung ohne Projekt ist möglich, aber sie belegt nur Wissen.** IASSC prüft nur per Examen [8]. ASQ verlangt ab Black Belt ein abgeschlossenes Projekt mit unterschriebener Bestätigung [1, 2]. ESSC-D verlangt schon beim Green Belt ein abgeschlossenes Projekt [9].
+2. **Der Master Black Belt lässt sich nicht abkürzen.** ASQ verlangt 5 Jahre in der Rolle oder 10 Black-Belt-Projekte [7], ESSC-D unter anderem 5 bis zur Zertifizierung gecoachte Projekte [10]. Das Repo kann den Nachweis vorbereiten, aber nicht ersetzen.
+3. **Projekte scheitern vor allem an Führung und Menschen.** An der Spitze stehen Widerstand gegen Veränderung und fehlende Unterstützung der Leitung [14], dazu Kommunikation, Ausbildung und knappe Ressourcen [13]. Ein Repo, das nur Statistik kann, löst das falsche Problem.
 4. **Statistik muss gerechnet und getestet werden.** Ein Sprachmodell darf Kennzahlen nicht schätzen. Jede Zahl kommt aus einem Skript, das gegen Referenzwerte geprüft ist.
 5. **Ein gutes Projektdossier reicht für mehrere Zwecke.** Wer DMAIC sauber dokumentiert, hat das Material für Lenkungsausschuss, Abschlusspräsentation und Zertifizierung bereits beisammen.
 
@@ -77,7 +77,7 @@ Diese Reihenfolge wird im Statistik-Skill erzwungen:
 
 ### 3.3 Sechs Fallen, die der Skill abfangen muss
 
-**Cpk aus kleinen Stichproben.** Ein gemessener Cpk von 1.33 bedeutet bei n = 30 ein 95-%-Intervall von etwa 0.97 bis 1.69. Der Prozess kann also gut oder ungenügend sein. Bei n = 100 sind es 1.13 bis 1.53, bei n = 300 noch 1.22 bis 1.44. *(Eigene Rechnung mit der üblichen Normalnäherung; NIST nennt dafür mindestens 25 Werte [18].)*
+**Cpk aus kleinen Stichproben.** Ein gemessener Cpk von 1.33 bedeutet bei n = 30 ein 95-%-Intervall von etwa 0.97 bis 1.69. Der Prozess kann also gut oder ungenügend sein. Bei n = 100 sind es 1.13 bis 1.53, bei n = 300 noch 1.22 bis 1.44. *(Eigene Rechnung mit der üblichen Normalnäherung; NIST nennt als Faustregel rund 50 unabhängige Werte, damit die Indizes brauchbar sind [18].)*
 
 **Zu wenig Daten für den Nachweis.** Für 80 % Trennschärfe bei α = 5 % braucht es je Gruppe *(eigene Rechnung)*:
 
@@ -105,19 +105,44 @@ Es gibt keine einheitliche, weltweit verbindliche Zertifizierung. ISO 18404:2015
 
 ### 4.1 Anforderungen je Stufe
 
+ASQ-, ESSC-D- und IASSC-Angaben sind an den Originalen geprüft (28. Dezember 2026).
+
 | Stufe | ASQ (international) | ESSC-D (deutschsprachig) | IASSC |
 |---|---|---|---|
-| **White** | Keine Zertifizierung gefunden | Keine Angabe gefunden | Keine Angabe gefunden |
-| **Yellow** | Keine Voraussetzungen; 90 Fragen in 2 h 18 min, davon 80 gewertet [5, 6] | Keine Angabe gefunden | Nicht geprüft |
-| **Green** | 3 Jahre bezahlte Vollzeitarbeit; 100 gewertete Fragen, 4 h, mit Unterlagen [3, 4] | Mind. 8 Trainingstage und ein selbständig durchgeführtes Projekt [10] | Nicht geprüft |
-| **Black** | 2 Projekte mit Bestätigung, **oder** 1 Projekt mit Bestätigung und 3 Jahre Erfahrung; 150 Fragen, 4 h [1, 2] | 20 Trainingstage als Standard, geleitete Projekte werden bewertet [9, 10] | Kein Projekt, keine Voraussetzung; 150 Fragen, 4 h ohne Unterlagen, 70 % [8] |
-| **Master Black** | Gültiger ASQ Black Belt, Portfolioprüfung, danach 110 Fragen und ein praktischer Teil [7]. Portfolio: 5 Jahre in der Rolle **oder** 10 Black-Belt-Projekte (Angabe von 2012, **aktuell prüfen**) | Anerkannter Black Belt, 1–2 Jahre Erfahrung, Coaching von mind. 5 Projekten, Prüfungsausschuss [9] | Keine Angabe gefunden |
+| **Yellow** | Keine Voraussetzungen. 90 Fragen (80 gewertet), 2 h 18 min [5] | Keine Richtlinie | Nicht geprüft |
+| **Green** | 3 Jahre bezahlte Vollzeitarbeit im Fachgebiet, **kein** Projekt. 110 Fragen (100 gewertet), 4 h 18 min. Gilt lebenslang [3] | Mind. 8 Trainingstage, mind. 1 abgeschlossenes Projekt, **6 von 8** Werkzeugkategorien [9] | Nicht geprüft |
+| **Black** | 2 Projekte mit unterschriebener Bestätigung, **oder** 1 Projekt mit Bestätigung und 3 Jahre Erfahrung. 165 Fragen (150 gewertet), 4 h 18 min. Erneuerung alle 3 Jahre [1, 2] | Mind. 18 Trainingstage, mind. 1 abgeschlossenes Projekt, **8 von 10** Werkzeugkategorien, bewertet durch einen Master Black Belt [9] | Keine Voraussetzung, kein Projekt. 150 Fragen, 4 h, ohne Unterlagen, 70 % zum Bestehen [8] |
+| **Master Black** | Gültiger ASQ Black Belt und Portfolio mit 5 Jahren in der Rolle **oder** 10 Black-Belt-Projekten. Danach 110 Fragen und ein praktischer Teil, zusammen 5 h 18 min [7] | Anerkannter Black Belt, mind. 1 Jahr Projekterfahrung als Black Belt, **5 Projekte bis zur Zertifizierung gecoacht**, mind. 1 ganzes Training verantwortlich gehalten, weitere eigene Projekte, etwa dreistündige Prüfung [10] | Keine Angabe gefunden |
 
-**Schweiz:** SAQ führt Green und Black Belt im Zertifizierungsbereich; die Zulassungsbedingungen liessen sich nicht klären [23]. TÜV SÜD Schweiz verlangt für den Master Black Belt 2 Jahre Black-Belt-Erfahrung und 3 abgeschlossene Black-Belt-Projekte, dazu zweimal 5 Trainingstage [24].
+Für den White Belt wurde bei keiner der drei Stellen eine Zertifizierung gefunden. Alle ASQ-Prüfungen erlauben gebundene Unterlagen [4].
 
-### 4.2 Was eine Zertifizierungsarbeit überzeugend macht
+**Six Sigma plus Lean.** ESSC-D führt dafür eigene Richtlinien. Der Black Belt braucht mindestens 20 Trainingstage und zusätzlich zu den 8 von 10 Kategorien **2 von 3 Lean-Kategorien**: Wertstrom, Verschwendung, Ordnung und Sauberkeit [9]. Das ist für unser Vorhaben der passendste Massstab.
 
-Belegt sind diese Erwartungen: ASQ will beim Black Belt den passenden Werkzeugeinsatz, einen Leistungssprung und einen echten finanziellen Nutzen sehen [2]. Die Haufe Akademie verlangt beim Green Belt nach ESSC-D-Kriterien messbare Verbesserung, finanziellen Nutzen, dokumentierte DMAIC-Phasen und eine Präsentation von 20 bis 30 Seiten [25].
+**Die zehn ESSC-D-Kategorien für Black Belts [9]:** DMAIC vollständig durchlaufen, Prozessdarstellung (SIPOC, Flussdiagramm), Ursache-Wirkung, Kennzahlen, Messsystemanalyse, Risikobetrachtung (FMEA), statistische Tests, Versuchsplanung oder Multi-Vari-Studie, Auswertung mehrfaktorieller Versuche, Regel- und Kontrollstrategie. Beim Green Belt entfallen die beiden Versuchskategorien.
+
+**Schweiz:** SAQ führt Green und Black Belt im Zertifizierungsbereich; die Zulassungsbedingungen liessen sich nicht klären [23]. TÜV SÜD Schweiz verlangt laut Suchauszug für den Master Black Belt 2 Jahre Black-Belt-Erfahrung und 3 abgeschlossene Black-Belt-Projekte [24].
+
+### 4.2 Was ASQ prüft
+
+Gewertete Fragen je Themenblock [1, 3, 7]:
+
+| Green Belt (100) | Black Belt (150) | Master Black Belt (100) |
+|---|---|---|
+| Überblick und Organisation 11 | Unternehmensweite Planung 12 | Unternehmensweite Planung 20 |
+| Define 20 | Prozessmanagement und Kennzahlen 12 | Organisatorische Fähigkeiten 20 |
+| Measure 20 | Teamführung 15 | Projektportfolio 15 |
+| Analyze 18 | Define 20 | Schulung 10 |
+| Improve 16 | Measure 25 | Coaching und Mentoring 10 |
+| Control 15 | Analyze 22 | Fortgeschrittene Datenanalyse 25 |
+| | Improve 21, Control 17, DFSS 6 | |
+
+Beim Master Black Belt betreffen also **75 von 100 Fragen Führung, Portfolio, Schulung und Coaching** und nur 25 die Datenanalyse.
+
+### 4.3 Was eine Zertifizierungsarbeit überzeugend macht
+
+**ESSC-D** bewertet zweifach. Der Auftraggeber beurteilt unter anderem, ob messbare Ergebnisse erreicht wurden und ob Wissen geteilt wird. Ein Master Black Belt beurteilt, ob die Werkzeuge fachlich richtig angewendet sind [9].
+
+**ASQ** will beim Black Belt den passenden Werkzeugeinsatz, einen Leistungssprung und einen echten finanziellen Nutzen sehen [2]. Die **Haufe Akademie** verlangt beim Green Belt nach ESSC-D-Kriterien messbare Verbesserung, finanziellen Nutzen, dokumentierte DMAIC-Phasen und eine Präsentation von 20 bis 30 Seiten [25].
 
 Daraus leiten wir die Selbstprüfung ab **(F)**:
 
@@ -128,7 +153,7 @@ Daraus leiten wir die Selbstprüfung ab **(F)**:
 - **Eigenanteil klar:** Was hat die Kandidatin oder der Kandidat selbst getan, was das Team?
 - **Nachhaltigkeit belegt:** Daten nach der Übergabe, nicht nur aus dem Pilot.
 
-### 4.3 Was je Stufe dazukommt (F)
+### 4.4 Was je Stufe dazukommt (F)
 
 | Stufe | Rolle | Zusätzliches Können |
 |---|---|---|
@@ -141,7 +166,21 @@ Der Schritt zum Master Black Belt ist ein Rollenwechsel vom Projektleiter zum Pr
 
 ## 5. Warum Projekte scheitern und was das Repo dagegen tut
 
-Albliwi et al. fanden in 56 Fachartikeln 34 Misserfolgsfaktoren; an der Spitze stehen Führung, Kommunikation, Ausbildung und Ressourcen [13]. Eine Pilotumfrage in der brasilianischen Industrie nennt Widerstand gegen Veränderung, fehlende Unterstützung der Leitung und ungenügende Teams [14]. Die Umfrage ist klein und regional.
+Albliwi et al. fanden in 56 Fachartikeln 34 Misserfolgsfaktoren; an der Spitze stehen Führung, Kommunikation, Ausbildung und Ressourcen [13]. Eine Pilotumfrage unter 42 Fachleuten der brasilianischen Industrie [14] ergab diese Rangfolge der Gründe (Mittelwerte):
+
+| Grund | Wert |
+|---|---|
+| Widerstand gegen Veränderung | 3.27 |
+| Fehlende Unterstützung der Leitung | 3.23 |
+| Ungenügendes Team | 2.92 |
+| Anerkennung, mangelnde Projektüberwachung | je 2.89 |
+| Ungenügende Ausbildung | 2.83 |
+| Teamzusammensetzung | 2.80 |
+| Kommunikation | 2.79 |
+| Falsche Methode oder Werkzeuge | 2.68 |
+| Ausufernder Umfang | 2.56 |
+
+Zwei Einzelbefunde sind für uns wichtig: Zu wenig Zeit für die Datenerfassung (3.21) wiegt schwerer als die falsche Werkzeugwahl. Und 17 % der Befragten meinen, dass mehr als die Hälfte der Projekte in der Control-Phase scheitert, weil Ergebnisse nicht halten. Die Umfrage ist klein, regional und beruht auf Einschätzungen.
 
 | Risiko | Beleg | Gegenmassnahme im Repo |
 |---|---|---|
@@ -150,6 +189,8 @@ Albliwi et al. fanden in 56 Fachartikeln 34 Misserfolgsfaktoren; an der Spitze s
 | Schlechte Kommunikation | [13] | Einseitiger Statusbericht aus dem Projektstand |
 | Zu wenig Ausbildung oder Ressourcen | [13, 14] | Rollen und verfügbare Stunden im Charter; Erklärungen auf der Stufe des Nutzers |
 | Projekt dauert zu lange | [26, 27] | Umfangsprüfung im Charter, Ampel für Termine |
+| Ergebnis hält nicht | [14] | Abschluss erst mit Regelkarte nach der Übergabe und Nachkontrolle |
+| Zu wenig Zeit für Daten | [14] | Erfassungsaufwand im Datenplan beziffern und vom Sponsor freigeben lassen |
 | Falsches Projekt gewählt | (F) | Auswahlraster mit Ausschlusskriterien |
 | Nutzen bleibt behauptet | (F) | Berechnungsweg im Define festlegen, Bestätigung im Control |
 
@@ -174,6 +215,7 @@ Zur Dauer: In einem niederländischen Bauunternehmen dauerten 62 Projekte im Sch
 
 ## 7. Grenzen dieser Analyse
 
-- Die Websites von ASQ, ESSC-D, ISO, NIST, TÜV und mehreren Universitäten waren aus der Arbeitsumgebung gesperrt. Die Angaben stammen aus Suchauszügen dieser Seiten und sind vor einer Anmeldung oder Zahlung beim Anbieter zu bestätigen.
+- Im Original geprüft sind ASQ, ESSC-D, IASSC, NIST und die Pilotumfrage [14]. ISO, TÜV SÜD und die ASQ-FAQ zu Projekten lehnten automatische Abrufe ab. Diese und die übrigen mit **S** oder **D** markierten Quellen lagen nur als Auszug vor.
+- Vor einer Anmeldung sind die Bedingungen beim Anbieter nochmals zu prüfen.
 - Gebühren sind bewusst nicht als Planungsgrösse aufgeführt.
 - Zum konkreten Nutzen einzelner Zertifikate auf dem Schweizer Arbeitsmarkt wurde nicht recherchiert.

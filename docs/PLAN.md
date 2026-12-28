@@ -17,7 +17,7 @@ Das Repo soll drei Dinge leisten:
 | Entscheid | Begründung |
 |---|---|
 | ASQ Body of Knowledge als inhaltliches Gerüst | öffentlich, detailliert, deckt alle vier Stufen ab |
-| ESSC-D als Massstab für Projektarbeiten | deutschsprachig, verlangt Praxis ab Green Belt |
+| ESSC-D «Six Sigma plus Lean» als Massstab für Projektarbeiten | deutschsprachig, frei zugänglich, klare Kriterien: 8 von 10 Werkzeugkategorien plus 2 von 3 Lean-Kategorien |
 | Statistik in Python, getestet | nachprüfbar, kostenlos, kein Raten durch das Modell |
 | Ein Projektstand als Datei, alles andere daraus erzeugt | Zahlen in Bericht und Folien können nicht auseinanderlaufen |
 | Sprache Deutsch, Fachbegriffe auch englisch | Arbeit im Betrieb deutsch, ASQ- und IASSC-Unterlagen englisch |
@@ -79,13 +79,13 @@ Zuerst entsteht ein schmaler, vollständiger Weg durch ein ganzes Projekt, danac
 
 | Etappe | Inhalt | Fertig, wenn |
 |---|---|---|
-| **0 Fundament** | Struktur, `projekt.yaml`, automatische Tests, offene Quellen im Original prüfen | Testlauf ist grün; Zertifizierungstabelle ist bestätigt oder korrigiert |
+| **0 Fundament** | Struktur, `projekt.yaml`, automatische Tests, offene Quellen im Original prüfen | Testlauf ist grün; die restlichen Angaben zu SAQ und TÜV sind geklärt |
 | **1 Statistik** | Regelkarten, Fähigkeit, MSA, Tests, Fallzahl, Regression; Skills 9 und 11 | Ergebnisse stimmen mit NIST-Referenzdaten und veröffentlichten Beispielen überein |
 | **2 Durchstich DMAIC** | Skills 1, 3–7 und 10 | Übungsprojekt läuft von Charter bis Abschluss; der Prüfer findet absichtlich eingebaute Fehler |
 | **3 Präsentation** | Skill 12 mit vier Formaten | Folien haben Aussagetitel, bearbeitbare Diagramme, und alle Zahlen stimmen mit dem Projektstand überein |
-| **4 Zertifizierung** | Skill 13: Yellow, Green, Black | Themen des Body of Knowledge vollständig zugeordnet; Dossierprüfung am Übungsprojekt erprobt |
+| **4 Zertifizierung** | Skill 13: Yellow, Green, Black; Versuchsplanung (DoE) in Skill 6 und 9, weil sie zwei der zehn ESSC-D-Kategorien betrifft | Themen des Body of Knowledge vollständig zugeordnet; Dossierprüfung nach ESSC-D-Kategorien am Übungsprojekt erprobt |
 | **5 Echtes Projekt** | Pilot mit einem realen Vorhaben, Skills 2 und 8 | Define-Gate mit echtem Sponsor durchgeführt; Rückmeldungen eingearbeitet |
-| **6 Master Black Belt** | Skills 14 und 15, DoE-Vertiefung | Portfolio aus mehreren Projekten und Coachingnachweise auswertbar |
+| **6 Master Black Belt** | Skills 14 und 15 | Portfolio aus mehreren Projekten und Coachingnachweise auswertbar |
 
 Etappe 5 kann mit der Projektauswahl schon nach Etappe 2 beginnen. Das ist sinnvoll, weil ein echtes Projekt Monate dauert und den Takt vorgibt.
 
@@ -94,9 +94,9 @@ Etappe 5 kann mit der Projektauswahl schon nach Etappe 2 beginnen. Das ist sinnv
 | Schritt | Nachweis | Hilfe aus dem Repo |
 |---|---|---|
 | 1 Yellow (optional) | Prüfung | Lernplan, Übungsfragen |
-| 2 Green | ein eigenes Projekt, je nach Weg Trainingstage oder Berufsjahre | ganzer DMAIC-Weg, Dossier |
-| 3 Black | ein bis zwei bereichsübergreifende Projekte und Prüfung | vertiefte Statistik, DoE, Gate-Reviews |
-| 4 Erfahrung | mehrere Projekte, Coaching von Green Belts | Portfolio und Coachingprotokolle **ab dem ersten Projekt** |
+| 2 Green | ESSC-D: Training und ein Projekt. ASQ: 3 Berufsjahre und Prüfung | ganzer DMAIC-Weg, Dossier |
+| 3 Black | ESSC-D: Training und mind. ein Projekt. ASQ: ein Projekt plus 3 Jahre, oder zwei Projekte, und Prüfung | vertiefte Statistik, DoE, Gate-Reviews |
+| 4 Erfahrung | weitere Projekte, 5 gecoachte Projekte, ein selbst geleitetes Training | Portfolio und Coachingprotokolle **ab dem ersten Projekt** |
 | 5 Master Black | Portfolio und Prüfung oder Prüfungsausschuss | Portfoliobericht, Prüfungsvorbereitung |
 
 Wer schon Projekte abgeschlossen hat, sollte sie zuerst sichten. ASQ kann auch ältere Projekte anerkennen, wenn Six-Sigma-Methoden eingesetzt wurden [2].
@@ -112,6 +112,6 @@ Wer schon Projekte abgeschlossen hat, sollte sie zuerst sichten. ASQ kann auch �
 
 ## 9. Offene Entscheide
 
-1. **Heutige Stufe und Zielzertifizierer?** Vorschlag: ESSC-D- oder SAQ-Weg für Green und Black, ASQ als internationaler Weg bis Master Black Belt.
+1. **Heutige Stufe und Zielzertifizierer?** Vorschlag: ESSC-D «Six Sigma plus Lean» für Green und Black, weil dort das Projekt zählt. ASQ zusätzlich, falls ein internationaler Nachweis wichtig ist.
 2. **Gibt es ein reales Projekt für den Pilot?** Ideal sind ein messbares Problem, ein erreichbarer Sponsor und vorhandene Daten.
 3. **Repo privat oder öffentlich?** Vorschlag: Werkzeuge können öffentlich bleiben, echte Projekte in ein privates Repo.
