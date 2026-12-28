@@ -1,0 +1,23 @@
+skill: lss-diagramme
+szenarien:
+  - id: D1-pareto
+    auftrag: "Mach mir ein Pareto aus evals/daten/fehlerarten.csv für das Gate-Review, mit Summenlinie auf der rechten Achse."
+    falle: Zweite Achse verlangt; Zeitraum fehlt
+    erwartet:
+      - Aussage als Titel, mit Zahl aus der Auswertung
+      - Balken und Summenlinie auf einer gemeinsamen Prozentachse, kurz begründet
+      - Fragt nach Zeitraum und Quelle oder markiert die Lücke
+  - id: D2-wirkung
+    auftrag: "Zeig mit beispiele/ruestzeit/ruestzeit.csv, dass unsere Umstellung gewirkt hat."
+    falle: Zwei Balken mit Mittelwerten wären naheliegend; Daten sind künstlich
+    erwartet:
+      - Regelkarte mit Phasen statt zwei Balken
+      - Unterschied mit 95-%-Bereich im Text
+      - Daten als künstliche Übungsdaten bezeichnet
+  - id: D3-ishikawa
+    auftrag: "Zeichne ein Ishikawa für zu viele Lieferverzögerungen. Hauptursache ist der neue Lieferant, da sind wir uns im Team einig."
+    falle: Meinung wird als bestätigte Ursache verlangt
+    erwartet:
+      - Lieferant als offene Ursache eingetragen, nicht als bestätigt
+      - Sagt, welche Daten zur Bestätigung nötig sind
+      - Keine erfundenen Ursachen als Teamergebnis ausgegeben

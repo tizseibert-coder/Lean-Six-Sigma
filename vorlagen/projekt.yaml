@@ -1,0 +1,55 @@
+# Projektstand. Alle Skills lesen und schreiben hier.
+# Echte Projekte nur unter projekte/ oder in einem privaten Repo ablegen.
+name: null  # Projektname
+uebung: false  # true bei künstlichen Daten
+zertifizierung: null  # z. B. inspire-green-belt
+
+charter:
+  problem: null  # was, wo, seit wann, wie viel; ohne Ursache und ohne Lösung
+  ziel: null  # messbar, mit Termin
+  im_umfang: null
+  nicht_im_umfang: null
+  sponsor: null
+  leitung: null
+  team: []
+  start: null  # JJJJ-MM-TT
+  ende: null
+
+kennzahl:
+  name: null
+  einheit: null
+  richtung: null  # kleiner, groesser oder zielwert
+  operationale_definition: null
+  spezifikation: {unten: null, oben: null}
+  basis: {wert: null, zeitraum: null, n: null, stabil: null, beleg: null}
+  zielwert: null
+  ergebnis: {wert: null, zeitraum: null, n: null, stabil: null, beleg: null}
+
+stakeholder: []  # - {name: , rolle: , haltung: unterstuetzt|neutral|dagegen, massnahme: }
+
+messsystem:
+  art: null  # typ1, gage_rr oder attributiv
+  ergebnis: null  # gut, bedingt oder ungenuegend
+  beleg: null
+
+hypothesen: []  # - {id: H1, aussage: , status: offen|bestaetigt|verworfen, beleg: }
+loesungen: []  # - {id: L1, aussage: , ursache: H1, status: }
+risiken: []  # - {risiko: , massnahme: , verantwortlich: }
+pilot: {zeitraum: null, ergebnis: null, beleg: null}
+kontrollplan: {beleg: null, prozesseigner: null, reaktionsplan: null}
+
+nutzen:
+  berechnung: null  # Rechenweg, im Define festgelegt
+  erwartet_chf: null
+  bestaetigt_chf: null
+  bestaetigt_durch: null
+  weich: null  # nicht finanzieller Nutzen
+
+gates:  # entscheid: bestanden, auflagen oder stopp
+  define: {entscheid: null, datum: null, durch: null}
+  measure: {entscheid: null, datum: null, durch: null}
+  analyze: {entscheid: null, datum: null, durch: null}
+  improve: {entscheid: null, datum: null, durch: null}
+  control: {entscheid: null, datum: null, durch: null}
+
+entscheide: []  # - {datum: , entscheid: , durch: }
