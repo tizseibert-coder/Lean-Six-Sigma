@@ -1,6 +1,6 @@
 # Plan: Lean-Six-Sigma-Repo
 
-Stand: 29. Dezember 2026. Etappe 0 und 1 sind gebaut, siehe Abschnitt 6. Grundlage: [ANALYSE.md](ANALYSE.md).
+Stand: 29. Dezember 2026. Gebaut sind Etappe 0, 1 und die Skills und Agents der Etappen 2a bis 2c, siehe Abschnitt 6. Grundlage: [ANALYSE.md](ANALYSE.md).
 
 ## 1. Ziel
 
@@ -28,6 +28,7 @@ Das Repo soll drei Dinge leisten:
 
 ```
 .claude/skills/        die Skills (Abschnitt 4)
+.claude/agents/        die Agents (Abschnitt 4)
 lss/                   Python-Paket: Statistik, Diagramme, Projektstand
 tests/                 Prüfung gegen Referenzwerte
 vorlagen/              Charter, Datenplan, FMEA, Kontrollplan, A3, PowerPoint
@@ -59,6 +60,17 @@ Jedes Projekt hat eine Datei `projekt.yaml` mit Charter, Zielgrösse, Hypothesen
 | 14 | `lss-programm` | Portfolio, Coaching, Schulung, Reifegrad (Stufe MBB) | Portfolio-Übersicht, Coachingprotokoll |
 | 15 | `lss-dfss` | DMADV, QFD, Toleranzen | Designnachweis |
 
+### Agents
+
+Skills geben die Anleitung im laufenden Gespräch. Agents arbeiten in einem eigenen Kontext und sehen das Gespräch nicht. Sie lohnen sich dort, wo ein unabhängiger Blick zählt oder viel Rohausgabe anfällt. Für die einzelnen DMAIC-Phasen gibt es bewusst keine Agents, weil dort laufend nachgefragt werden muss.
+
+| Agent | Aufgabe | Darf Dateien schreiben |
+|---|---|---|
+| `lss-gate-pruefer` | Belege öffnen, Zahlen nachrechnen, Empfehlung zum Gate | nein |
+| `lss-statistiker` | Dateien auswerten, kurze Antwort mit Diagramm | ja, nur Auswertungen |
+| `lss-sponsor` | Nutzen, Aufwand und Folien aus Sicht der Geschäftsleitung | nein |
+| `lss-pruefungsexperte` | Fachfragen zur Projektabnahme stellen, Antworten bewerten | nein |
+
 **Bauregeln** nach der Anleitung von Anthropic [30]: `SKILL.md` unter 500 Zeilen, Beschreibung in der dritten Person, Details in direkt verlinkten Dateien, Rechnen über Skripte und mindestens drei Prüfszenarien je Skill, die **vor** dem ausführlichen Text entstehen.
 
 **Feste Schranken in allen Skills:**
@@ -82,9 +94,9 @@ Zuerst entsteht ein schmaler, vollständiger Weg durch ein ganzes Projekt, danac
 |---|---|---|
 | **0 Fundament** – gebaut | Struktur, `projekt.yaml`, automatische Tests | Testlauf ist grün. Offen: Angaben zu SAQ und TÜV; für den Weg über inspire nicht nötig |
 | **1 Statistik** – gebaut | Regelkarten, Fähigkeit, MSA, Tests, Fallzahl, Regression; Skills 9 und 11 | Ergebnisse stimmen mit NIST-Referenzdaten, Handrechnungen und Simulationen überein. Offen: Prüfläufe der Skills in frischen Sitzungen |
-| **2a Projektstart** – als Nächstes | Skills 1, 2, 3 und 10 | Define-Gate des echten Projekts mit dem Sponsor durchgeführt; der Prüfer findet absichtlich eingebaute Fehler im Übungsprojekt |
-| **2b Messen und Analysieren** | Skills 4, 5 und 8 (Lean) | Übungsprojekt bis zur bestätigten Ursache durchgerechnet; Wertstrom gezeichnet |
-| **2c Verbessern und Steuern** | Skills 6 und 7 | Übungsprojekt läuft von Charter bis Abschluss |
+| **2a Projektstart** – gebaut | Skills 1, 2, 3 und 10, vier Agents | Offen: Define-Gate des echten Projekts mit dem Sponsor durchgeführt; der Prüfer findet absichtlich eingebaute Fehler im Übungsprojekt |
+| **2b Messen und Analysieren** – gebaut | Skills 4, 5 und 8 (Lean) | Offen: Übungsprojekt bis zur bestätigten Ursache. Wertstrom wird gerechnet und gezeichnet |
+| **2c Verbessern und Steuern** – gebaut | Skills 6 und 7 | Offen: ein Übungsprojekt, das von Charter bis Abschluss durchläuft |
 | **3 Präsentation** | Skill 12 mit vier Formaten | Folien haben Aussagetitel, bearbeitbare Diagramme, und alle Zahlen stimmen mit dem Projektstand überein |
 | **4 Zertifizierung** | Skill 13: Green Belt zuerst (Multiple Choice und Projektabnahme), dann Black Belt mit Versuchsplanung (DoE) | Kursthemen vollständig zugeordnet; Dossierprüfung nach ESSC-D-Kategorien am Übungsprojekt |
 | **5 Master Black Belt** | Skills 14 und 15 | Portfolio aus mehreren Projekten und Coachingnachweise auswertbar |

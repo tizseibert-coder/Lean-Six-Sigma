@@ -2,7 +2,7 @@
 
 Skills, Vorlagen und geprüfte Statistik-Skripte für Claude Code, um Lean-Six-Sigma-Projekte auszuwählen, zu führen, zu präsentieren und für die Zertifizierung vom Yellow Belt bis zum Master Black Belt zu dokumentieren.
 
-**Stand:** Fundament, geprüfte Statistik und die ersten zwei von 15 Skills (`lss-statistik`, `lss-diagramme`) sind gebaut. Prüfläufe der Skills in frischen Sitzungen stehen noch aus.
+**Stand:** Elf von 15 Skills und vier Agents sind gebaut und decken den ganzen DMAIC-Weg samt Lean und Gate-Prüfung ab. Es fehlen Präsentation, Zertifizierung, Programmführung und Design for Six Sigma. Testergebnisse: [Prüfszenarien](evals/README.md).
 
 ## Loslegen
 
@@ -13,7 +13,29 @@ python -m lss --help
 python -m lss projekt neu projekte/mein-projekt --name "Mein Projekt"
 ```
 
-Danach Claude Code in diesem Ordner öffnen und in eigenen Worten fragen, zum Beispiel: «Ist dieser Prozess stabil?»
+Danach Claude Code in diesem Ordner öffnen und in eigenen Worten fragen, zum Beispiel:
+
+- «Hilf mir, mein Green-Belt-Projekt zu starten.»
+- «Ist dieser Prozess stabil?» mit einer CSV- oder Excel-Datei
+- «Lass den Gate-Prüfer meine Analyze-Phase prüfen.»
+
+## Skills und Agents
+
+| Wofür | Skill |
+|---|---|
+| Einstieg, Stand, nächster Schritt | `lss-projekt` |
+| Idee auswählen | `lss-auswahl` |
+| DMAIC | `lss-define`, `lss-measure`, `lss-analyze`, `lss-improve`, `lss-control` |
+| Wertstrom, SMED, 5S, Kanban | `lss-lean` |
+| Rechnen und zeichnen | `lss-statistik`, `lss-diagramme` |
+| Phase prüfen | `lss-gate-review` |
+
+| Unabhängiger Blick | Agent |
+|---|---|
+| Strenger Gate-Prüfer | `lss-gate-pruefer` |
+| Datenauswertung im Hintergrund | `lss-statistiker` |
+| Sponsor und Finanzen | `lss-sponsor` |
+| Fragen zur Projektabnahme | `lss-pruefungsexperte` |
 
 ## Inhalt
 
