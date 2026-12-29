@@ -44,13 +44,21 @@ Lernziele in eigenen Worten, geordnet wie `python -m lss lernen themen`. Grundla
 
 ## Minitab und dieses Repo
 
-Lernt der Kurs mit Minitab, die Auswertung dort selbst durchführen und mit dem Repo gegenprüfen. Menüpfade der deutschen Version 17, soweit in der Anleitung des Herstellers belegt:
+Lernt der Kurs mit Minitab, die Auswertung dort selbst durchführen und mit dem Repo gegenprüfen. Menüpfade nach der deutschen Online-Hilfe von Minitab (`docs/QUELLEN.md` [35]). Sie gilt für die aktuelle Version; in älteren wie 17 können Namen leicht abweichen.
 
-| Aufgabe | Minitab | Repo |
+| Aufgabe | Minitab, alles unter «Statistik» | `python -m lss …` |
 |---|---|---|
-| Kennzahlen | Statistik > Statistische Standardverfahren > Deskriptive Statistik anzeigen | `python -m lss ansehen` |
-| Karte für Gruppen | Statistik > Regelkarten > Regelkarten für Variablen (Teilgruppen) > X-quer/S | `python -m lss regelkarte` |
-| Fähigkeit | Statistik > Qualitätswerkzeuge > Prozessfähigkeitsanalyse > Normal | `python -m lss faehigkeit` |
-| Mehr als zwei Mittelwerte | Statistik > Varianzanalyse (ANOVA) > Einfache ANOVA | `python -m lss vergleich` |
+| Einzelwertkarte | Regelkarten > Regelkarten für Variablen (Einzelwerte) > I/MR | `regelkarte` |
+| Karte für Gruppen | Regelkarten > Regelkarten für Variablen (Teilgruppen) > X-quer/R | `regelkarte` |
+| Prozessfähigkeit | Qualitätswerkzeuge > Prozessfähigkeitsanalyse > Normal | `faehigkeit` |
+| Messsystem, gemessen | Qualitätswerkzeuge > Messsystemanalyse (MSA) > Messsystemanalyse (gekreuzt) | `gage` |
+| Messsystem, Urteil gut/schlecht | Qualitätswerkzeuge > Prüferübereinstimmung bei attributiven Daten | `attributiv` |
+| Pareto | Qualitätswerkzeuge > Pareto-Diagramm | `pareto` |
+| Mittelwert gegen Sollwert | Statistische Standardverfahren > t-Test, 1 Stichprobe | `sollwert` |
+| Zwei Mittelwerte | Statistische Standardverfahren > t-Test, 2 Stichproben | `vergleich` |
+| Vorher/nachher am selben Teil | Statistische Standardverfahren > t-Test, verbundene Stichproben | `gepaart` |
+| Mehr als zwei Mittelwerte | Varianzanalyse (ANOVA) > Einfache ANOVA | `vergleich` |
+| Zwei Kategorien | Tabellen > Chi-Quadrat-Test auf Assoziation | `zusammenhang` |
+| Gerade anpassen | Regression > Darstellung der Anpassungslinie | `regression` |
 
 Andere Pfade in Minitab nachsehen, nicht aus dem Gedächtnis angeben. Kleine Abweichungen zwischen den Programmen kommen oft von der Schätzmethode für σ.

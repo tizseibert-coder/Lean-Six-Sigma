@@ -206,6 +206,9 @@ def main(argv=None) -> int:
     q.add_argument("--wert", required=True)
     q.add_argument("--gruppe", required=True)
     q.add_argument("--einheit", default="")
+    q = neu("sollwert", "Mittelwert mit einem festen Sollwert vergleichen")
+    q.add_argument("--wert", required=True)
+    q.add_argument("--soll", type=float, required=True)
     q = neu("gepaart", "Vorher/nachher an denselben Teilen")
     q.add_argument("--vorher", required=True)
     q.add_argument("--nachher", required=True)
@@ -338,6 +341,8 @@ def _lauf(a) -> int:
         n = list(g)
         ausgabe(hypothesen.zwei_gruppen(g[n[0]], g[n[1]], n[0], n[1]) if len(g) == 2 else hypothesen.mehrere_gruppen(g), a.json)
         _bild(a, lambda d: d.boxplot(g, a.titel, a.untertitel, a.einheit))
+    elif b == "sollwert":
+        ausgabe(hypothesen.sollwert(_wert(lade(a.datei), a.wert), a.soll, a.wert), a.json)
     elif b == "gepaart":
         df = lade(a.datei)
         ausgabe(hypothesen.gepaart(_wert(df, a.vorher), _wert(df, a.nachher)), a.json)

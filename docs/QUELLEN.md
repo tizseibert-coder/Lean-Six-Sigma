@@ -59,3 +59,9 @@ Abgerufen am 28. Dezember 2026.
 | 29 | ISO, [ISO 24896:2026](https://www.iso.org/standard/88366.html); IBCS, [Standards 2.0](https://ibcs.com/standards/) | S |
 | 30 | Anthropic, [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) | O |
 | 31 | Vorhandener öffentlicher Skill als Vergleich: [Lean Six Sigma Consultant](https://takusaotome.github.io/claude-skills-library/en/skills/finance/lean-six-sigma-consultant/) | S, Code nicht geprüft |
+
+## Software
+
+| Nr. | Quelle | Stand |
+|---|---|---|
+| 35 | Minitab, [Hilfe und Anleitungen auf Deutsch](https://support.minitab.com/de-de/minitab/help-and-how-to/), je Verfahren der Abschnitt «Wo finde ich diese Analyse?» | O |

@@ -31,6 +31,7 @@ Inhalt: [Datentyp](#datentyp) · [Regelkarte](#regelkarte) · [Gruppen vergleich
 | Lage | Verfahren im Programm |
 |---|---|
 | 2 unabhängige Gruppen | Welch-t-Test, dazu Rangtest als Gegenprobe |
+| 1 Gruppe gegen einen Sollwert | t-Test für eine Stichprobe |
 | 2 Messungen am selben Teil | gepaarter t-Test |
 | 3 und mehr Gruppen | ANOVA mit Tukey; bei ungleicher Streuung Welch-ANOVA mit Holm |
 | 2 Anteile | 2-Anteile-Test, bei wenigen Ereignissen Fisher |

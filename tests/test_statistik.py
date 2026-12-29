@@ -226,6 +226,17 @@ def test_tukey_richtung():
     assert p["paar"] == "b − a" and p["differenz"] == approx(4) and p["bereich"][0] < 4 < p["bereich"][1]
 
 
+def test_sollwert_handrechnung():
+    """Mittelwert 12, s = Wurzel(10/4), t = 2 / (s / Wurzel(5)) = 2.828; Tabellenwert t(4; 0.975) = 2.776."""
+    x = [10, 12, 11, 13, 14]
+    r = h.sollwert(x, 10)
+    assert r["t"] == approx(2.8284, abs=1e-4) and r["p"] == approx(0.0474, abs=1e-4)
+    assert r["mittelwert_95"] == (approx(12 - 2.776 * 0.70711, abs=1e-3), approx(12 + 2.776 * 0.70711, abs=1e-3))
+    assert "Keine Abweichung" in h.sollwert(x, 12)["aussage"]
+    with pytest.raises(DatenFehler):
+        h.sollwert([5, 5, 5], 4)
+
+
 def test_gepaart_und_richtung():
     r = h.gepaart([10, 12, 11, 13, 12], [8, 9, 10, 10, 11])
     assert r["differenz"] == approx(-2.0) and r["differenz_95"][1] < 0

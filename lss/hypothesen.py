@@ -54,6 +54,20 @@ def zwei_gruppen(a, b, name_a="A", name_b="B", alpha=0.05) -> dict:
             "effekt_g": float(g), "rangtest_p": float(mw.pvalue), "streuung_p": float(lev.pvalue), "aussage": aussage, "warnungen": warn}
 
 
+def sollwert(werte, soll: float, name="Wert", alpha=0.05) -> dict:
+    """Mittelwert einer Stichprobe mit einem festen Sollwert vergleichen."""
+    x = reihe(werte, name, 3)
+    if x.std() == 0:
+        raise DatenFehler("Alle Werte sind gleich; Test nicht möglich.")
+    r = stats.ttest_1samp(x, soll)
+    ci = r.confidence_interval(1 - alpha)
+    text = "Abweichung vom Sollwert nachgewiesen." if r.pvalue < alpha else "Keine Abweichung nachgewiesen; dass der Sollwert genau erreicht ist, zeigt der Test nicht."
+    return {"verfahren": "t-Test für eine Stichprobe", "n": len(x), "mittelwert": float(x.mean()), "s": float(x.std(ddof=1)), "sollwert": float(soll),
+            "mittelwert_95": (float(ci.low), float(ci.high)), "t": float(r.statistic), "p": float(r.pvalue),
+            "aussage": f"Mittelwert {x.mean():.4g} (95 %: {ci.low:.4g} bis {ci.high:.4g}), Sollwert {soll:g}, {_p(r.pvalue)}. {text}",
+            "warnungen": _form(x, name) + ["Der Test betrifft den Mittelwert. Ob einzelne Teile in der Toleranz liegen, zeigt die Prozessfähigkeit."]}
+
+
 def gepaart(vorher, nachher, alpha=0.05) -> dict:
     """Vorher/nachher an denselben Teilen oder Personen."""
     v, n = reihe(vorher, "vorher", 3), reihe(nachher, "nachher", 3)

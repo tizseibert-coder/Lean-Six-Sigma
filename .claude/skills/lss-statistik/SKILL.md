@@ -34,6 +34,7 @@ Im Hauptordner des Repos ausführen. Fehlt das Paket: `pip install -e .`
 | … ein Referenzteil | `typ1 D --wert W --referenz R --toleranz X` |
 | … gut/schlecht-Urteile | `attributiv D --teil T --pruefer P --urteil U --referenz R` |
 | Unterscheiden sich 2 oder mehr Gruppen? | `vergleich D --wert W --gruppe G` |
+| Mittelwert gegen festen Sollwert? | `sollwert D --wert W --soll S` |
 | Vorher/nachher an denselben Teilen? | `gepaart D --vorher V --nachher N` |
 | Unterscheiden sich zwei Fehleranteile? | `anteile --k1 --n1 --k2 --n2` |
 | Hängen zwei Kategorien zusammen? | `zusammenhang D --zeile A --spalte B` |
