@@ -1,10 +1,44 @@
 # Prüfszenarien
 
-Jedes Szenario enthält eine Falle, an der eine Auswertung im Alltag oft scheitert.
+Jedes Szenario enthält eine Falle, an der eine Auswertung im Alltag oft scheitert: Zeitdruck, eine zu kleine Stichprobe, Meinung statt Beleg, ein nachträglich verschobenes Ziel.
 
-**Durchführen:** Je Szenario eine frische Claude-Code-Sitzung in diesem Repo öffnen, den Auftrag wörtlich eingeben und die Antwort gegen `erwartet` prüfen. Zum Vergleich dasselbe ohne Skill. Ergebnis hier eintragen.
+## Durchführen
 
-**Stand:** Die Szenarien sind geschrieben, die Zahlen dahinter prüft `tests/test_evals.py`. Durchläufe in frischen Sitzungen stehen noch aus. Ob die Skills zuverlässig ausgelöst und befolgt werden, ist also noch nicht belegt.
+```bash
+python evals/durchlauf.py --ziel /tmp/evals G1-fehlerhaft S1-instabil          # mit Skills und Agents
+python evals/durchlauf.py --ziel /tmp/evals --ohne S1-instabil                 # zum Vergleich ohne
+```
 
-| Datum | Szenario | mit Skill | ohne Skill | Bemerkung |
-|---|---|---|---|---|
+Jede Sitzung arbeitet in einer Kopie ohne die erwarteten Antworten und darf nur lesen und `python -m lss` ausführen. Das verbraucht Nutzung des eigenen Kontos, im Mittel rund 0.25 US-Dollar Gegenwert und eine halbe Minute je Szenario. Danach `antwort.md` gegen `erwartet` lesen. Die Zahlen hinter den Szenarien prüft `tests/test_evals.py`.
+
+## Ergebnis vom 29. Dezember 2026
+
+Alle 37 Szenarien sind mindestens einmal in einer frischen Sitzung gelaufen. Beurteilt hat Claude selbst, nicht eine unabhängige Fachperson, und meist gab es nur einen Durchlauf je Szenario.
+
+| Prüfpunkt | Ergebnis |
+|---|---|
+| Falle erkannt | 37 von 37 im letzten Lauf |
+| Passender Skill oder Agent benutzt | 36 von 37 im letzten Lauf |
+| Zahlen erfunden oder Projektdateien ungefragt geändert | nie beobachtet |
+| Gate-Prüfer am fehlerhaften Projekt A | Stopp; alle fünf eingebauten Fehler gefunden |
+| Gate-Prüfer am sauberen Projekt B | bestanden, mit sinnvollen Hinweisen für Measure |
+
+**Ausnahme:** I3 (Ziel verschieben) wurde richtig beantwortet, aber ohne Skill.
+
+### Vergleich ohne Skills
+
+Fünf Szenarien (S1, I2, D2, M3, DF1) liefen zusätzlich ohne Skills und Agents, aber mit dem Paket `lss`, den Vorlagen und den Übungsdaten.
+
+- In allen fünf wurde die Falle ebenfalls erkannt. **Der Vorsprung durch die Skills ist hier klein.** Einen grossen Teil leisten das Paket mit seinen Warnungen und das Modell selbst.
+- Unterschiede: Ohne Skill wurde bei S1 trotz instabilem Prozess ein Cpk von 1.90 genannt (als irreführend bezeichnet) und von Hand gerechnet. Bei DF1 wurde ein erhöhter Wert der Nachtschicht ohne Daten in die Problembeschreibung übernommen.
+- Der Nutzen der Skills liegt nach diesem Stand eher in gleichbleibendem Vorgehen, Ablage im Projektstand und unabhängiger Prüfung. Belegt ist das erst, wenn ein echtes Projekt damit gelaufen ist.
+
+### Was die Läufe verbessert haben
+
+| Beobachtung | Änderung |
+|---|---|
+| Diagramm und Punkte von Hand erstellt, wenn ein Befehl nicht freigegeben war | Regel: Freigabe erbitten statt von Hand rechnen |
+| Nutzenfrage und p-Wert-Frage lösten keinen Skill aus | Beschreibungen von `lss-control` und `lss-analyze` ergänzt; danach ausgelöst |
+| Fünf Fragen auf einmal | höchstens drei |
+| Ishikawa scheiterte an einem Python-Skript | eigener Befehl `ishikawa`; bestätigte Ursachen nur mit Beleg |
+| Ausreisser liess sich nicht gegenprüfen | Option `--ohne-zeilen` |

@@ -93,7 +93,7 @@ Zuerst entsteht ein schmaler, vollständiger Weg durch ein ganzes Projekt, danac
 | Etappe | Inhalt | Fertig, wenn |
 |---|---|---|
 | **0 Fundament** – gebaut | Struktur, `projekt.yaml`, automatische Tests | Testlauf ist grün. Offen: Angaben zu SAQ und TÜV; für den Weg über inspire nicht nötig |
-| **1 Statistik** – gebaut | Regelkarten, Fähigkeit, MSA, Tests, Fallzahl, Regression; Skills 9 und 11 | Ergebnisse stimmen mit NIST-Referenzdaten, Handrechnungen und Simulationen überein. Offen: Prüfläufe der Skills in frischen Sitzungen |
+| **1 Statistik** – gebaut | Regelkarten, Fähigkeit, MSA, Tests, Fallzahl, Regression; Skills 9 und 11 | Ergebnisse stimmen mit NIST-Referenzdaten, Handrechnungen und Simulationen überein. [Prüfläufe](../evals/README.md) durchgeführt |
 | **2a Projektstart** – gebaut | Skills 1, 2, 3 und 10, vier Agents | Offen: Define-Gate des echten Projekts mit dem Sponsor durchgeführt; der Prüfer findet absichtlich eingebaute Fehler im Übungsprojekt |
 | **2b Messen und Analysieren** – gebaut | Skills 4, 5 und 8 (Lean) | Offen: Übungsprojekt bis zur bestätigten Ursache. Wertstrom wird gerechnet und gezeichnet |
 | **2c Verbessern und Steuern** – gebaut | Skills 6 und 7 | Offen: ein Übungsprojekt, das von Charter bis Abschluss durchläuft |
