@@ -23,7 +23,6 @@ Du brauchst Python ab Version 3.10 und Claude Code.
 ```bash
 git clone https://github.com/tizseibert-coder/Lean-Six-Sigma.git
 cd Lean-Six-Sigma
-git checkout claude/gracious-wright-75spgm   # nur nötig, bis dieser Stand in main ist
 pip install -e .
 python -m lss --help
 ```
