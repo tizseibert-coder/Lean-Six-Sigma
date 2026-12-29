@@ -68,7 +68,7 @@ def test_messsystem(datei, wert):
 
 def test_folien_ohne_maengel(tmp_path):
     r = folien.baue(R / "praesentationen" / "zertifizierung.yaml", tmp_path / "x.pptx")
-    assert r["maengel"] == [] and r["folien"] == 27
+    assert r["maengel"] == [] and r["folien"] == 36
     p = Presentation(tmp_path / "x.pptx")
     assert all(s.has_notes_slide and s.notes_slide.notes_text_frame.text for s in p.slides)
     assert any("ausgeschaltet" in h for h in r["warnungen"])
@@ -91,7 +91,7 @@ def test_messsystem_erklaert_das_schlechte_ergebnis():
 
 def test_geschichte_in_define():
     f = yaml.safe_load((R / "praesentationen" / "zertifizierung.yaml").read_text(encoding="utf-8"))["folien"]
-    titel = [x["titel"] for x in f]
+    titel = [x.get("titel", "") for x in f]
     lage = [next(i for i, t in enumerate(titel) if s in t) for s in ("Charter v1.0", "(VOC)", "SIPOC", "Charter v2.0", "Messsystem geprüft", "Gage R&R 8.7", "KPI 2 vorher", "Antwort 1", "KPI 2 nachher", "KPI 1 nachher")]
     assert lage == sorted(lage)
     v1 = {k: v for k, v in f[lage[0]].items() if k != "notiz"}
@@ -155,3 +155,26 @@ def test_ishikawa_auf_folie_verkleinert_statt_abzubrechen():
     lang = {"A": ["Korrektur ohne jede Suche nach der Ursache"], "B": ["b"], "C": ["c"], "D": ["d"], "E": ["e"], "F": ["f"]}
     fig = diagramme.ishikawa("P", lang, "")
     assert any("Korrektur" in t.get_text() for t in fig.axes[0].texts)
+
+
+def _mit_folien(tmp_path, folien_, fmt="zertifizierung"):
+    f = tmp_path / "praesentationen" / "t.yaml"
+    f.parent.mkdir(exist_ok=True)
+    (tmp_path / "projekt.yaml").write_text((R / "projekt.yaml").read_text(encoding="utf-8"), encoding="utf-8")
+    f.write_text(yaml.safe_dump({"format": fmt, "titel": "Titel als ganze Aussage", "folien": folien_}, allow_unicode=True), encoding="utf-8")
+    return folien.baue(f, tmp_path / "t.pptx")
+
+
+def test_jede_phase_hat_deckblatt_und_zusammenfassung(tmp_path):
+    inhalt = {"art": "karten", "phase": "measure", "titel": "Das Messsystem ist gut genug", "karten": [{"titel": "A", "text": "a"}, {"titel": "B", "text": "b"}]}
+    schluss = {"art": "mitnehmen", "phase": "measure", "titel": "Wir können den Zahlen trauen", "gemacht": ["Messsystem geprüft", "Bestand gezählt"], "merksatz": "Zuerst das Messen prüfen"}
+    fehlt = _mit_folien(tmp_path, [inhalt])["maengel"]
+    assert any("Deckblatt fehlt" in m for m in fehlt) and any("Zusammenfassung fehlt" in m for m in fehlt)
+    assert _mit_folien(tmp_path, [{"art": "phase", "phase": "measure"}, inhalt, schluss])["maengel"] == []
+    s = list(Presentation(tmp_path / "t.pptx").slides)
+    assert s[1].shapes.title.text_frame.text == "Measure" and s[1].placeholders[1].text_frame.text == "Wie gross ist das Problem?"
+    assert any("Weiter mit Analyze" in x.text_frame.text for x in s[3].shapes if x.has_text_frame)
+    assert not any("Deckblatt" in m for m in _mit_folien(tmp_path, [inhalt], "abschluss")["maengel"])
+    assert any("merksatz" in m for m in _mit_folien(tmp_path, [{"art": "phase", "phase": "measure"}, inhalt, {**schluss, "merksatz": None}])["maengel"])
+    with pytest.raises(DatenFehler, match="phase"):
+        _mit_folien(tmp_path, [{"art": "phase", "phase": "messen"}])

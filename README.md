@@ -8,7 +8,7 @@ Eine Werkstatt für [Claude Code](https://code.claude.com/docs/en/overview), mit
 
 **So wird aus einem Projekt eine verständliche Geschichte:** Der [Story-Ratgeber](docs/STORY-RATGEBER.md) führt von Charter v1.0 bis zur Abnahme.
 
-**So sieht ein fertiges Projekt aus:** Das [Vorzeigeprojekt Rohmaterialdifferenz](beispiele/rohmaterial/) führt von Define bis Control, mit [27 Folien als PDF](beispiele/rohmaterial/praesentationen/zertifizierung.pdf). Alle Zahlen sind erfunden.
+**So sieht ein fertiges Projekt aus:** Das [Vorzeigeprojekt Rohmaterialdifferenz](beispiele/rohmaterial/) führt von Define bis Control, mit [36 Folien als PDF](beispiele/rohmaterial/praesentationen/zertifizierung.pdf). Alle Zahlen sind erfunden.
 
 ## Was du damit machen kannst
 

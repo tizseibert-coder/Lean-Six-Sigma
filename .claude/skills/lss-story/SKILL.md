@@ -5,7 +5,7 @@ description: Prüft und baut den roten Faden eines Lean-Six-Sigma-Projekts von C
 
 # Story: Versteht es jemand, der nicht dabei war?
 
-Zuerst [docs/STORY-RATGEBER.md](../../../docs/STORY-RATGEBER.md) lesen. Er enthält roten Faden, Messsystem in fünf Fragen, Story-Test und Vorlage.
+Zuerst [docs/STORY-RATGEBER.md](../../../docs/STORY-RATGEBER.md) lesen. Er enthält roten Faden, Deckblatt und Zusammenfassung je Phase, Messsystem in fünf Fragen, Story-Test und Vorlage.
 
 ## Ablauf
 
@@ -24,6 +24,7 @@ Zuerst [docs/STORY-RATGEBER.md](../../../docs/STORY-RATGEBER.md) lesen. Er enth�
 | Gage R&R als Zahl ohne Grund | Beobachtung und Daten je Anteil, Massnahme, Wiederholung mit denselben Teilen |
 | «Personal geschult» | Welche Handgriffe sind neu, und welcher Anteil sank dadurch? |
 | Projektdaten vor der Verbesserung des Messsystems erhoben | Offen sagen, wenn möglich neu messen |
+| Publikum weiss nicht, in welcher Phase es ist, oder behält nichts | Jede Phase mit Deckblatt beginnen und mit Zusammenfassung samt einem Merksatz schliessen |
 | Ergebnis steht vor der Ursache | In Control verschieben. Ausnahme: Kurzfassung für die Leitung, dort gehört das Ergebnis nach vorn |
 | Wirkung ist deutlich grösser als der erklärte Anteil | Zweite Ursache suchen oder den Unterschied als offen ausweisen |
 | Lösung ohne bestätigte Ursache | Ursache belegen oder Lösung streichen |

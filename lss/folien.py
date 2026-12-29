@@ -17,7 +17,7 @@ from .daten import DatenFehler, lade as lade_tabelle, zahlen
 from .diagramme import zahl
 
 FORMATE = {"gate": (5, 8), "abschluss": (8, 12), "zertifizierung": (14, 30), "a3": (1, 1)}
-ARTEN = ("charter", "kennzahlen", "karten", "tabelle", "ursachen", "diagramm", "phasen", "nutzen", "entscheid")
+ARTEN = ("phase", "mitnehmen", "charter", "kennzahlen", "karten", "tabelle", "ursachen", "diagramm", "phasen", "nutzen", "entscheid")
 STATUS = {"bestaetigt": "bestätigt", "verworfen": "verworfen", "offen": "noch offen"}
 NUTZEN_ART = {"zahlungswirksam": "zahlungswirksam", "kapazitaet": "freie Kapazität", "vermieden": "vermiedene Kosten"}
 MONATE = ("Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember")
@@ -377,6 +377,9 @@ def _baue(sp, d, ordner, entwurf) -> dict:
                     raise DatenFehler(f"Folie {i}: 'art' muss eine von {', '.join(ARTEN)} sein.")
                 deck.ort = f"Folie {i}"
                 f = setze_ein(f, d)
+                if f["art"] == "phase":
+                    _f_phase(kontext, f)
+                    continue
                 if not f.get("titel"):
                     f["titel"] = "OFFEN: Aussage der Folie als Satz"
                 titel = str(f["titel"])
@@ -391,9 +394,12 @@ def _baue(sp, d, ordner, entwurf) -> dict:
                 if not f.get("notiz") and not f.get("anhang"):
                     ohne_notiz.append(str(i))
             haupt = [f for f in folien if not f.get("anhang")]
+            if sp["format"] == "zertifizierung":
+                maengel += _rahmen_je_phase(haupt)
             lo, hi = FORMATE[sp["format"]]
-            if not lo <= len(haupt) + 1 <= hi:
-                hinweise.append(f"{len(haupt) + 1} Folien ohne Anhang; üblich sind für dieses Format {lo} bis {hi}.")
+            n = sum(f["art"] not in {"phase", "mitnehmen"} for f in haupt) + 1  # Deckblätter und Zusammenfassungen brauchen kaum Zeit
+            if not lo <= n <= hi:
+                hinweise.append(f"{n} Folien ohne Anhang, Deckblätter und Zusammenfassungen; üblich sind für dieses Format {lo} bis {hi}.")
             if sp["format"] == "gate" and (not haupt or haupt[-1].get("art") != "entscheid"):
                 maengel.append("Ein Gate-Review endet mit einer Folie der Art «entscheid»")
     for ort, texte, _ in alle:
@@ -416,6 +422,68 @@ def _baue(sp, d, ordner, entwurf) -> dict:
     if ohne_notiz:
         hinweise.append(f"Ohne Sprechnotiz: Folie {', '.join(ohne_notiz)}")
     return {"deck": deck, "folien": len(folien) + (sp["format"] != "a3"), "maengel": list(dict.fromkeys(maengel)), "warnungen": hinweise}
+
+
+def _rahmen_je_phase(folien) -> list[str]:
+    """Jede Phase beginnt mit dem Deckblatt und endet mit der Zusammenfassung; danach darf nur ein Entscheid stehen."""
+    m = []
+    for p in projekt.PHASEN:
+        arten = [f["art"] for f in folien if f.get("phase") == p and f["art"] != "entscheid"]
+        if arten and arten[0] != "phase":
+            m.append(f"Phase {p.capitalize()}: Deckblatt fehlt am Anfang (art: phase)")
+        if arten and arten[-1] != "mitnehmen":
+            m.append(f"Phase {p.capitalize()}: Zusammenfassung fehlt am Schluss (art: mitnehmen)")
+    return m
+
+
+def _f_phase(k, f):
+    """Deckblatt einer Phase: Name, Frage und Standort im DMAIC-Weg."""
+    from pptx.enum.shapes import MSO_SHAPE
+    from pptx.enum.text import MSO_ANCHOR
+    from .pptx_bau import BREITE, FRAGEN, RAND
+
+    deck, p = k["deck"], f.get("phase") or k["sp"].get("phase")
+    if p not in FRAGEN:
+        raise DatenFehler(f"{deck.ort}: 'phase' muss eine von {', '.join(FRAGEN)} sein.")
+    s = deck.folie("titel", p.capitalize(), f.get("notiz") or f"Nur kurz ansagen: Jetzt beantworten wir die Frage «{FRAGEN[p]}»")
+    s.placeholders[1].text_frame.text = FRAGEN[p]
+    b, hier = (BREITE - 2 * RAND) / 5, projekt.PHASEN.index(p)
+    for i, n in enumerate(projekt.PHASEN):
+        r = deck.flaeche(s, RAND + i * b, 5.55, b, 0.62, "akzent" if i == hier else "dunkel", MSO_SHAPE.PENTAGON if i == 0 else MSO_SHAPE.CHEVRON, f"Phase {n.capitalize()}")
+        if i != hier:
+            _rand(r, "grau")
+        deck.text(s, RAND + i * b + 0.3, 5.55, b - 0.6, 0.62, n.capitalize(), (16,), "weiss" if i == hier else "zurueck", i == hier, mitte=True, anker=MSO_ANCHOR.MIDDLE, name=n.capitalize())
+
+
+def _rand(form, farbe):
+    from pptx.util import Pt
+    from .pptx_bau import _setze_farbe
+
+    form.line.width = Pt(1)
+    _setze_farbe(form.line.color, farbe)
+
+
+def _f_mitnehmen(k, s, f):
+    """Schluss einer Phase: was gemacht wurde, was man sich merken soll, welche Frage folgt."""
+    from .pptx_bau import BREITE, FRAGEN, RAND
+
+    deck, g = k["deck"], f.get("gemacht") or []
+    if len(g) > 4:
+        raise DatenFehler(f"{deck.ort}: 'gemacht' braucht 2 bis 4 Punkte.")
+    if len(g) < 2:
+        k["maengel"].append(f"{deck.ort}: OFFEN: 'gemacht' mit 2 bis 4 Punkten ergänzen")
+    if not f.get("merksatz"):
+        k["maengel"].append(f"{deck.ort}: OFFEN: 'merksatz' ergänzen")
+    p = f.get("phase")
+    nach = projekt.PHASEN[projekt.PHASEN.index(p) + 1] if p in projekt.PHASEN[:-1] else None
+    h, bl = 3.55, 7.1
+    br = BREITE - 2 * RAND - bl - 0.3
+    for x, b, titel, inhalt, stark in ((RAND, bl, "Das haben wir gemacht", g or ["OFFEN"], False), (RAND + bl + 0.3, br, "Zum Mitnehmen", f.get("merksatz") or "OFFEN", True)):
+        deck.flaeche(s, x, OBEN, b, h, "dunkel" if stark else "flaeche", name=f"Fläche {titel}")
+        deck.text(s, x + 0.3, OBEN + 0.25, b - 0.6, 0.3, titel, (14,), "zurueck" if stark else "grau", True, name=f"Titel {titel}")
+        deck.text(s, x + 0.3, OBEN + 0.75, b - 0.6, h - 1.0, inhalt, (24, 22, 20, 18, 16) if stark else (20, 18, 16, 14), "weiss" if stark else "tinte", stark, punkte=not stark, abstand=10, name=titel)
+    if nach:
+        deck.text(s, RAND, OBEN + h + 0.35, BREITE - 2 * RAND, 0.4, f"Weiter mit {nach.capitalize()}: {FRAGEN[nach]}", (18, 16), "dunkel", True, name="Weiter")
 
 
 def _diagramm(k, s, sp, x, y, w, h):

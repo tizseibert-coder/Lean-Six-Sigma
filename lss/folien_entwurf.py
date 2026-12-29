@@ -95,6 +95,15 @@ def _entscheid(antrag, folgen=True):
     return f
 
 
+def _je_phase(folien):
+    """Deckblatt vor und Zusammenfassung nach den Folien jeder Phase."""
+    r = [f for f in folien if not f.get("phase")]
+    for p in PHASEN:
+        r += [{"art": "phase", "phase": p}, *[f for f in folien if f.get("phase") == p],
+              {"art": "mitnehmen", "phase": p, "titel": f"OFFEN: Ergebnis von {p.capitalize()} als Satz", "gemacht": ["OFFEN: Schritt", "OFFEN: Schritt"], "merksatz": "OFFEN: Was soll das Publikum behalten?"}]
+    return r
+
+
 def inhalt(d: dict, fmt: str, phase: str | None) -> dict:
     kopf = {"format": fmt}
     if phase:
@@ -125,10 +134,10 @@ def inhalt(d: dict, fmt: str, phase: str | None) -> dict:
     if fmt == "abschluss":
         return kopf | {"folien": [_wirkung(d, None), _ausgang(d, "define"), _phasen(), _ursachen(d), _loesungen(d), _verlauf("control", "OFFEN: Die Verbesserung hält, als Satz mit Zahl", vergleich, True), _nutzen(d, "control"), _sicherung(), _lehren(),
                                   _entscheid("OFFEN: Was soll die Geschäftsleitung entscheiden oder zur Kenntnis nehmen?", False)]}
-    return kopf | {"folien": [
-        _wirkung(d, None), _phasen(), _ausgang(d, "define"), _auftrag(d),
+    return kopf | {"folien": _je_phase([
+        _ausgang(d, "define"), _auftrag(d),
         {"art": "tabelle", "phase": "define", "titel": "OFFEN: Prozess vom Lieferanten bis zum Kunden", "tabelle": {"kopf": ["Lieferant", "Eingang", "Prozess", "Ergebnis", "Kunde"], "zeilen": []}}, _betroffene(d),
         _messsystem(), _verlauf("measure", "OFFEN: Aussage zum Ausgangszustand und zur Stabilität", "basis"),
         {"art": "diagramm", "phase": "analyze", "titel": "OFFEN: Welche Ursachen wir geprüft haben", "diagramm": {"art": "ishikawa", "datei": None, "quelle": None}}, _ursachen(d),
         {"art": "diagramm", "phase": "analyze", "titel": "OFFEN: Stärkster Beleg für die wichtigste Ursache", "diagramm": {"art": "pareto", "datei": None, "kategorie": None, "quelle": None}, "punkte": ["OFFEN: Was zeigt das Bild?"]},
-        _loesungen(d), _risiken(d), _verlauf("control", "OFFEN: Wirkung als Satz mit Zahl", vergleich, True), _sicherung(), _nutzen(d, "control"), _lehren()]}
+        _loesungen(d), _risiken(d), _wirkung(d, "control"), _verlauf("control", "OFFEN: Wirkung als Satz mit Zahl", vergleich, True), _sicherung(), _nutzen(d, "control"), _lehren()]) + [_entscheid("OFFEN: Abnahme und Übergabe beantragen", False)]}

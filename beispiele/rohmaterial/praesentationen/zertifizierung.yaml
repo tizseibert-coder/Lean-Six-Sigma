@@ -5,6 +5,7 @@ titel: "Stimmt das Sollgewicht, stimmt auch der Lagerbestand"
 untertitel: "Lean Six Sigma Green Belt, Rohmaterialdifferenz im Spritzguss, Oktober 2026"
 notiz: "Kernbotschaft: Die Differenz im Lager entsteht nicht im Lager. Das System bucht mit falschen Gewichten ab."
 folien:
+  - {art: phase, phase: define}
   - art: kennzahlen
     phase: define
     titel: "Das System zeigt Material an, das nicht im Lager ist"
@@ -75,6 +76,17 @@ folien:
     team: [["Sponsor", "{charter.sponsor}"], ["Projektleitung", "Green Belt"], ["Team", "Materialplanung, Schichtleitung"], ["Neu", "Werkzeugbau, Stammdatenpflege"]]
     zeitplan: [["Start", "{charter.start}"], ["Ende", "{charter.ende}"], ["Im Umfang (neu)", "Pflege und Freigabe der Sollgewichte"], ["Nicht im Umfang", "Optimierung des Spritzgussprozesses"]]
     notiz: "Neu gegenüber Version 1.0: das Problem ist beziffert, KPI 2 kommt aus der Befragung, Umfang und Team sind angepasst. Der Zusammenhang ist noch eine Vermutung. Die Werkleitung hat diese Version am 20. April 2026 freigegeben."
+  - art: mitnehmen
+    phase: define
+    titel: "Define: Aus einem Ärgernis ist ein messbarer Auftrag geworden"
+    gemacht:
+      - "Problem an einem konkreten Tag gezeigt"
+      - "Charter v1.0 mit der Werkleitung vereinbart"
+      - "Drei interne Kunden befragt und daraus KPI 2 abgeleitet"
+      - "Charter v2.0 mit Zielen, Umfang und Team freigegeben"
+    merksatz: "Der Bestand wird gerechnet, nicht gewogen. Stimmt das Gewicht nicht, stimmt der Bestand nicht."
+    notiz: "In einem Satz zusammenfassen und zur nächsten Frage überleiten: Wir wissen jetzt, was das Problem ist, aber noch nicht, wie gross es ist."
+  - {art: phase, phase: measure}
   - art: tabelle
     phase: measure
     titel: "Zuerst legen wir fest, was wir messen und wie wir rechnen"
@@ -131,6 +143,16 @@ folien:
     diagramm: {art: histogramm, datei: sollgewichte.csv, wert: Abweichung_pct, filter: {Phase: vorher}, usg: -5, osg: 5, einheit: "So viel Prozent schwerer als im System ist das gewogene Teil", quelle: "150 Artikel, Mai 2026"}
     punkte: ["40.7 % der Artikel sind ausserhalb ±5 % (rot)", "Alle roten Artikel sind schwerer als im System", "Zwei Gruppen: eine um null, eine um 10 %"]
     notiz: "Der Cpk ist hier nur eine Grössenordnung, weil zwei Gruppen gemischt sind. Massgebend ist der Anteil ausserhalb. Was die zwei Gruppen unterscheidet, klären wir in Analyze."
+  - art: mitnehmen
+    phase: measure
+    titel: "Measure: Wir können den Zahlen trauen, und das Problem ist gross"
+    gemacht:
+      - "Kennzahlen eindeutig festgelegt"
+      - "Messsystem geprüft und das Wägen verbessert"
+      - "30 Zählungen und 150 Sollgewichte ausgewertet"
+    merksatz: "Zuerst das Messen prüfen, dann messen. Heute sind 40.7 % der Sollgewichte falsch."
+    notiz: "Überleitung: Wir kennen die Grösse. Jetzt wollen wir wissen, warum das so ist."
+  - {art: phase, phase: analyze}
   - art: diagramm
     phase: analyze
     titel: "Frage 1: Warum stimmt der Lagerbestand nicht?"
@@ -168,6 +190,17 @@ folien:
         - ["Warum sind sie zu tief?", "Nach einem Umbau wiegt das Teil mehr", "60 von 63 umgebauten Werkzeugen, 1 von 87 anderen"]
         - ["Warum bleibt das alte Gewicht stehen?", "Der Umbau löst keine neue Messung aus", "Auf keinem der 63 Umbauaufträge steht ein neues Gewicht"]
     notiz: "Diese Folie fasst Analyze zusammen. Jede Antwort hat einen Beleg. An der letzten Zeile setzen die Lösungen an."
+  - art: mitnehmen
+    phase: analyze
+    titel: "Analyze: Die Grundursache liegt im Ablauf, nicht im Lager"
+    gemacht:
+      - "Je KPI mögliche Ursachen gesammelt"
+      - "Den Anteil der falschen Gewichte berechnet: 85 %"
+      - "Nach Maschine, Schicht und Werkzeug geschichtet"
+      - "Mit «Warum?» bis zur Grundursache gefragt"
+    merksatz: "Ein Werkzeugumbau löst keine neue Messung aus. Darum bleibt das alte Gewicht im System."
+    notiz: "Überleitung: Die Ursache ist belegt. Die Lösung muss genau dort ansetzen."
+  - {art: phase, phase: improve}
   - art: tabelle
     phase: improve
     titel: "Drei Lösungen beheben die Ursache, nicht nur die Differenz"
@@ -189,6 +222,16 @@ folien:
       - {titel: "3  Freigeben", text: "Eine zweite Person prüft ab 5 % Änderung"}
       - {titel: "4  Buchen", text: "Das System bucht mit dem neuen Gewicht ab"}
     notiz: "Im Pilot vom 8. bis 19. Juni 2026 mit 20 Artikeln fehlte zweimal die Freigabe beim Schichtstart. Seither darf die Schichtleitung für 24 Stunden vorläufig freigeben."
+  - art: mitnehmen
+    phase: improve
+    titel: "Improve: Der Ablauf verhindert jetzt, dass alte Gewichte bleiben"
+    gemacht:
+      - "Lösungen nach Ursache, Aufwand und Akzeptanz ausgewählt"
+      - "Neuen Ablauf mit 20 Artikeln erprobt"
+      - "Alle 150 Sollgewichte korrigiert"
+    merksatz: "Kein Umbau ohne neues Gewicht."
+    notiz: "Überleitung: Die Lösung steht. Jetzt zeigen wir, ob sie wirkt und ob es so bleibt."
+  - {art: phase, phase: control}
   - art: diagramm
     phase: control
     titel: "KPI 2 nachher: Alle 150 Sollgewichte stimmen, Cpk 1.66"
@@ -218,15 +261,15 @@ folien:
     titel: "Der Nutzen ist freie Arbeitszeit, kein eingespartes Material"
     text: "Der Materialwert der Korrekturen von CHF 26'355 ist keine Einsparung: Das Material wurde verbraucht, nur falsch gebucht."
     notiz: "Vorher war bei jeder Zählung eine Korrektur nötig, hochgerechnet 104 pro Jahr. Nachher sind es 13. Der Bereich liegt zwischen CHF 9'800 und 14'140."
-  - art: kennzahlen
+  - art: mitnehmen
     phase: control
-    titel: "Fazit: Beide KPI sind im Ziel, weil die Ursache behoben ist"
-    werte:
-      - {zahl: "6.7 → 1.2 %", text: "KPI 1 Lagerbestand: mittlere Abweichung, Ziel höchstens ±5 %", stark: true}
-      - {zahl: "40.7 → 0 %", text: "KPI 2 Sollgewichte: Artikel mit falschem Gewicht, Ziel höchstens 5 %", stark: true}
-      - {zahl: "104 → 13", text: "Korrekturen pro Jahr, hochgerechnet (Nebenkennzahl)"}
-    text: ["Gelernt: Zuerst das Messsystem prüfen. Ohne Schulung hätten wir leichte Teile falsch beurteilt.", "Beim nächsten Mal: Anfahr- und Spülmaterial von Anfang an mitmessen."]
-    notiz: "Die Lösung lässt sich überall prüfen, wo ein Umbau Stammdaten verändert, zum Beispiel Zykluszeiten."
+    titel: "Control: Beide KPI sind im Ziel, und die Überwachung steht"
+    gemacht:
+      - "Wirkung an beiden KPI nachgewiesen"
+      - "Vier Kontrollen mit Reaktion festgelegt"
+      - "Nutzen vom Controlling bestätigen lassen"
+    merksatz: ["KPI 1: 6.7 → 1.2 %", "KPI 2: 40.7 → 0 %", "Die Ursache ist behoben, nicht nur die Differenz."]
+    notiz: "Das ist zugleich das Ergebnis des Projekts. Gelernt haben wir: Zuerst das Messsystem prüfen. Beim nächsten Mal würden wir Anfahr- und Spülmaterial von Anfang an mitmessen."
   - art: entscheid
     phase: control
     titel: "Wir bitten um die Abnahme und die Übergabe an die Materialplanung"

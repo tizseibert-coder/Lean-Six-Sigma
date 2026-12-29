@@ -19,6 +19,8 @@ Jede Folie: `art`, `titel`, dazu freiwillig `phase` (Punkt oben links), `notiz` 
 
 | Art | Felder | Wofür |
 |---|---|---|
+| `phase` | nur `phase: define` | Deckblatt am Anfang einer Phase, Name und Frage setzt das Programm |
+| `mitnehmen` | `gemacht` (2 bis 4 Punkte), `merksatz` | Schluss einer Phase: was gemacht wurde, was man sich merken soll; die nächste Frage setzt das Programm |
 | `charter` | `version`, `problem`, `auftrag`, `kpi: [{titel, frage, beispiel, ziel}]` (1 oder 2), `neben`, `zusammenhang`, `team` und `zeitplan` als Liste von `[Begriff, Inhalt]` | Projektauftrag auf einen Blick, v1.0 vor und v2.0 nach der Kundenstimme |
 | `kennzahlen` | `werte: [{zahl, text, stark}]` (1 bis 4), `text` | Ergebnis, Ausgangslage |
 | `karten` | `karten: [{titel, text}]` (2 bis 6), `text` auch als Liste | Messsystem, Absicherung, Lehren |
