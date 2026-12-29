@@ -116,11 +116,23 @@ ASQ-, ESSC-D- und IASSC-Angaben sind an den Originalen geprüft (28. Dezember 20
 
 Für den White Belt wurde bei keiner der drei Stellen eine Zertifizierung gefunden. Alle ASQ-Prüfungen erlauben gebundene Unterlagen [4].
 
-**Six Sigma plus Lean.** ESSC-D führt dafür eigene Richtlinien. Der Black Belt braucht mindestens 20 Trainingstage und zusätzlich zu den 8 von 10 Kategorien **2 von 3 Lean-Kategorien**: Wertstrom, Verschwendung, Ordnung und Sauberkeit [9]. Das ist für unser Vorhaben der passendste Massstab.
+**Six Sigma plus Lean.** ESSC-D führt dafür eigene Richtlinien. Der Black Belt braucht mindestens 20 Trainingstage und zusätzlich zu den 8 von 10 Kategorien **2 von 3 Lean-Kategorien**: Wertstrom, Verschwendung, Ordnung und Sauberkeit [9]. Weil inspire keine Bewertungskriterien veröffentlicht, dient diese Richtlinie als Qualitätsmassstab für unsere Projektarbeiten.
 
 **Die zehn ESSC-D-Kategorien für Black Belts [9]:** DMAIC vollständig durchlaufen, Prozessdarstellung (SIPOC, Flussdiagramm), Ursache-Wirkung, Kennzahlen, Messsystemanalyse, Risikobetrachtung (FMEA), statistische Tests, Versuchsplanung oder Multi-Vari-Studie, Auswertung mehrfaktorieller Versuche, Regel- und Kontrollstrategie. Beim Green Belt entfallen die beiden Versuchskategorien.
 
-**Schweiz:** SAQ führt Green und Black Belt im Zertifizierungsbereich; die Zulassungsbedingungen liessen sich nicht klären [23]. TÜV SÜD Schweiz verlangt laut Suchauszug für den Master Black Belt 2 Jahre Black-Belt-Erfahrung und 3 abgeschlossene Black-Belt-Projekte [24].
+**inspire Academy (Zürich).** Hier zählen auf jeder Stufe Prüfung **und** Projekte, abgenommen durch inspire. Angaben im Original geprüft am 29. Dezember 2026:
+
+| Stufe | Kurs | Nachweis | Voraussetzung |
+|---|---|---|---|
+| **Green** [32] | 5 Tage und Prüfungstag | Prüfung (Multiple Choice) und **1 Projekt** | keine |
+| **Black** [33] | 10 Tage und Prüfungstag | Prüfung und **2 Projekte** | Green-Belt-Training |
+| **Master Black** [34] | 6 Tage | Prüfung und **10 betreute Green- oder Black-Belt-Projekte**, dem Prüfungskomitee dargelegt und in der Diskussion erklärt | Black-Belt-Training |
+
+- Projektbetreuung und Zertifizierung werden bei Green und Black Belt zusätzlich verrechnet [32, 33].
+- Nicht veröffentlicht sind: Fristen, Bewertungskriterien, Umfang der Projektarbeit, Bestehensgrenze und erlaubte Unterlagen.
+- Die Kursdauer liegt unter den Mindesttagen von ESSC-D (Green 5 statt 8, Black 10 statt 18). Ein Abschluss bei inspire erfüllt die ESSC-D-Bedingungen deshalb nicht automatisch.
+
+**Übrige Schweiz:** SAQ führt Green und Black Belt im Zertifizierungsbereich; die Zulassungsbedingungen liessen sich nicht klären [23]. TÜV SÜD Schweiz verlangt laut Suchauszug für den Master Black Belt 2 Jahre Black-Belt-Erfahrung und 3 abgeschlossene Black-Belt-Projekte [24].
 
 ### 4.2 Was ASQ prüft
 
@@ -215,7 +227,7 @@ Zur Dauer: In einem niederländischen Bauunternehmen dauerten 62 Projekte im Sch
 
 ## 7. Grenzen dieser Analyse
 
-- Im Original geprüft sind ASQ, ESSC-D, IASSC, NIST und die Pilotumfrage [14]. ISO, TÜV SÜD und die ASQ-FAQ zu Projekten lehnten automatische Abrufe ab. Diese und die übrigen mit **S** oder **D** markierten Quellen lagen nur als Auszug vor.
+- Im Original geprüft sind ASQ, ESSC-D, IASSC, inspire, NIST und die Pilotumfrage [14]. ISO, TÜV SÜD und die ASQ-FAQ zu Projekten lehnten automatische Abrufe ab. Diese und die übrigen mit **S** oder **D** markierten Quellen lagen nur als Auszug vor.
 - Vor einer Anmeldung sind die Bedingungen beim Anbieter nochmals zu prüfen.
 - Gebühren sind bewusst nicht als Planungsgrösse aufgeführt.
 - Zum konkreten Nutzen einzelner Zertifikate auf dem Schweizer Arbeitsmarkt wurde nicht recherchiert.

@@ -1,6 +1,6 @@
 # Plan: Lean-Six-Sigma-Repo
 
-Stand: 28. Dezember 2026. Grundlage: [ANALYSE.md](ANALYSE.md).
+Stand: 29. Dezember 2026. Etappe 0 und 1 sind gebaut, siehe Abschnitt 6. Grundlage: [ANALYSE.md](ANALYSE.md).
 
 ## 1. Ziel
 
@@ -17,7 +17,8 @@ Das Repo soll drei Dinge leisten:
 | Entscheid | Begründung |
 |---|---|
 | ASQ Body of Knowledge als inhaltliches Gerüst | öffentlich, detailliert, deckt alle vier Stufen ab |
-| ESSC-D «Six Sigma plus Lean» als Massstab für Projektarbeiten | deutschsprachig, frei zugänglich, klare Kriterien: 8 von 10 Werkzeugkategorien plus 2 von 3 Lean-Kategorien |
+| inspire als Zielzertifizierer | Prüfung und Projekt auf jeder Stufe: Green 1, Black 2, Master Black 10 betreute Projekte [32–34] |
+| ESSC-D «Six Sigma plus Lean» als Qualitätsmassstab für Projektarbeiten | inspire veröffentlicht keine Bewertungskriterien; ESSC-D ist deutschsprachig, frei zugänglich und klar: 8 von 10 Werkzeugkategorien plus 2 von 3 Lean-Kategorien |
 | Statistik in Python, getestet | nachprüfbar, kostenlos, kein Raten durch das Modell |
 | Ein Projektstand als Datei, alles andere daraus erzeugt | Zahlen in Bericht und Folien können nicht auseinanderlaufen |
 | Sprache Deutsch, Fachbegriffe auch englisch | Arbeit im Betrieb deutsch, ASQ- und IASSC-Unterlagen englisch |
@@ -75,31 +76,45 @@ Jedes Projekt hat eine Datei `projekt.yaml` mit Charter, Zielgrösse, Hypothesen
 
 ## 6. Etappen
 
-Zuerst entsteht ein schmaler, vollständiger Weg durch ein ganzes Projekt, danach die Breite.
+Zuerst entsteht ein schmaler, vollständiger Weg durch ein ganzes Projekt, danach die Breite. Den Takt gibt das Green-Belt-Projekt vor.
 
 | Etappe | Inhalt | Fertig, wenn |
 |---|---|---|
-| **0 Fundament** | Struktur, `projekt.yaml`, automatische Tests, offene Quellen im Original prüfen | Testlauf ist grün; die restlichen Angaben zu SAQ und TÜV sind geklärt |
-| **1 Statistik** | Regelkarten, Fähigkeit, MSA, Tests, Fallzahl, Regression; Skills 9 und 11 | Ergebnisse stimmen mit NIST-Referenzdaten und veröffentlichten Beispielen überein |
-| **2 Durchstich DMAIC** | Skills 1, 3–7 und 10 | Übungsprojekt läuft von Charter bis Abschluss; der Prüfer findet absichtlich eingebaute Fehler |
+| **0 Fundament** – gebaut | Struktur, `projekt.yaml`, automatische Tests | Testlauf ist grün. Offen: Angaben zu SAQ und TÜV; für den Weg über inspire nicht nötig |
+| **1 Statistik** – gebaut | Regelkarten, Fähigkeit, MSA, Tests, Fallzahl, Regression; Skills 9 und 11 | Ergebnisse stimmen mit NIST-Referenzdaten, Handrechnungen und Simulationen überein. Offen: Prüfläufe der Skills in frischen Sitzungen |
+| **2a Projektstart** – als Nächstes | Skills 1, 2, 3 und 10 | Define-Gate des echten Projekts mit dem Sponsor durchgeführt; der Prüfer findet absichtlich eingebaute Fehler im Übungsprojekt |
+| **2b Messen und Analysieren** | Skills 4, 5 und 8 (Lean) | Übungsprojekt bis zur bestätigten Ursache durchgerechnet; Wertstrom gezeichnet |
+| **2c Verbessern und Steuern** | Skills 6 und 7 | Übungsprojekt läuft von Charter bis Abschluss |
 | **3 Präsentation** | Skill 12 mit vier Formaten | Folien haben Aussagetitel, bearbeitbare Diagramme, und alle Zahlen stimmen mit dem Projektstand überein |
-| **4 Zertifizierung** | Skill 13: Yellow, Green, Black; Versuchsplanung (DoE) in Skill 6 und 9, weil sie zwei der zehn ESSC-D-Kategorien betrifft | Themen des Body of Knowledge vollständig zugeordnet; Dossierprüfung nach ESSC-D-Kategorien am Übungsprojekt erprobt |
-| **5 Echtes Projekt** | Pilot mit einem realen Vorhaben, Skills 2 und 8 | Define-Gate mit echtem Sponsor durchgeführt; Rückmeldungen eingearbeitet |
-| **6 Master Black Belt** | Skills 14 und 15 | Portfolio aus mehreren Projekten und Coachingnachweise auswertbar |
+| **4 Zertifizierung** | Skill 13: Green Belt zuerst (Multiple Choice und Projektabnahme), dann Black Belt mit Versuchsplanung (DoE) | Kursthemen vollständig zugeordnet; Dossierprüfung nach ESSC-D-Kategorien am Übungsprojekt |
+| **5 Master Black Belt** | Skills 14 und 15 | Portfolio aus mehreren Projekten und Coachingnachweise auswertbar |
 
-Etappe 5 kann mit der Projektauswahl schon nach Etappe 2 beginnen. Das ist sinnvoll, weil ein echtes Projekt Monate dauert und den Takt vorgibt.
+Das echte Projekt läuft ab Etappe 2a mit. Liegt der Prüfungstag früh, wird der Lernteil aus Etappe 4 vorgezogen. Skill 8 (Lean) kommt früher als zuerst geplant, weil Wertstrom, 7 Verschwendungsarten, 5S, Poka Yoke, TPM, SMED, One-Piece-Flow und Kanban zum Green-Belt-Kurs gehören [32].
 
-## 7. Persönlicher Zertifizierungsweg
+### Kursthemen Green Belt bei inspire und Skills
 
-| Schritt | Nachweis | Hilfe aus dem Repo |
+| Kursthema [32] | Skill |
+|---|---|
+| Lean Management, Six Sigma, DMAIC, Aufgabenverteilung | 1, 13 |
+| Kundenanforderungen | 3 |
+| Prozesse erheben und visualisieren (Wertstrom) | 3, 8 |
+| Kennzahlen, Datensammlung und -darstellung | 4, 11 |
+| 7 Verschwendungsarten, Ursache-Wirkungs-Analyse | 5, 8 |
+| Prozessfähigkeit, statistische Prozesskontrolle | 9, 7 |
+| 5S, Poka Yoke, TPM, SMED, One-Piece-Flow, Kanban | 8, 6 |
+| Projekt- und Change Management | 1, 3 |
+
+## 7. Zertifizierungsweg
+
+| Schritt | Nachweis bei inspire | Hilfe aus dem Repo |
 |---|---|---|
-| 1 Yellow (optional) | Prüfung | Lernplan, Übungsfragen |
-| 2 Green | ESSC-D: Training und ein Projekt. ASQ: 3 Berufsjahre und Prüfung | ganzer DMAIC-Weg, Dossier |
-| 3 Black | ESSC-D: Training und mind. ein Projekt. ASQ: ein Projekt plus 3 Jahre, oder zwei Projekte, und Prüfung | vertiefte Statistik, DoE, Gate-Reviews |
-| 4 Erfahrung | weitere Projekte, 5 gecoachte Projekte, ein selbst geleitetes Training | Portfolio und Coachingprotokolle **ab dem ersten Projekt** |
-| 5 Master Black | Portfolio und Prüfung oder Prüfungsausschuss | Portfoliobericht, Prüfungsvorbereitung |
+| 1 Green | Prüfung und 1 Projekt [32] | DMAIC-Weg, Projektdossier, Übungsfragen |
+| 2 Black | Prüfung und 2 Projekte [33] | vertiefte Statistik, MSA, DoE, FMEA, QFD, Gate-Reviews |
+| 3 Master Black | Prüfung und 10 betreute Green- oder Black-Belt-Projekte [34] | Portfolio und Coachingprotokolle **ab dem ersten betreuten Projekt** |
 
-Wer schon Projekte abgeschlossen hat, sollte sie zuerst sichten. ASQ kann auch ältere Projekte anerkennen, wenn Six-Sigma-Methoden eingesetzt wurden [2].
+ASQ ist eine Ergänzung, falls ein international bekannter Nachweis wichtig wird. Für den ASQ Black Belt können dieselben Projekte zählen, wenn sie die ASQ-Bedingungen erfüllen [2].
+
+**Vor dem Projektstart bei inspire klären**, weil es nicht veröffentlicht ist: Frist für das Projekt, Umfang und Form der Arbeit, Bewertungskriterien, Abnahme mit oder ohne Präsentation, erlaubte Unterlagen in der Prüfung, Umgang mit vertraulichen Daten und Regeln zum Einsatz von KI.
 
 ## 8. Risiken
 
@@ -110,8 +125,10 @@ Wer schon Projekte abgeschlossen hat, sollte sie zuerst sichten. ASQ kann auch �
 | Zu viele Skills, falscher wird gewählt | Einstieg über `lss-projekt`, Auslösung wird getestet |
 | Zertifizierungsregeln ändern sich | Quelle und Prüfdatum je Angabe, Kontrolle vor jeder Anmeldung |
 
-## 9. Offene Entscheide
+## 9. Entscheide
 
-1. **Heutige Stufe und Zielzertifizierer?** Vorschlag: ESSC-D «Six Sigma plus Lean» für Green und Black, weil dort das Projekt zählt. ASQ zusätzlich, falls ein internationaler Nachweis wichtig ist.
-2. **Gibt es ein reales Projekt für den Pilot?** Ideal sind ein messbares Problem, ein erreichbarer Sponsor und vorhandene Daten.
-3. **Repo privat oder öffentlich?** Vorschlag: Werkzeuge können öffentlich bleiben, echte Projekte in ein privates Repo.
+| Frage | Stand |
+|---|---|
+| Zielzertifizierer | entschieden: inspire, beginnend mit Green Belt |
+| Echtes Projekt für den Pilot | vorhanden; Eckdaten folgen im Define |
+| Ablage des echten Projekts | **offen.** Vorschlag: privates Repo für `projekte/`, dieses Repo nur für die Werkzeuge |

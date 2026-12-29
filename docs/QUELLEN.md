@@ -24,6 +24,9 @@ Abgerufen am 28. Dezember 2026.
 | 12 | BSI, [Projekt zur Überarbeitung von ISO 18404](https://standardsdevelopment.bsigroup.com/projects/9022-07725) | S |
 | 23 | SAQ, [Zertifizierung](https://saq.ch/?id=316) | S |
 | 24 | TÜV SÜD Akademie Schweiz, [Master Black Belt](https://www.tuvsud.com/de-ch/store/akademie-ch/unser-trainingsangebot/qualitaetsmanagement/1116008) | S |
+| 32 | inspire Academy, [Green Belt Training](https://inspire.ch/de/kurse-weiterbildung/programm/lean-six-sigma-green-belt-training/) und [Flyer](https://inspire.ch/site/assets/files/1812/flyer_lss_gb.pdf), abgerufen am 29. Dezember 2026 | O |
+| 33 | inspire Academy, [Black Belt Training](https://inspire.ch/de/kurse-weiterbildung/programm/lean-six-sigma-black-belt-training/), abgerufen am 29. Dezember 2026 | O |
+| 34 | inspire Academy, [Master Black Belt Training](https://inspire.ch/de/kurse-weiterbildung/programm/lean-six-sigma-mbb/), abgerufen am 29. Dezember 2026 | O |
 | 25 | Haufe Akademie, [Zertifikat Six Sigma Green Belt](https://www.haufe-akademie.de/six-sigma) | S |
 
 ## Methode und Erfolgsfaktoren
