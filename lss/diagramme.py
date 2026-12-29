@@ -35,6 +35,8 @@ def zahl(v: float) -> str:
 
 
 def _rahmen(titel, untertitel, reihen=1, hoehe=4.6, verhaeltnis=None, rechts=0.86, breite=10.0):
+    if not titel:
+        breite = min(breite, 8.6)  # auf Folien steht der Titel ausserhalb; kleinere Fläche heisst grössere Schrift
     fig, ax = plt.subplots(reihen, 1, figsize=(breite, hoehe), squeeze=False, gridspec_kw={"height_ratios": verhaeltnis} if verhaeltnis else None)
     import textwrap
 
@@ -179,16 +181,34 @@ def pareto(kategorien, anzahl, titel: str, untertitel="", hervorheben: int | Non
     return fig
 
 
+def _kanten(x, usg=None, osg=None):
+    """Klassengrenzen; Spezifikationsgrenzen fallen auf eine Kante, damit kein Balken beide Seiten mischt."""
+    k = np.histogram_bin_edges(x, bins="fd" if len(x) >= 50 and np.subtract(*np.quantile(x, [0.75, 0.25])) > 0 else "sturges")
+    if len(k) > 41:
+        k = np.linspace(x.min(), x.max(), 41)
+    g = [v for v in (usg, osg) if v is not None]
+    if not g or x.max() == x.min():
+        return k
+    b = float(k[1] - k[0])
+    if len(g) == 2 and osg > usg:
+        teile = max(1, int(np.ceil((osg - usg) / b - 1e-9)))
+        if teile <= 40:
+            b = (osg - usg) / teile
+    unten = int(np.floor((x.min() - g[0]) / b + 1e-9))
+    oben = max(unten + 1, int(np.ceil((x.max() - g[0]) / b - 1e-9)))
+    return g[0] + b * np.arange(unten, oben + 1)
+
+
 def histogramm(werte, titel: str, untertitel="", usg=None, osg=None, ziel=None, einheit=""):
-    """Verteilung mit Spezifikationsgrenzen."""
+    """Verteilung mit Spezifikationsgrenzen; Balken ausserhalb sind farblich abgesetzt."""
     x = reihe(werte, minimum=5)
-    fig, (ax,) = _rahmen(titel, untertitel or f"n = {len(x)}", 1, 4.6, rechts=0.95)
-    kanten = np.histogram_bin_edges(x, bins="fd" if len(x) >= 50 and np.subtract(*np.quantile(x, [0.75, 0.25])) > 0 else "sturges")
-    if len(kanten) > 41:
-        kanten = np.linspace(x.min(), x.max(), 41)
+    fig, (ax,) = _rahmen(titel, untertitel or (f"n = {len(x)}" if titel else ""), 1, 4.6, rechts=0.95)
+    kanten = _kanten(x, usg, osg)
     h, _ = np.histogram(x, kanten)
     b = np.diff(kanten)
-    ax.bar(kanten[:-1], h, width=b, align="edge", color=REIHEN[0], ec=FLAECHE, lw=1.6, zorder=3)
+    mitte = kanten[:-1] + b / 2
+    aussen = (mitte < (-np.inf if usg is None else usg)) | (mitte > (np.inf if osg is None else osg))
+    ax.bar(kanten[:-1], h, width=b, align="edge", color=np.where(aussen, SIGNAL, REIHEN[0]), ec=FLAECHE, lw=1.6, zorder=3)
     grenzen = [(v, t) for v, t in ((usg, "USG"), (osg, "OSG"), (ziel, "Ziel")) if v is not None]
     alle = [x.min(), x.max()] + [v for v, _ in grenzen]
     r = max(alle) - min(alle)
@@ -224,6 +244,41 @@ def boxplot(gruppen: dict, titel: str, untertitel="", ylabel="", hervorheben: st
     return fig
 
 
+def boxplot_reihe(merkmale: dict[str, dict], titel: str, untertitel="", ylabel="", usg=None, osg=None, hervorheben: str | None = None):
+    """Dieselben Werte nach mehreren Merkmalen geschichtet, nebeneinander auf gleicher Skala."""
+    m = {str(k): {str(a): reihe(b, f"{k} {a}", 3) for a, b in g.items()} for k, g in merkmale.items()}
+    if not 2 <= len(m) <= 4:
+        raise DatenFehler("Boxplots nebeneinander: 2 bis 4 Merkmale angeben.")
+    fig, (erste,) = _rahmen(titel, untertitel, 1, 4.8, rechts=0.97)
+    gs = erste.get_subplotspec().subgridspec(1, len(m), width_ratios=[max(len(g), 3) for g in m.values()], wspace=0.08)
+    erste.remove()
+    alle = np.concatenate([v for g in m.values() for v in g.values()])
+    r = np.ptp(alle) or 1.0
+    ax0 = None
+    for i, (k, g) in enumerate(m.items()):
+        ax = fig.add_subplot(gs[0, i], sharey=ax0)
+        ax0 = ax0 or ax
+        f = REIHEN[0] if hervorheben in (None, k) else ZURUECK
+        for j, v in enumerate(g.values()):
+            ax.boxplot([v], positions=[j], widths=0.5, patch_artist=True, manage_ticks=False, boxprops=dict(facecolor=matplotlib.colors.to_rgba(f, 0.18), edgecolor=f, lw=1.5), medianprops=dict(color=TINTE, lw=2),
+                       whiskerprops=dict(color=f, lw=1.5), capprops=dict(color=f, lw=1.5), flierprops=dict(marker="o", ms=4, mfc=f, mec=FLAECHE))
+        ax.set_xticks(range(len(g)), [f"{a}\nn = {len(v)}" for a, v in g.items()], color=TINTE, fontsize=9.5)
+        ax.set_xlim(-0.6, len(g) - 0.4)
+        ax.set_title(k, fontsize=12, fontweight="bold", loc="left", color=TINTE if hervorheben in (None, k) else TINTE2)
+        ax.yaxis.grid(True, color=GITTER, lw=0.8)
+        ax.set_axisbelow(True)
+        for v in (usg, osg):
+            if v is not None:
+                ax.axhline(v, color=TINTE2, lw=1.3, ls=(0, (4, 2.7)), zorder=1)
+        if i:
+            ax.tick_params(axis="y", labelleft=False, length=0)
+            ax.spines["left"].set_visible(False)
+    ax0.set_ylim(min(alle.min(), usg if usg is not None else np.inf) - 0.06 * r, max(alle.max(), osg if osg is not None else -np.inf) + 0.06 * r)
+    ax0.yaxis.set_major_formatter(lambda v, _: zahl(v))
+    ax0.set_ylabel(ylabel)
+    return fig
+
+
 def streudiagramm(x, y, titel: str, untertitel="", xlabel="", ylabel="", gerade=True):
     a, b = reihe(x, "x", 3), reihe(y, "y", 3)
     if len(a) != len(b):
@@ -244,13 +299,20 @@ def streudiagramm(x, y, titel: str, untertitel="", xlabel="", ylabel="", gerade=
     return fig
 
 
-def _zwei_zeilen(text, breite):
-    """Höchstens zwei Zeilen; längere Texte sind ein Fehler statt still gekürzt."""
+def _mit_zeichen() -> list[str]:
+    """Verwendete Schrift, dazu eine mit ✔ und ✕ als Ersatz für fehlende Zeichen."""
+    from matplotlib import font_manager as fm
+
+    return [fm.FontProperties(fname=fm.findfont(fm.FontProperties())).get_name(), "DejaVu Sans"]
+
+
+def _umbruch(text, breite, zeilen=2):
+    """Längere Texte sind ein Fehler statt still gekürzt."""
     import textwrap
 
     z = textwrap.wrap(text, breite)
-    if len(z) > 2:
-        raise DatenFehler(f"Ursache kürzer fassen (höchstens etwa {2 * breite} Zeichen): {text}")
+    if len(z) > zeilen:
+        raise DatenFehler(f"Ursache kürzer fassen (höchstens etwa {zeilen * breite} Zeichen): {text}")
     return "\n".join(z)
 
 
@@ -260,40 +322,50 @@ def ishikawa(problem: str, ursachen: dict[str, list], titel: str, untertitel="M�
 
     if not 2 <= len(ursachen) <= 8:
         raise DatenFehler("2 bis 8 Kategorien verwenden.")
-    if max(len(v) for v in ursachen.values()) > 6:
+    dicht = max(len(v) for v in ursachen.values())
+    if dicht > 6:
         raise DatenFehler("Höchstens 6 Ursachen je Kategorie. Zusammenfassen oder aufteilen.")
     paare = -(-len(ursachen) // 2)
-    hoehe = 6.2
-    fig = plt.figure(figsize=(12, hoehe))
-    fig.text(0.03, 0.965, titel, fontsize=15, fontweight="bold", va="top")
-    fig.text(0.03, 0.905, untertitel, fontsize=10.5, color=TINTE2, va="top")
-    ax = fig.add_axes([0.02, 0.07, 0.96, 0.78])
+    if titel:
+        fig = plt.figure(figsize=(12, 6.2))
+        fig.text(0.03, 0.965, titel, fontsize=15, fontweight="bold", va="top")
+        fig.text(0.03, 0.905, untertitel, fontsize=10.5, color=TINTE2, va="top")
+        ax = fig.add_axes([0.02, 0.07, 0.96, 0.78])
+        pt = 10
+    else:  # Folie: ganze Fläche nutzen, Schrift so gross wie die Anzahl Ursachen erlaubt
+        fig = plt.figure(figsize=(12, 4.5))
+        ax = fig.add_axes([0.005, 0.01, 0.99, 0.98])
+        pt = 10 if dicht > 3 or paare > 3 else 11.5 if dicht == 3 else 13.5
     ax.axis("off")
     ax.set_xlim(0, 12)
     ax.set_ylim(-3, 3)
     ax.plot([0.2, 9.9], [0, 0], color=TINTE, lw=2.5, solid_capstyle="round")
-    ax.text(10.95, 0, textwrap.fill(problem, 17), ha="center", va="center", fontsize=11.5, fontweight="bold", bbox=dict(boxstyle="round,pad=0.5", fc="#eef4fc", ec=REIHEN[0], lw=1.5))
+    ax.text(10.95, 0, textwrap.fill(problem, 17), ha="center", va="center", fontsize=max(11.5, pt), fontweight="bold", bbox=dict(boxstyle="round,pad=0.5", fc="#eef4fc", ec=REIHEN[0], lw=1.5))
     br = 9.4 / paare
-    zeichen = max(14, int(br * 9.5) - 4)
-    status_da = set()
+    texte = [("" if isinstance(u, str) or u[1] == "offen" else "✔ ") + (u if isinstance(u, str) else u[0]) for v in ursachen.values() for u in v]
+    breite_bei = lambda p: max(14, int((br * 9.5 - 4) * 10 / p) + (2 if p > 10 else 0))
+    while pt > 10 and any(len(textwrap.wrap(t, breite_bei(pt))) > 2 for t in texte):
+        pt -= 0.5
+    zeichen = breite_bei(pt)
+    status_da, schrift = set(), _mit_zeichen()
     for i, (kat, liste) in enumerate(ursachen.items()):
         oben = 1 if i % 2 == 0 else -1
         xf = 0.4 + (i // 2 + 1) * br
         xk = xf - 0.75
         ax.plot([xk, xf], [2.35 * oben, 0], color=TINTE2, lw=1.5)
-        ax.text(xk, 2.62 * oben, kat, ha="center", va="center", fontsize=11.5, fontweight="bold")
+        ax.text(xk, 2.62 * oben, kat, ha="center", va="center", fontsize=max(11.5, pt + 0.5), fontweight="bold")
         for j, u in enumerate(liste):
             text, status = (u, "offen") if isinstance(u, str) else u
             if status not in {"offen", "bestaetigt", "verworfen"}:
                 raise DatenFehler(f"Unbekannter Status: {status}")
             status_da.add(status)
-            t = 0.12 + 0.76 * (j + 0.5) / max(len(liste), 3)
+            t = 0.12 + 0.76 * (j + 0.5) / max(dicht, 2 if pt > 12 else 3)
             y, x = 2.35 * oben * (1 - t), xk + 0.75 * t
             ax.plot([x - 0.22, x], [y, y], color=ACHSE, lw=1.2)
             mark = {"offen": "", "bestaetigt": "✔ ", "verworfen": "✕ "}[status]
-            ax.text(x - 0.28, y, mark + _zwei_zeilen(text, zeichen), ha="right", va="center", linespacing=1.05, fontsize=10, color=TINTE2 if status == "verworfen" else TINTE, fontweight="bold" if status == "bestaetigt" else "normal", family=["DejaVu Sans"] if mark else None)
+            ax.text(x - 0.28, y, _umbruch(mark + text, zeichen), ha="right", va="center", linespacing=1.05, fontsize=pt, color=TINTE2 if status == "verworfen" else TINTE, fontweight="bold" if status == "bestaetigt" else "normal", family=schrift)
     if status_da - {"offen"}:
-        ax.text(0.2, -2.98, "✔ mit Daten bestätigt    ✕ verworfen    ohne Zeichen: offen", fontsize=9.5, color=TINTE2, family=["DejaVu Sans"], va="bottom")
+        ax.text(0.2, -2.98, "✔ mit Daten bestätigt    ✕ verworfen    ohne Zeichen: offen", fontsize=max(9.5, pt - 2.5), color=TINTE2, family=schrift, va="bottom")
     return fig
 
 

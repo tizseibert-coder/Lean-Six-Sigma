@@ -247,7 +247,16 @@ def _zeichne(deck, s, sp, ordner, x, y, w, h, tmp: Path):
             m = {str(p): float(k.mitte[k.phase == p].mean()) for p in dict.fromkeys(k.phase)}
         n = [float((k.phase == p).sum()) for p in dict.fromkeys(k.phase)]
         return [*m.values(), *map(float, k.og), *map(float, k.ug), *n, float(len(k.punkte))], m, f"n = {len(k.punkte)}"
-    if art == "boxplot":
+    if art == "boxplot" and isinstance(sp.get("gruppe"), list):
+        v = zahlen(df, sp.get("wert"))
+        g = {}
+        for name in sp["gruppe"]:
+            sl = _spalte(df, {"gruppe": name}, "gruppe")
+            g[str(name)] = {str(a): b.to_numpy() for a, b in sorted(v.groupby(sl), key=lambda t: _folge(sp, name, t[0]))}
+        fig = dg.boxplot_reihe(g, "", "", sp.get("einheit", ""), sp.get("usg"), sp.get("osg"), sp.get("hervorheben"))
+        m, n = {}, len(v)
+        werte = [z for x in g.values() for b in x.values() for z in (float(b.mean()), float(np.median(b)), float(len(b)))]
+    elif art == "boxplot":
         g = {str(a): b.to_numpy() for a, b in zahlen(df, sp.get("wert")).groupby(_spalte(df, sp, "gruppe"), sort=False)}
         fig = dg.boxplot(g, "", "", sp.get("einheit", ""))
         m = {a: float(b.mean()) for a, b in g.items()}
@@ -266,6 +275,12 @@ def _zeichne(deck, s, sp, ordner, x, y, w, h, tmp: Path):
         raise DatenFehler(f"Unbekanntes Diagramm '{art}'. Möglich: regelkarte, pareto, boxplot, histogramm, streudiagramm, ishikawa, wertstrom oder bild")
     deck.bild(s, dg.speichere(fig, tmp / f"b{len(list(tmp.iterdir()))}.png"), x, y, w, h, alt)
     return werte, m, f"n = {n}"
+
+
+def _folge(sp, merkmal, wert):
+    """Reihenfolge der Gruppen: wie in 'folge' genannt, sonst alphabetisch."""
+    f = [str(x) for x in (sp.get("folge") or {}).get(merkmal, [])]
+    return (f.index(str(wert)) if str(wert) in f else len(f), str(wert))
 
 
 def _filter(df, f: dict):

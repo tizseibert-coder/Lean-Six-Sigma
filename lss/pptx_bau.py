@@ -389,7 +389,8 @@ class Deck:
         ax.tick_labels.number_format, ax.tick_labels.number_format_is_linked = "0", False
         punkte = [f"{v:.6f}".rstrip("0") for v in k.punkte[np.isfinite(k.punkte)]]
         dez = min(max(len(v.split(".")[1]) for v in punkte), 3) if erg.art == "I-MR" else None
-        fmt = (lambda v: f"{v:,.{max(dez, 1)}f}".replace(",", "'")) if dez is not None else zahl
+        roh = (lambda v: f"{v:,.{max(dez, 1)}f}".replace(",", "'")) if dez is not None else zahl
+        fmt = lambda v: roh(v).replace("-", "\u2212")  # Minuszeichen statt Trennstrich: kein Umbruch vor der Zahl
         kurz = {"Obere Regelgrenze": "Obere Grenze", "Untere Regelgrenze": "Untere Grenze", "Mittelwert": "Mittel"}
         rand = breite(f"Obere Grenze {fmt(k.og[-1])}", 12) + 0.3
         links = breite(f"{zahl(o)} {einheit}", 12) + 0.2

@@ -1,0 +1,5 @@
+schritt;fehler;folge;ursache;bedeutung;auftreten;entdeckung;massnahme;verantwortlich;termin
+Umbau melden;Umbau wird nicht gemeldet;Sollgewicht bleibt falsch;Meldung geht vergessen;7;5;6;Auftrag schliesst nur mit Freigabe;Werkzeugbau;2026-07-06
+Gewicht freigeben;Freigabe fehlt beim Start;Produktion steht;Zuständige Person abwesend;8;4;2;Vorläufige Freigabe für 24 Stunden;Schichtleitung Spritzguss;2026-07-06
+Gewicht eintragen;Tippfehler;Bestand weicht ab;Eingabe von Hand;7;3;5;Zweite Person prüft ab 5 % Änderung;Stammdatenpflege;2026-07-06
+Gewicht messen;Waage falsch benutzt;Gewicht ungenau;Arbeitsanweisung fehlt;5;2;4;;;

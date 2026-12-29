@@ -44,7 +44,7 @@ diagramm:
 |---|---|---|
 | `regelkarte` | `wert`, `phase`, `zeit`, `karte` (imr, xbar, p, np, c, u), `gruppe`, `umfang` | bearbeitbar |
 | `pareto` | `kategorie`, `anzahl`, `hervorheben` | bearbeitbar |
-| `boxplot` | `wert`, `gruppe` | Bild |
+| `boxplot` | `wert`, `gruppe`; mit `gruppe: [Maschine, Schicht, Werkzeug]` stehen 2 bis 4 Merkmale nebeneinander, dazu `usg`, `osg`, `hervorheben` und `folge: {Schicht: [Früh, Spät, Nacht]}` | Bild |
 | `histogramm` | `wert`, `usg`, `osg` | Bild |
 | `streudiagramm` | `x`, `y` | Bild |
 | `ishikawa`, `wertstrom` | nur `datei` (Vorlagen unter `vorlagen/`) | Bild |

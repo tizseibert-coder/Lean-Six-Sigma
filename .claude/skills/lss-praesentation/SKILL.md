@@ -63,4 +63,4 @@ Solange Mängel offen sind, steht «ENTWURF» auf jeder Folie. Der Abgleich zeig
 
 Umfang, Form und Bewertung gibt der Anbieter vor. Bei inspire sind sie nicht veröffentlicht: vor dem Ausarbeiten nachfragen, auch ob KI-Hilfe erlaubt ist. Die Folien stützen den Vortrag. Verstehen und erklären muss die Person das Projekt selbst.
 
-Ein vollständiges Beispiel mit künstlichen Daten liegt unter `beispiele/ruestzeit/praesentationen/`.
+Beispiele mit künstlichen Daten: Zertifizierung unter `beispiele/rohmaterial/praesentationen/`, Abschluss und A3 unter `beispiele/ruestzeit/praesentationen/`.

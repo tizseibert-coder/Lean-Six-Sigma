@@ -4,7 +4,9 @@ Eine Werkstatt für [Claude Code](https://code.claude.com/docs/en/overview), mit
 
 ![Regelkarte der Rüstzeit vor und nach der Umstellung](docs/bilder/regelkarte.png)
 
-*Aus dem [Beispielprojekt](beispiele/ruestzeit/) mit künstlichen Daten.*
+*Aus dem [Übungsprojekt Rüstzeit](beispiele/ruestzeit/) mit künstlichen Daten.*
+
+**So sieht ein fertiges Projekt aus:** Das [Vorzeigeprojekt Rohmaterialdifferenz](beispiele/rohmaterial/) führt von Define bis Control, mit [24 Folien als PDF](beispiele/rohmaterial/praesentationen/zertifizierung.pdf). Alle Zahlen sind erfunden.
 
 ## Was du damit machen kannst
 
@@ -101,6 +103,7 @@ Lege nirgends sonst Firmendaten oder Kursunterlagen ab. Mehr dazu im [Plan, Absc
 
 | Ordner | Inhalt |
 |---|---|
+| [`beispiele/rohmaterial/`](beispiele/rohmaterial/) | Vorzeigeprojekt im Spritzguss, vollständig von Define bis Control, mit [Zertifizierungspräsentation](beispiele/rohmaterial/praesentationen/zertifizierung.pptx), erfundene Daten |
 | [`beispiele/ruestzeit/`](beispiele/ruestzeit/) | Übungsprojekt mit künstlichen Daten bis vor das letzte Gate, mit [Abschlusspräsentation](beispiele/ruestzeit/praesentationen/abschluss.pptx) und [A3](beispiele/ruestzeit/praesentationen/a3.pptx) |
 | [`docs/`](docs/) | [Analyse](docs/ANALYSE.md) der Methode und Zertifizierungen, [Plan](docs/PLAN.md), [Quellen](docs/QUELLEN.md) mit Prüfstand |
 | [`lernen/`](lernen/) | Übungsfragen |

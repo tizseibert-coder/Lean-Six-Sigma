@@ -1,0 +1,17 @@
+problem: "Sollgewichte stimmen nicht"
+ursachen:
+  Methode:
+    - {text: "Umbau löst keine Neuvermessung aus", status: bestaetigt, beleg: auswertungen/ursachen.md}
+    - "Keine Freigabe bei Änderungen"
+  Messung:
+    - "Gewicht wird selten nachgemessen"
+    - "Wägen ohne Arbeitsanweisung"
+  Material:
+    - "Rezeptur geändert"
+  Maschine:
+    - {text: "Unterschied zwischen Maschinen", status: verworfen, beleg: auswertungen/ursachen.md}
+  Mensch:
+    - {text: "Unterschied zwischen Schichten", status: verworfen, beleg: auswertungen/ursachen.md}
+    - "Tippfehler beim Eintragen"
+  Umfeld:
+    - "Niemand ist für Sollgewichte zuständig"

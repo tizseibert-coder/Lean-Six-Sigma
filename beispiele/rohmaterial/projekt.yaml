@@ -1,0 +1,71 @@
+# Vorzeigeprojekt mit erfundenen Daten. Kein echter Betrieb, kein Zertifizierungsnachweis.
+name: "Rohmaterialdifferenz im Spritzguss senken"
+uebung: true
+zertifizierung: null
+charter:
+  problem: "Von Januar bis April 2026 lag der Granulatbestand im System bei jeder der 30 Zählungen über dem gezählten Bestand, im Mittel um 7.5 % des gebuchten Verbrauchs. Jede Differenz wird von Hand gesucht und korrigiert, und die Planung rechnet mit Material, das nicht da ist."
+  ziel: "Bis 7. Oktober 2026 weicht der Bestand bei jeder Zählung höchstens 5 % ab, und höchstens 5 % der Artikel haben ein falsches Sollgewicht"
+  im_umfang: "Hauptgranulat im Spritzguss, Pflege und Freigabe der Sollgewichte, Zählung und Korrektur"
+  nicht_im_umfang: "Einstellung des Spritzgussprozesses, andere Materialien, neue Software"
+  sponsor: "Werkleitung"
+  leitung: "Green Belt in Ausbildung"
+  team: ["Materialplanung", "Werkzeugbau", "Schichtleitung Spritzguss", "Stammdatenpflege"]
+  start: 2026-04-07
+  ende: 2026-10-07
+kennzahl:
+  name: "KPI 1 Lagerbestand: Abweichung System gegen Zählung"
+  einheit: "%"
+  richtung: kleiner
+  operationale_definition: "(Bestand im System minus gezählter Bestand) geteilt durch den seit der letzten Zählung gebuchten Verbrauch. Gezählt wird montags und donnerstags vor der Frühschicht, danach wird korrigiert"
+  spezifikation: {unten: -5, oben: 5}
+  basis: {wert: 7.5, zeitraum: "5. Januar bis 16. April 2026", n: 30, stabil: true, beleg: auswertungen/bestand.md}
+  zielwert: 5
+  ergebnis: {wert: 0.8, zeitraum: "13. Juli bis 1. Oktober 2026", n: 24, stabil: true, beleg: auswertungen/bestand.md}
+kennzahl_2:
+  name: "KPI 2 Sollgewichte: Anteil Artikel mit mehr als 5 % Abweichung"
+  einheit: "%"
+  operationale_definition: "(gemessenes minus hinterlegtes Gewicht) geteilt durch das hinterlegte Gewicht, je Artikel ein Mittel aus fünf Schüssen"
+  basis: {wert: 40.7, cpk: 0.01, n: 150, beleg: auswertungen/sollgewichte.md}
+  zielwert: 5
+  ergebnis: {wert: 0, cpk: 1.66, n: 150, beleg: auswertungen/sollgewichte.md}
+stakeholder:
+  - {name: "Materialplanung", rolle: "nutzt den Bestand, künftige Prozesseignerin", haltung: unterstuetzt, massnahme: "führt die Regelkarte"}
+  - {name: "Werkzeugbau", rolle: "meldet Umbauten", haltung: neutral, massnahme: "Meldung ist ein Feld auf dem bestehenden Auftrag, kein neues Formular"}
+  - {name: "Schichtleitung Spritzguss", rolle: "misst das Gewicht", haltung: unterstuetzt, massnahme: "hat die Arbeitsanweisung zum Wägen mitgeschrieben"}
+  - {name: "Controlling", rolle: "bestätigt den Nutzen", haltung: neutral, massnahme: "legt den Rechenweg vor dem Start mit fest"}
+messsystem: {art: gage_rr, ergebnis: gut, beleg: auswertungen/messsystem.md}
+hypothesen:
+  - {id: H1, aussage: "Nach einem Werkzeugumbau bleibt das alte Sollgewicht im System", status: bestaetigt, befund: "60 von 63 Artikeln mit umgebautem Werkzeug liegen ausserhalb, aber nur 1 von 87 ohne Umbau", beleg: auswertungen/ursachen.md}
+  - {id: H2, aussage: "Falsche Sollgewichte erzeugen die Bestandsdifferenz", status: bestaetigt, befund: "Sie erklären rechnerisch 6'779 von 9'399 kg, also 72 %", beleg: auswertungen/ursachen.md}
+  - {id: H3, aussage: "Einzelne Maschinen verursachen die Abweichung", status: verworfen, befund: "Die Maschine erklärt 2.7 % der Streuung, vereinbarte Grenze sind 10 %", beleg: auswertungen/ursachen.md}
+  - {id: H4, aussage: "Einzelne Schichten verursachen die Abweichung", status: verworfen, befund: "Die Schicht erklärt 0.9 % der Streuung", beleg: auswertungen/ursachen.md}
+  - {id: H5, aussage: "Anfahr- und Spülmaterial wird nicht gebucht", status: offen, befund: "Könnte einen Teil der übrigen 2'620 kg erklären, wurde nicht gemessen", beleg: null}
+loesungen:
+  - {id: L1, aussage: "Umbauauftrag schliesst erst, wenn das Gewicht neu gemessen und freigegeben ist", ursache: H1, status: "eingeführt"}
+  - {id: L2, aussage: "Alle 150 Sollgewichte neu gemessen und korrigiert", ursache: H1, status: "eingeführt"}
+  - {id: L3, aussage: "Das System bucht nur mit freigegebenem Sollgewicht ab", ursache: H2, status: "eingeführt"}
+risiken:
+  - {risiko: "Umbau wird nicht gemeldet, das Gewicht bleibt alt", massnahme: "Auftrag lässt sich ohne Freigabe nicht schliessen", verantwortlich: "Werkzeugbau"}
+  - {risiko: "Produktion steht, weil die Freigabe fehlt", massnahme: "Schichtleitung darf für 24 Stunden vorläufig freigeben", verantwortlich: "Schichtleitung Spritzguss"}
+  - {risiko: "Tippfehler beim Eintragen", massnahme: "Zweite Person prüft ab 5 % Änderung", verantwortlich: "Stammdatenpflege"}
+pilot: {zeitraum: "8. bis 19. Juni 2026", ergebnis: "Ablauf mit 20 Artikeln erprobt; die vorläufige Freigabe kam danach dazu", beleg: auswertungen/pilot.md}
+kontrollplan:
+  beleg: auswertungen/kontrollplan.csv
+  prozesseigner: "Materialplanung"
+  reaktionsplan: "Bei einem Signal oder mehr als 5 % Abweichung prüft die Materialplanung am selben Tag die Umbauten seit der letzten Zählung"
+nutzen:
+  art: kapazitaet
+  berechnung: "91 Korrekturen weniger pro Jahr x 2 Stunden x 70 CHF pro Stunde"
+  erwartet_chf: 10000
+  bestaetigt_chf: 12740
+  bestaetigt_durch: "Controlling"
+  weich: "Die Planung kann sich auf den Bestand verlassen"
+gates:
+  define: {entscheid: bestanden, datum: 2026-04-20, durch: "Werkleitung"}
+  measure: {entscheid: bestanden, datum: 2026-05-18, durch: "Werkleitung"}
+  analyze: {entscheid: bestanden, datum: 2026-06-01, durch: "Werkleitung"}
+  improve: {entscheid: bestanden, datum: 2026-07-10, durch: "Werkleitung"}
+  control: {entscheid: bestanden, datum: 2026-10-05, durch: "Werkleitung"}
+entscheide:
+  - {datum: 2026-04-27, entscheid: "Wägen zuerst nachschulen, dann die Artikel messen, weil das Messsystem nur bedingt brauchbar war", durch: "Projektleitung"}
+  - {datum: 2026-06-01, entscheid: "Anfahr- und Spülmaterial nicht weiter verfolgen, weil die Sollgewichte für das Ziel reichen", durch: "Werkleitung"}

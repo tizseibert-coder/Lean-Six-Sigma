@@ -1,0 +1,5 @@
+prozessschritt;merkmal;vorgabe;messmethode;stichprobe;haeufigkeit;regelkarte;verantwortlich;reaktion_bei_signal;ablage
+Bestand zählen;KPI 1 Abweichung System gegen Zählung;höchstens 5 %;Zählung vor der Frühschicht;ganzer Bestand;zweimal pro Woche;Einzelwerte;Materialplanung;Umbauten seit der letzten Zählung am selben Tag prüfen;Regelkarte Bestand
+Sollgewicht prüfen;KPI 2 Abweichung vom Sollgewicht;höchstens 5 %;Mittel aus fünf Schüssen auf der Waage;10 zufällige Artikel;jeden Monat;Einzelwerte;Schichtleitung Spritzguss;Artikel neu messen, Umbauliste abgleichen;Liste Sollgewichte
+Umbau abschliessen;Freigabe des neuen Gewichts;vor dem Produktionsstart;Feld im Umbauauftrag;jeder Umbau;laufend;keine;Werkzeugbau;Auftrag bleibt offen, vorläufige Freigabe höchstens 24 Stunden;Umbauauftrag
+Waage;Gage R&R;unter 10 %;10 Teile, 3 Personen, je 3 Wägungen;eine Studie;jedes Jahr;keine;Schichtleitung Spritzguss;nachschulen und Studie wiederholen;Messmittelakte
