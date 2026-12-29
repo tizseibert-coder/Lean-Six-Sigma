@@ -107,6 +107,28 @@ def pruefe(d: dict, phase: str) -> dict:
     return {"phase": phase, "bereit": not offen, "offen": offen, "hinweise": hinweise}
 
 
+SKILL = {p: f"lss-{p}" for p in PHASEN}
+
+
+def status(d: dict) -> dict:
+    """Kurzer Stand für den Einstieg: Phase, Gates, offene Punkte, nächster Skill."""
+    ph = aktuelle_phase(d)
+    r = pruefe(d, ph or "control")
+    eigene = [x for x in r["offen"] if x.startswith((ph or "control") + ":")]
+    if ph is None:
+        weiter = "Projekt ist abgeschlossen: Lehren festhalten und Nachweis fürs Portfolio ablegen."
+    elif r["bereit"]:
+        weiter = f"Gate {ph} prüfen lassen (Skill lss-gate-review)."
+    else:
+        frueher = [x for x in r["offen"] if x not in eigene]
+        weiter = f"Zuerst Lücken früherer Phasen schliessen: {frueher[0]}" if frueher else f"Mit Skill {SKILL[ph]} weiterarbeiten: {eigene[0]}"
+    hyp = d.get("hypothesen") or []
+    return {"projekt": d.get("name"), "phase": ph or "abgeschlossen", "gates": {p: _hol(d, f"gates.{p}.entscheid") or "offen" for p in PHASEN},
+            "kennzahl": {"name": _hol(d, "kennzahl.name"), "basis": _hol(d, "kennzahl.basis.wert"), "zielwert": _hol(d, "kennzahl.zielwert"), "ergebnis": _hol(d, "kennzahl.ergebnis.wert"), "einheit": _hol(d, "kennzahl.einheit")},
+            "ursachen": {s: sum(h.get("status") == s for h in hyp) for s in ("bestaetigt", "verworfen", "offen")}, "ende": _hol(d, "charter.ende"),
+            "offene_punkte": r["offen"], "aussage": weiter, "warnungen": r["hinweise"]}
+
+
 def aktuelle_phase(d: dict) -> str | None:
     """Erste Phase ohne bestandenes Gate; None nach Abschluss."""
     return next((p for p in PHASEN if _hol(d, f"gates.{p}.entscheid") != "bestanden"), None)

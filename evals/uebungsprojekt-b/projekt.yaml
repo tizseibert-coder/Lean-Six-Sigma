@@ -1,0 +1,42 @@
+name: "Fehlerhafte Lieferscheine senken"
+uebung: true
+zertifizierung: null
+charter:
+  problem: "Von Juli bis September 2026 waren im Versand Werk Nord 186 von 4'120 Lieferscheinen fehlerhaft (4.5 %), zugesagt sind höchstens 2 %. Kunden sperren Zahlungen, und der Innendienst korrigiert jeden Fall von Hand."
+  ziel: "Anteil fehlerhafter Lieferscheine von 4.5 % auf höchstens 2 % bis 30. Juni 2027, ohne die Durchlaufzeit im Versand von heute 25 Minuten zu erhöhen. 2 % ist die Zusage im Rahmenvertrag mit den drei grössten Kunden."
+  im_umfang: "Lieferscheine Inland, Versand Werk Nord, vom Auftrag im System bis zum Ausdruck"
+  nicht_im_umfang: "Export, Rechnungen, Wechsel des ERP-Systems"
+  sponsor: "Leitung Logistik; hat Auftrag und 2 Stunden pro Woche für vier Teammitglieder am 15. Dezember 2026 schriftlich freigegeben"
+  leitung: "Green Belt in Ausbildung"
+  team: ["Versand Früh", "Versand Spät", "Innendienst", "IT-Anwendung"]
+  start: 2027-01-11
+  ende: 2027-06-30
+kennzahl:
+  name: "Anteil fehlerhafter Lieferscheine"
+  einheit: "%"
+  richtung: kleiner
+  operationale_definition: "Lieferschein mit mindestens einer Abweichung zum Auftrag in Adresse, Artikel, Menge oder Referenz; gezählt je Lieferschein, nicht je Fehler. Wird in Measure mit zwei Personen geprüft"
+  spezifikation: {unten: null, oben: 2}
+  basis: {wert: 4.5, zeitraum: "Juli bis September 2026, aus Reklamationsliste, in Measure zu bestätigen", n: 4120, stabil: null, beleg: null}
+  zielwert: 2
+  ergebnis: {wert: null, zeitraum: null, n: null, stabil: null, beleg: null}
+stakeholder:
+  - {name: "Teamleitung Versand", rolle: "künftiger Prozesseigner", haltung: unterstuetzt, massnahme: "nimmt an jedem Teamtreffen teil"}
+  - {name: "Innendienst", rolle: "korrigiert Fehler", haltung: unterstuetzt, massnahme: "liefert Reklamationsliste wöchentlich"}
+  - {name: "IT-Anwendung", rolle: "pflegt Stammdaten", haltung: neutral, massnahme: "Leitung Logistik klärt bis 15. Januar 2027 den Zeitbedarf mit der IT-Leitung"}
+messsystem: {art: attributiv, ergebnis: null, beleg: null}
+hypothesen: []
+loesungen: []
+risiken: []
+nutzen:
+  berechnung: "weniger fehlerhafte Lieferscheine pro Jahr x 18 Minuten Korrektur x Kostensatz Innendienst; freie Kapazität, mit Controlling am 14. Dezember 2026 vereinbart. Gesperrte Zahlungen werden separat als Zinswirkung ausgewiesen"
+  erwartet_chf: null
+  bestaetigt_chf: null
+  bestaetigt_durch: null
+gates:
+  define: {entscheid: null, datum: null, durch: null}
+  measure: {entscheid: null, datum: null, durch: null}
+  analyze: {entscheid: null, datum: null, durch: null}
+  improve: {entscheid: null, datum: null, durch: null}
+  control: {entscheid: null, datum: null, durch: null}
+entscheide: []

@@ -290,3 +290,43 @@ def ishikawa(problem: str, ursachen: dict[str, list], titel: str, untertitel="M�
     if status_da - {"offen"}:
         ax.text(0.2, -2.98, "✔ mit Daten bestätigt    ✕ verworfen    ohne Zeichen: offen", fontsize=9.5, color=TINTE2, family=["DejaVu Sans"], va="bottom")
     return fig
+
+
+def wertstrom(e: dict, titel: str, untertitel=""):
+    """Wertstrom aus lean.wertstrom: Bestand, Schritte und Zeitleiste."""
+    import textwrap
+
+    s = e["schritte"]
+    if len(s) > 8:
+        raise DatenFehler("Höchstens 8 Schritte je Bild. Schritte zusammenfassen.")
+    n = len(s)
+    fig = plt.figure(figsize=(max(9, 1.9 * n + 2.4), 5.4))
+    fig.text(0.03, 0.96, titel, fontsize=15, fontweight="bold", va="top")
+    fig.text(0.03, 0.89, untertitel or f"Taktzeit {zahl(e['taktzeit_min'])} min", fontsize=10.5, color=TINTE2, va="top")
+    ax = fig.add_axes([0.02, 0.04, 0.96, 0.79])
+    ax.axis("off")
+    ax.set_xlim(0, n + 0.75)
+    ax.set_ylim(0, 4.2)
+    for i, p in enumerate(s + [None]):
+        best = p["bestand_davor"] if p else e["bestand_fertig"]
+        tage = p["wartezeit_tage"] if p else e["wartezeit_fertig_tage"]
+        x = i + 0.2
+        if best:
+            ax.plot([x - 0.11, x + 0.11, x, x - 0.11], [2.75, 2.75, 3.2, 2.75], color=REIHEN[1], lw=1.8, solid_joinstyle="round")
+            ax.text(x, 2.62, f"{zahl(best)} Stk.", ha="center", va="top", fontsize=9.5)
+        ax.plot([i, i + 0.4 if p else i + 0.4], [0.95, 0.95], color=TINTE2, lw=1.6)
+        ax.text(x, 1.02, f"{zahl(tage)} Tage" if tage else "0", ha="center", va="bottom", fontsize=9.5, color=TINTE2)
+        if not p:
+            continue
+        eng = p["name"] == e["engpass"]
+        ueber = p["auslastung_prozent"] > 100
+        f = SIGNAL if ueber else REIHEN[0] if eng else ACHSE
+        ax.add_patch(matplotlib.patches.FancyBboxPatch((i + 0.44, 2.0), 0.52, 1.6, boxstyle="round,pad=0,rounding_size=0.04", fc="#eef4fc" if eng and not ueber else FLAECHE, ec=f, lw=2 if eng or ueber else 1.4))
+        ax.text(i + 0.7, 3.42, textwrap.fill(p["name"], 13), ha="center", va="top", fontsize=10.5, fontweight="bold", linespacing=1.05)
+        ax.text(i + 0.7, 2.48, f"{zahl(p['bearbeitungszeit_min'])} min\n{p['auslastung_prozent']:.0f} % Takt", ha="center", va="center", fontsize=9, color=TINTE2, linespacing=1.3)
+        if eng or ueber:
+            ax.text(i + 0.7, 3.72, " und ".join(x for x, ja in (("Engpass", eng), ("über Takt", ueber)) if ja), ha="center", fontsize=9.5, fontweight="bold")
+        ax.plot([i + 0.4, i + 0.4, i + 1, i + 1], [0.95, 0.55, 0.55, 0.95], color=TINTE2, lw=1.6)
+        ax.text(i + 0.7, 0.48, f"{zahl(p['bearbeitungszeit_min'])} min", ha="center", va="top", fontsize=9.5, color=TINTE2)
+    ax.text(0, 0.02, f"Durchlaufzeit {zahl(e['durchlaufzeit_tage'])} Arbeitstage, davon {zahl(e['wertschoepfend_min'])} min wertschöpfend ({e['wertschoepfend_prozent']:.2f} %)", fontsize=11, fontweight="bold")
+    return fig

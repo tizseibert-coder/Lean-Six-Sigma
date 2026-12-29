@@ -93,6 +93,7 @@ def csv(tmp_path):
     "regelkarte D --art xbar --wert Zeit --gruppe Teil --bild B --titel T", "faehigkeit D --wert Zeit --osg 60 --zeit Tag --bild B --titel T", "vergleich D --wert Zeit --gruppe Phase --bild B --titel T",
     "vergleich D --wert Zeit --gruppe Linie", "zusammenhang D --zeile Linie --spalte Grund", "pareto D --kategorie Grund --bild B --titel T", "gage D --teil Teil --pruefer Prf --wert Zeit",
     "regression D --y Zeit --x Fehler", "streudiagramm D --x Fehler --y Zeit --bild B --titel T", "attributiv D --teil Teil --pruefer Prf --urteil Linie",
+    "auswahl beispiele/ideen.csv", "wertstrom beispiele/ruestzeit/wertstrom.yaml --bild B --titel T", "fmea beispiele/ruestzeit/fmea.csv", "nutzen --unterschied 13.5 --menge 800 --satz 1.5 --art kapazitaet",
     "anteile --k1 50 --n1 1000 --k2 30 --n2 1000", "dpmo --fehler 12 --einheiten 4000", "fallzahl --art mittelwerte --unterschied 2 --s 4", "holm H1=0.01 H2=0.04",
 ])
 def test_befehle_laufen(args, csv, tmp_path, capsys):

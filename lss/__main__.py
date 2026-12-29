@@ -7,7 +7,7 @@ import sys
 
 import numpy as np
 
-from . import daten, fallzahl, faehigkeit, hypothesen, msa, projekt, regelkarten, regression
+from . import auswahl, bewertung, daten, fallzahl, faehigkeit, hypothesen, lean, msa, projekt, regelkarten, regression
 from .daten import DatenFehler, lade, zahlen
 
 
@@ -189,10 +189,23 @@ def main(argv=None) -> int:
     q = neu("holm", "p-Werte mehrerer Hypothesen korrigieren", datei=False)
     q.add_argument("werte", nargs="+", help="Name=p, z. B. H1=0.03")
     q = neu("projekt", "Projektstand anlegen oder prüfen", datei=False)
-    q.add_argument("aktion", choices=["neu", "pruefen"])
+    q.add_argument("aktion", choices=["neu", "status", "pruefen"])
     q.add_argument("ordner")
     q.add_argument("--name")
     q.add_argument("--phase", help="Standard: aktuelle Phase")
+
+    neu("auswahl", "Projektideen vergleichen (Vorlage: vorlagen/ideen.csv)")
+    q = neu("wertstrom", "Taktzeit, Durchlaufzeit und Engpass (Vorlage: vorlagen/wertstrom.yaml)", bild=True)
+    neu("fmea", "Risiken ordnen (Vorlage: vorlagen/fmea.csv)")
+    q = neu("nutzen", "Jährlichen Nutzen mit Bereich rechnen", datei=False)
+    q.add_argument("--unterschied", type=float, required=True, help="Verbesserung je Vorgang, positiv")
+    q.add_argument("--von", type=float, help="untere Grenze der Verbesserung")
+    q.add_argument("--bis", type=float, help="obere Grenze der Verbesserung")
+    q.add_argument("--menge", type=float, required=True, help="Vorgänge pro Jahr")
+    q.add_argument("--satz", type=float, required=True, help="CHF je Einheit der Verbesserung")
+    q.add_argument("--art", choices=list(bewertung.ARTEN), required=True)
+    q.add_argument("--kosten", type=float, default=0, help="einmalige Kosten")
+    q.add_argument("--laufend", type=float, default=0, help="laufende Kosten pro Jahr")
 
     a = p.parse_args(argv)
     try:
@@ -325,6 +338,19 @@ def _lauf(a) -> int:
         if any(not 0 <= v <= 1 for v in pw.values()):
             raise DatenFehler("p-Werte müssen zwischen 0 und 1 liegen.")
         ausgabe(hypothesen.korrigiere(pw), a.json)
+    elif b == "auswahl":
+        ausgabe(auswahl.bewerte(lade(a.datei)), a.json)
+    elif b == "wertstrom":
+        d = lean.lade(a.datei)
+        e = lean.wertstrom(d)
+        ausgabe(e, a.json)
+        _bild(a, lambda g: g.wertstrom(e, a.titel, a.untertitel))
+    elif b == "fmea":
+        ausgabe(bewertung.fmea(lade(a.datei)), a.json)
+    elif b == "nutzen":
+        ausgabe(bewertung.nutzen(a.unterschied, a.menge, a.satz, a.art, a.von, a.bis, a.kosten, a.laufend), a.json)
+    elif b == "projekt" and a.aktion == "status":
+        ausgabe(projekt.status(projekt.lade(a.ordner)), a.json)
     elif b == "projekt":
         if a.aktion == "neu":
             if not a.name:
@@ -344,4 +370,8 @@ def _lauf(a) -> int:
 
 
 if __name__ == "__main__":
+    import signal
+
+    if hasattr(signal, "SIGPIPE"):  # «| head» soll keine Fehlermeldung auslösen
+        signal.signal(signal.SIGPIPE, signal.SIG_DFL)
     sys.exit(main())

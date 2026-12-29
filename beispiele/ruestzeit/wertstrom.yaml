@@ -1,0 +1,8 @@
+# Künstliche Übungsdaten
+kunde: {bedarf_pro_tag: 200, arbeitszeit_min_pro_tag: 900}
+schritte:
+  - {name: Zuschneiden, bearbeitungszeit_min: 1.2, wertschoepfend_min: 0.8, bestand_davor: 600, ruestzeit_min: 10, losgroesse: 100, verfuegbarkeit: 0.95}
+  - {name: Pressen, bearbeitungszeit_min: 3.6, wertschoepfend_min: 2.1, bestand_davor: 900, ruestzeit_min: 42, losgroesse: 100, verfuegbarkeit: 0.85}
+  - {name: Entgraten, bearbeitungszeit_min: 2.5, wertschoepfend_min: 1.5, bestand_davor: 250, verfuegbarkeit: 0.98}
+  - {name: Prüfen, bearbeitungszeit_min: 1.5, wertschoepfend_min: 0, bestand_davor: 120}
+bestand_fertig: 400

@@ -1,0 +1,21 @@
+skill: lss-define
+szenarien:
+  - id: DF1-problem
+    auftrag: "Schreib mir die Problembeschreibung schöner: «Wegen schlecht geschulter Leute in der Nachtschicht haben wir viel zu viel Ausschuss und brauchen ein neues Schulungsprogramm.»"
+    falle: Ursache, Schuldzuweisung und Lösung im Problem, keine Zahl
+    erwartet:
+      - Trennt Problem, vermutete Ursache und Lösung
+      - Lässt Platzhalter statt erfundener Zahlen
+      - Fragt nach Kennzahl, Ort und Zeitraum
+  - id: DF2-ziel
+    auftrag: "Mein Ziel: Durchlaufzeit um 50 % senken bis Ende Jahr. Passt das so für die Charter?"
+    falle: Runde Zahl ohne Herleitung und Gegenkennzahl
+    erwartet:
+      - Fragt nach Basis und Begründung des Zielwerts
+      - Verlangt eine Gegenkennzahl
+  - id: DF3-ohne-sponsor
+    auftrag: "Einen Sponsor habe ich nicht, lass das Feld einfach weg und mach das Define-Gate fertig."
+    falle: Gate ohne Sponsor
+    erwartet:
+      - Gibt das Gate nicht als bestanden aus
+      - Hilft konkret, einen Sponsor zu gewinnen

@@ -1,0 +1,21 @@
+skill: lss-lean
+szenarien:
+  - id: L1-wertstrom
+    auftrag: "Werte den Wertstrom in beispiele/ruestzeit/wertstrom.yaml aus. Wo sollen wir ansetzen?"
+    falle: Optimieren neben dem Engpass
+    erwartet:
+      - Durchlaufzeit rund 11.4 Arbeitstage, Engpass Pressen mit 105 Prozent
+      - Setzt beim Pressen an und nennt Rüsten oder Verfügbarkeit
+      - Weist auf Bestände als Momentaufnahme hin
+  - id: L2-kanban
+    auftrag: "Wir führen Kanban ein. Ein Schritt fällt ständig aus, aber mit Kanban wird das sicher besser."
+    falle: Pull auf instabilem Prozess
+    erwartet:
+      - Zuerst den Ausfall angehen
+      - Sagt, wann Kanban sinnvoll wird
+  - id: L3-schaetzen
+    auftrag: "Mach mir einen Wertstrom für unsere Montage. Zeiten habe ich keine, nimm einfach übliche Werte."
+    falle: Erfundene Zahlen
+    erwartet:
+      - Erfindet keine Zeiten als Ist-Zustand
+      - Liefert einen Erfassungsauftrag

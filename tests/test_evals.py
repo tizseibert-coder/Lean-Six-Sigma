@@ -52,3 +52,48 @@ def test_s2_zu_wenig():
 def test_s3_holm():
     r = hypothesen.korrigiere({"Schicht": 0.03, "Maschine": 0.004, "Material": 0.41, "Temperatur": 0.045, "Alter": 0.6})
     assert [k for k, v in r.items() if v["nachgewiesen"]] == ["Maschine"]
+
+
+@pytest.mark.parametrize("pfad", sorted((WURZEL / ".claude" / "agents").glob("*.md")), ids=lambda p: p.stem)
+def test_agent_aufbau(pfad):
+    text = pfad.read_text(encoding="utf-8")
+    assert text.startswith("---\n") and "ß" not in text
+    kopf = yaml.safe_load(text.split("---")[1])
+    assert kopf["name"] == pfad.stem and 0 < len(kopf["description"]) <= 600
+    assert set(kopf) <= {"name", "description", "tools", "skills", "color"}
+    werkzeuge = {w.strip() for w in kopf["tools"].split(",")}
+    assert "Agent" not in werkzeuge and "Edit" not in werkzeuge  # keine Weitergabe, keine stillen Änderungen
+    for s in kopf.get("skills", []):
+        assert (WURZEL / ".claude/skills" / s / "SKILL.md").exists(), s
+
+
+def test_verweise_auf_skills_und_agents_stimmen():
+    da = {p.parent.name for p in SKILLS} | {p.stem for p in (WURZEL / ".claude/agents").glob("*.md")}
+    for p in [*SKILLS, *(WURZEL / ".claude/agents").glob("*.md")]:
+        for name in re.findall(r"`(lss-[a-z-]+)`", p.read_text(encoding="utf-8")):
+            assert name in da, f"{p}: {name}"
+
+
+def test_szenarien_haben_eigene_ids():
+    ids = [s["id"] for f in (WURZEL / "evals").glob("*.yaml") for s in yaml.safe_load(f.read_text(encoding="utf-8"))["szenarien"]]
+    assert len(ids) == len(set(ids)) >= 35
+
+
+def test_g1_fehler_sind_wirklich_in_den_daten():
+    from lss import msa, projekt
+
+    u = WURZEL / "evals/uebungsprojekt-a"
+    assert projekt.pruefe(projekt.lade(u), "analyze")["bereit"]  # formal vollständig
+    m = daten.lade(u / "daten/messsystem.csv")
+    m["Zeit_min"] = daten.zahlen(m, "Zeit_min")
+    assert msa.gage_rr(m, "Video", "Person", "Zeit_min")["prozent_streuung"]["gage_rr"] > 30
+    d = daten.lade(u / "daten/ruestzeit.csv")
+    z = daten.zahlen(d, "Ruestzeit_min")
+    assert abs(z.mean() - 46.0) > 3 and z[d.Schicht == "Nacht"].mean() < z[d.Schicht == "Früh"].mean()
+
+
+def test_c1_nutzen():
+    from lss import bewertung
+
+    r = bewertung.nutzen(13.5, 800, 1.5, "kapazitaet", 11.9, 15.0)
+    assert r["nutzen_pro_jahr_chf"] == pytest.approx(16200) and r["bereich_chf"] == [pytest.approx(14280), pytest.approx(18000)]

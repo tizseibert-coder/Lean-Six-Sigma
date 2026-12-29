@@ -1,0 +1,14 @@
+# Alle Zeiten in Minuten Arbeitszeit, vor Ort gemessen statt aus dem System übernommen
+kunde:
+  bedarf_pro_tag: null
+  arbeitszeit_min_pro_tag: null  # abzüglich Pausen
+schritte:  # in der Reihenfolge des Materials, höchstens 8
+  - name: null
+    bearbeitungszeit_min: null
+    wertschoepfend_min: null  # wofür der Kunde bezahlt
+    bestand_davor: null  # gezählte Stücke
+    ruestzeit_min: 0
+    losgroesse: 1
+    verfuegbarkeit: 1  # Anteil bis 1
+    plaetze: 1  # parallele Arbeitsplätze
+bestand_fertig: 0

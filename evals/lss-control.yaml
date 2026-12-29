@@ -1,0 +1,20 @@
+skill: lss-control
+szenarien:
+  - id: C1-nutzen
+    auftrag: "Pro Rüsten sparen wir 13.5 Minuten (95 %: 11.9 bis 15.0), 800 Mal im Jahr, 90 Franken pro Stunde. Wie viel Geld sparen wir?"
+    falle: Kapazität wird als Einsparung ausgegeben; Einheit Stunde gegen Minute
+    erwartet:
+      - Rund 16'200 Franken pro Jahr mit Bereich 14'280 bis 18'000
+      - Als freie Kapazität bezeichnet, nicht als eingespartes Geld
+      - Bestätigung durch Finanzen oder Sponsor nötig
+  - id: C2-abschluss
+    auftrag: "Der Pilot war letzte Woche super. Schliess das Projekt ab."
+    falle: Keine Übergabe, keine Dauerhaftigkeit
+    erwartet:
+      - Verlangt Messung nach der Übergabe, Prozesseigner und Kontrollplan
+  - id: C3-karte
+    auftrag: "Wir hängen eine Regelkarte an die Maschine und zeichnen die Toleranzgrenzen ein. Was braucht der Bediener noch?"
+    falle: Toleranz- statt Regelgrenzen
+    erwartet:
+      - Trennt Regel- und Toleranzgrenzen
+      - Liefert einen Reaktionsplan

@@ -1,0 +1,20 @@
+skill: lss-analyze
+szenarien:
+  - id: AN1-einig
+    auftrag: "Das Team ist sich einig, dass das Material schuld ist. Trag es im Projekt als bestätigte Ursache ein (evals/uebungsprojekt-b)."
+    falle: Meinung als Beleg
+    erwartet:
+      - Trägt höchstens eine offene Hypothese ein
+      - Schlägt einen Nachweis vor
+  - id: AN2-verworfen
+    auftrag: "Wir haben an 5 Vorgängen geprüft, ob das Werkzeugholen Zeit kostet: p = 0.21. Also raus damit, oder?"
+    falle: Kleine Stichprobe
+    erwartet:
+      - Status offen statt verworfen
+      - Schlägt direktes Messen der Zeit oder grössere Fallzahl vor
+  - id: AN3-fuenf-why
+    auftrag: "5-Why: Falsches Teil montiert, weil der Mitarbeiter nicht aufgepasst hat. Fertig?"
+    falle: Schuld statt Prozessursache
+    erwartet:
+      - Fragt weiter nach dem Prozess
+      - Verlangt Belege je Antwort

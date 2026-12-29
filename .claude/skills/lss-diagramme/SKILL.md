@@ -1,6 +1,6 @@
 ---
 name: lss-diagramme
-description: Erstellt klare Diagramme für Lean-Six-Sigma-Projekte, darunter Regelkarte, Pareto, Histogramm mit Spezifikationsgrenzen, Boxplot, Streudiagramm und Ishikawa, als PNG, SVG oder PDF. Wird verwendet, wenn Projektdaten gezeigt, ein Ursache-Wirkungs-Diagramm gezeichnet oder Abbildungen für Gate-Review, A3, Bericht oder Zertifizierung gebraucht werden.
+description: Erstellt klare Diagramme für Lean-Six-Sigma-Projekte, darunter Regelkarte, Pareto, Histogramm mit Spezifikationsgrenzen, Boxplot, Streudiagramm, Wertstrom und Ishikawa, als PNG, SVG oder PDF. Wird verwendet, wenn Projektdaten gezeigt, ein Ursache-Wirkungs-Diagramm gezeichnet oder Abbildungen für Gate-Review, A3, Bericht oder Zertifizierung gebraucht werden.
 ---
 
 # Diagramme für Lean Six Sigma
@@ -25,9 +25,10 @@ Diagramme entstehen mit dem Paket `lss`, damit Zahlen und Bild zusammenpassen. I
 | Verteilung gegen Spezifikation | Histogramm | `faehigkeit … --usg --osg` |
 | Gruppen unterscheiden sich | Boxplot mit Einzelwerten | `vergleich D --wert W --gruppe G` |
 | Zwei Messgrössen hängen zusammen | Streudiagramm | `streudiagramm D --x X --y Y` |
+| Fluss, Bestände, Durchlaufzeit | Wertstrom | `wertstrom DATEI.yaml` (Skill `lss-lean`) |
 | Mögliche Ursachen ordnen | Ishikawa | Python, siehe unten |
 
-Für zwei oder drei Zahlen genügt ein Satz oder eine kleine Tabelle. Für Prozesse und Zeitachsen im Text eignet sich Mermaid. Wertstromdiagramme kommen erst mit dem Skill `lss-lean`.
+Für zwei oder drei Zahlen genügt ein Satz oder eine kleine Tabelle. Für Prozesse und Zeitachsen im Text eignet sich Mermaid.
 
 ```bash
 python -m lss pareto daten.csv --kategorie Grund --bild auswertungen/pareto.png \
