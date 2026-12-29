@@ -1,0 +1,379 @@
+# Eigene Übungsfragen auf Stufe Green Belt. Keine Fragen aus Prüfungen, Kursunterlagen oder Lehrbüchern.
+fragen:
+  - thema: grundlagen
+    frage: Ein Prozess liefert pünktlich, aber die Masse der Teile schwanken stark. Welcher Teil von Lean Six Sigma setzt hier zuerst an?
+    richtig: Six Sigma, weil es Streuung und Fehler verringert
+    falsch: ["Lean, weil es Streuung und Fehler verringert", "Six Sigma, weil es Bestände und Wartezeiten senkt", "Lean, weil es Messsysteme überprüft"]
+    erklaerung: Six Sigma zielt auf Streuung und Fehler, Lean auf Fluss und Verschwendung. In Projekten ergänzen sie sich.
+  - thema: grundlagen
+    frage: In welcher Phase wird entschieden, welche vermuteten Ursachen durch Daten bestätigt sind?
+    richtig: Analyze
+    falsch: ["Measure", "Improve", "Define"]
+    erklaerung: Measure beschreibt den Ausgangszustand, Analyze bestätigt Ursachen, Improve wählt und erprobt Lösungen.
+  - thema: grundlagen
+    frage: Was beschreibt Y = f(x) in einem Projekt?
+    richtig: Das Ergebnis Y hängt von den Einflussgrössen x ab
+    falsch: ["Der Nutzen Y hängt von der Zahl der Projekte x ab", "Die Einflussgrössen Y hängen vom Ergebnis x ab", "Der Kunde Y bestimmt die Kosten x"]
+    erklaerung: Y ist die Kennzahl, die verbessert werden soll. Gesucht werden die wenigen x, die sie wesentlich beeinflussen.
+  - thema: grundlagen
+    frage: Worin unterscheidet sich ein DMAIC-Projekt von PDCA im Alltag?
+    richtig: DMAIC ist ein befristetes Projekt mit Gates, PDCA läuft als Kreislauf weiter
+    falsch: ["DMAIC gilt nur für Büroprozesse, PDCA nur für die Fertigung", "DMAIC kommt ohne Daten aus, PDCA verlangt immer Statistik", "DMAIC beginnt mit der Lösung, PDCA beginnt mit der Kontrolle"]
+    erklaerung: Nach dem Abschluss übernimmt der Alltag. Dort sichern Standards und PDCA das Ergebnis und verbessern es weiter.
+  - thema: grundlagen
+    frage: Die Lösung für ein Problem ist bekannt, risikoarm und in einer Woche umsetzbar. Was ist sinnvoll?
+    richtig: Direkt umsetzen, Wirkung prüfen und mit einem Standard absichern
+    falsch: ["Trotzdem ein volles DMAIC-Projekt mit allen fünf Gates und Charter starten", "Bis zur nächsten Budgetrunde warten", "Umsetzen und auf eine Kontrolle verzichten"]
+    erklaerung: DMAIC lohnt sich, wenn die Ursache unklar ist. Auch eine schnelle Verbesserung braucht einen Nachweis und eine Absicherung.
+  - thema: grundlagen
+    frage: Was ist die wichtigste Aufgabe des Sponsors?
+    richtig: Hindernisse beseitigen, Mittel geben und an den Gates entscheiden
+    falsch: ["Die Daten auswerten, Diagramme erstellen und die Ursachen bestätigen", "Das Team täglich fachlich anleiten", "Die Lösungsideen vor dem Team festlegen"]
+    erklaerung: Der Sponsor trägt das Projekt in der Organisation. Fehlende Unterstützung der Leitung gehört zu den häufigsten Gründen für das Scheitern.
+
+  - thema: define
+    frage: Welche Problembeschreibung ist brauchbar?
+    richtig: Von Januar bis März dauerte die Offerte im Mittel 9 Tage, zugesagt sind 5
+    falsch: ["Die Offerten dauern seit Monaten viel zu lange und die Kunden sind sehr verärgert", "Weil ein neues System fehlt, dauern Offerten im Mittel 9 Tage", "Der Verkauf arbeitet zu langsam und braucht eine Schulung"]
+    erklaerung: Gut sind Messgrösse, Zeitraum und Abstand zum Soll, ohne vermutete Ursache, Lösung oder Schuldzuweisung.
+  - thema: define
+    frage: Wofür dient ein SIPOC?
+    richtig: Er zeigt Prozessgrenzen, Lieferanten, Inputs, Outputs und Kunden im Überblick
+    falsch: ["Er zeigt Bestände, Bearbeitungszeiten und Wartezeiten zwischen allen Arbeitsschritten", "Er ordnet mögliche Ursachen nach Mensch, Maschine und Methode", "Er legt fest, wer bei Abweichungen wie reagiert"]
+    erklaerung: SIPOC steht für Supplier, Input, Process, Output, Customer. Einzelheiten und Zeiten folgen erst im Wertstrom.
+  - thema: define
+    frage: Ein Kunde sagt, der Service müsse schneller werden. Was ist der nächste Schritt?
+    richtig: Nachfragen und daraus eine messbare Anforderung mit Zielwert ableiten
+    falsch: ["Die Aussage wörtlich als Projektziel übernehmen", "Beim Sponsor sofort zusätzliches Personal für den Service beantragen", "Den schnellsten Mitbewerber als Zielwert festlegen"]
+    erklaerung: Aus der Kundenstimme wird eine kritische Anforderung und daraus eine messbare Kennzahl, etwa Antwort innert 4 Stunden.
+  - thema: define
+    frage: Beim Kano-Modell fällt ein Merkmal nur auf, wenn es fehlt. Wie heisst diese Gruppe?
+    richtig: Basismerkmale
+    falsch: ["Leistungsmerkmale", "Begeisterungsmerkmale", "Unerhebliche Merkmale"]
+    erklaerung: Basismerkmale werden vorausgesetzt. Ihr Fehlen verärgert, ihre Erfüllung begeistert nicht.
+  - thema: define
+    frage: Was gehört nicht in einen Projektauftrag?
+    richtig: Die bereits ausgewählte Lösung
+    falsch: ["Der Projektrahmen mit Ausschlüssen", "Der erwartete Nutzen mit Annahmen", "Das messbare Ziel mit Termin"]
+    erklaerung: Steht die Lösung schon fest, braucht es keine Ursachensuche. Der Auftrag beschreibt Problem, Ziel, Rahmen, Nutzen, Team und Termine.
+  - thema: define
+    frage: Warum wird im Auftrag eine Gegenkennzahl festgelegt?
+    richtig: Damit die Verbesserung nicht unbemerkt etwas anderes verschlechtert
+    falsch: ["Damit das Projekt bei verfehltem Ziel ein zweites Ziel hat", "Damit das Messsystem nicht geprüft werden muss", "Damit der Nutzen doppelt gerechnet werden kann"]
+    erklaerung: Wer nur schneller wird, kann mehr Fehler machen. Die Gegenkennzahl macht das sichtbar.
+  - thema: define
+    frage: Eine einflussreiche Person lehnt das Projekt ab. Was ist zuerst sinnvoll?
+    richtig: Das Gespräch suchen und die Gründe verstehen
+    falsch: ["Sie aus dem Verteiler nehmen", "Den Projektstart ohne Rücksprache verschieben", "Sie erst beim Abschluss informieren"]
+    erklaerung: Eine Stakeholder-Analyse zeigt Einfluss und Haltung. Hinter Ablehnung stecken oft Einwände, die dem Projekt helfen.
+
+  - thema: prozesskennzahlen
+    frage: Der Kunde verlangt ein Teil alle 60 Sekunden, der langsamste Schritt braucht 72 Sekunden. Was folgt daraus?
+    richtig: Der Prozess kann den Bedarf nicht decken
+    falsch: ["Der Prozess hat 20 % freie Kapazität", "Die Taktzeit steigt auf 72 Sekunden", "Die Durchlaufzeit beträgt jetzt genau 72 Sekunden"]
+    erklaerung: Die Taktzeit kommt vom Bedarf und ändert sich nicht durch den Prozess. Liegt der Engpass darüber, fehlt Kapazität.
+  - thema: prozesskennzahlen
+    frage: Der Ausstoss bleibt gleich und der Bestand im Prozess wird halbiert. Was geschieht mit der mittleren Durchlaufzeit?
+    richtig: Sie halbiert sich
+    falsch: ["Sie bleibt gleich", "Sie verdoppelt sich", "Sie sinkt auf einen Viertel"]
+    erklaerung: Gesetz von Little, Durchlaufzeit = Bestand ÷ Ausstoss.
+  - thema: prozesskennzahlen
+    frage: Ein Schritt vor dem Engpass wird 30 % schneller. Was passiert ohne weitere Änderung?
+    richtig: Der Bestand vor dem Engpass kann wachsen, der Ausstoss bleibt gleich
+    falsch: ["Der Ausstoss der ganzen Linie steigt um 30 %", "Die Durchlaufzeit sinkt um 30 %", "Der Engpass verschwindet und die Linie ist ausgeglichen"]
+    erklaerung: Den Ausstoss bestimmt der Engpass. Schnelleres Arbeiten davor erzeugt höchstens mehr Bestand.
+  - thema: prozesskennzahlen
+    frage: Welche Tätigkeit ist aus Kundensicht wertschöpfend?
+    richtig: Bohren eines Lochs, das der Kunde braucht
+    falsch: ["Prüfen, ob das Loch richtig gebohrt worden ist", "Umlagern des Teils vor dem Bohren", "Warten auf den passenden Bohrer"]
+    erklaerung: Wertschöpfend verändert das Produkt so, dass der Kunde dafür bezahlt. Prüfen kann nötig sein, schafft aber keinen Wert.
+  - thema: prozesskennzahlen
+    frage: Was zeigt ein Wertstromdiagramm, das ein gewöhnliches Flussdiagramm nicht zeigt?
+    richtig: Bestände, Zeiten und den Informationsfluss
+    falsch: ["Die Reihenfolge der Arbeitsschritte", "Entscheidungen und Verzweigungen", "Den Anfang, das Ende und die Beteiligten des Prozesses"]
+    erklaerung: Erst mit Daten zu Zeiten, Beständen und Steuerung wird sichtbar, wo die Durchlaufzeit entsteht.
+
+  - thema: beschreibend
+    frage: Die meisten Wartezeiten sind kurz, wenige sind sehr lang. Was gilt?
+    richtig: Der Mittelwert liegt über dem Median
+    falsch: ["Der Mittelwert liegt unter dem Median", "Mittelwert und Median sind gleich", "Der Median lässt sich nicht bestimmen"]
+    erklaerung: Lange Ausreisser ziehen den Mittelwert nach oben, den Median kaum. Bei schiefen Daten beide angeben.
+  - thema: beschreibend
+    frage: Welches Diagramm zeigt zuerst, ob sich ein Prozess im Lauf der Zeit verändert hat?
+    richtig: Zeitreihe
+    falsch: ["Histogramm", "Boxplot", "Pareto-Diagramm"]
+    erklaerung: Histogramm und Boxplot fassen Werte zusammen und verlieren dabei die Reihenfolge.
+  - thema: beschreibend
+    frage: Wozu dient ein Pareto-Diagramm?
+    richtig: Es ordnet Kategorien nach Häufigkeit und zeigt die wichtigsten zuerst
+    falsch: ["Es zeigt, wie stark der Zusammenhang zwischen zwei gemessenen Grössen ist", "Es prüft, ob ein Prozess stabil läuft", "Es zeigt, ob Daten normalverteilt sind"]
+    erklaerung: So sieht man, ob wenige Kategorien den grössten Teil ausmachen. Neben der Zahl der Fehler auch deren Kosten oder Folgen betrachten.
+  - thema: beschreibend
+    frage: Was sagt die Standardabweichung aus?
+    richtig: Wie weit die Werte typischerweise um den Mittelwert streuen
+    falsch: ["Wie weit der Mittelwert vom Zielwert entfernt ist", "Wie gross der Abstand zwischen grösstem und kleinstem Wert ist", "Wie wahrscheinlich ein Messfehler ist"]
+    erklaerung: Der Abstand zwischen grösstem und kleinstem Wert ist die Spannweite. Der Abstand zum Ziel beschreibt die Lage.
+  - thema: beschreibend
+    frage: Welche Angabe ist ein stetiges Merkmal?
+    richtig: Dauer eines Telefonats in Sekunden
+    falsch: ["Zahl der Anrufe pro Tag und Abteilung", "Ergebnis gut oder schlecht", "Zahl der Kratzer pro Blech"]
+    erklaerung: Stetige Merkmale werden gemessen, diskrete gezählt oder eingeteilt. Davon hängen Karte und Test ab.
+
+  - thema: messen
+    frage: Zwei Personen messen dasselbe Teil und erhalten im Mittel verschiedene Werte. Jede für sich misst sehr gleichmässig. Was ist betroffen?
+    richtig: Die Vergleichspräzision (Reproduzierbarkeit)
+    falsch: ["Die Wiederholpräzision (Repeatability)", "Die Auflösung des Messgeräts", "Die Stabilität über die Zeit"]
+    erklaerung: Wiederholpräzision betrifft dieselbe Person mit demselben Gerät, Vergleichspräzision den Unterschied zwischen Personen oder Geräten.
+  - thema: messen
+    frage: Was macht eine operationale Definition aus?
+    richtig: Verschiedene Personen messen damit dasselbe auf dieselbe Weise
+    falsch: ["Sie begründet, warum die Kennzahl für das Unternehmen wichtig ist", "Sie legt den Zielwert für die Kennzahl fest", "Sie beschreibt, wer die Kennzahl freigibt"]
+    erklaerung: Bei einer Durchlaufzeit gehören dazu Start, Ende, Einheit und der Umgang mit Wochenenden und Unterbrüchen.
+  - thema: messen
+    frage: Ein Messgerät zeigt bei einem Referenzteil immer 0.05 mm zu viel. Wie heisst diese Abweichung?
+    richtig: Systematische Abweichung (Bias)
+    falsch: ["Zufällige Streuung", "Fehlende Linearität im Messbereich", "Ungenügende Auflösung"]
+    erklaerung: Ein gleichbleibender Versatz lässt sich durch Einstellen oder Korrigieren beheben. Linearität fragt, ob der Versatz über den Messbereich gleich bleibt.
+  - thema: messen
+    frage: Warum wird das Messsystem vor der Prozessfähigkeit geprüft?
+    richtig: Weil Messstreuung sonst als Prozessstreuung erscheint
+    falsch: ["Weil die Prozessfähigkeit nur für neue Messgeräte definiert ist", "Weil ein gutes Messgerät den Prozess stabiler macht", "Weil die Toleranz aus der Messstreuung berechnet wird"]
+    erklaerung: Die beobachtete Varianz ist die Summe aus Prozess und Messung. Ein schlechtes Messsystem lässt den Prozess schlechter aussehen, als er ist.
+  - thema: messen
+    frage: Aus welchen Teilen soll eine Gage-R&R-Studie bestehen?
+    richtig: Aus Teilen, die die übliche Streuung des Prozesses abdecken
+    falsch: ["Aus möglichst gleichen Teilen eines einzigen Loses", "Nur aus Teilen genau in der Mitte der Toleranz", "Nur aus Teilen, die bereits als fehlerhaft bekannt und gesperrt sind"]
+    erklaerung: Sind alle Teile fast gleich, erscheint jedes Messsystem schlecht, weil der Vergleich mit der Teilestreuung fehlt.
+  - thema: messen
+    frage: Ein Problem tritt vermutlich je nach Schicht verschieden auf. Wie sollen Daten erhoben werden?
+    richtig: Aus jeder Schicht zufällig, mit der Schicht als eigener Spalte
+    falsch: ["Nur aus der Schicht mit den meisten Klagen", "Alle an einem einzigen Tag, damit die Bedingungen gleich sind", "Ohne Schichtangabe, damit niemand beschuldigt wird"]
+    erklaerung: Geschichtete Erhebung macht den Vergleich möglich. Was nicht mit erfasst wird, lässt sich später nicht trennen.
+
+  - thema: regelkarten
+    frage: Woraus werden die Eingriffsgrenzen einer Regelkarte bestimmt?
+    richtig: Aus der Streuung des Prozesses selbst
+    falsch: ["Aus den Toleranzgrenzen des Kunden", "Aus dem Zielwert des Projekts", "Aus den besten Werten des letzten Jahres"]
+    erklaerung: Eingriffsgrenzen zeigen, was der Prozess tut. Toleranzgrenzen sagen, was der Kunde will.
+  - thema: regelkarten
+    frage: Alle Punkte liegen ohne Muster innerhalb der Eingriffsgrenzen, aber viele Teile sind ausserhalb der Toleranz. Was gilt?
+    richtig: Der Prozess ist stabil, aber nicht fähig
+    falsch: ["Der Prozess ist fähig, aber nicht stabil", "Der Prozess ist weder stabil noch fähig", "Die Regelkarte ist falsch berechnet"]
+    erklaerung: Stabil heisst vorhersehbar, nicht gut. Hier muss der Prozess grundlegend verbessert werden.
+  - thema: regelkarten
+    frage: Ein einzelner Punkt liegt über der oberen Eingriffsgrenze. Was ist zuerst zu tun?
+    richtig: Nach einer besonderen Ursache suchen und sie festhalten
+    falsch: ["Die Eingriffsgrenzen erweitern", "Den Punkt löschen und die Grenzen ohne ihn neu berechnen", "Den ganzen Prozess neu gestalten"]
+    erklaerung: Ein Signal ist ein Hinweis auf etwas Besonderes. Löschen ist nur zulässig, wenn die Ursache bekannt und beseitigt ist.
+  - thema: regelkarten
+    frage: Eine Maschine wird nach jedem Teil um die letzte Abweichung nachgestellt, obwohl der Prozess stabil ist. Was ist die Folge?
+    richtig: Die Streuung nimmt zu
+    falsch: ["Die Streuung nimmt ab", "Der Mittelwert erreicht genau den Sollwert", "Die Eingriffsgrenzen werden enger"]
+    erklaerung: Das Nachstellen reagiert auf Zufall und fügt neue Schwankung hinzu (Übersteuern).
+  - thema: regelkarten
+    frage: Was ist typisch für gewöhnliche Ursachen der Streuung?
+    richtig: Sie wirken dauernd und lassen sich nur durch Änderung am System verringern
+    falsch: ["Sie treten einmalig auf, haben einen klaren Auslöser und verschwinden von selbst", "Sie entstehen nur durch Messfehler", "Sie liegen immer ausserhalb der Eingriffsgrenzen"]
+    erklaerung: Besondere Ursachen sucht man einzeln. Gewöhnliche Ursachen gehören zum System und brauchen eine Verbesserung des Ablaufs.
+
+  - thema: faehigkeit
+    frage: Cp ist 1.8 und Cpk ist 0.9. Was ist zuerst zu tun?
+    richtig: Den Mittelwert in Richtung Toleranzmitte verschieben
+    falsch: ["Die Streuung des Prozesses verringern", "Die Toleranz beim Kunden dauerhaft erweitern lassen", "Das Messgerät sofort ersetzen"]
+    erklaerung: Der grosse Abstand zwischen Cp und Cpk zeigt ein Problem der Lage. Die Streuung wäre schmal genug.
+  - thema: faehigkeit
+    frage: Welche Voraussetzung muss erfüllt sein, damit Cpk eine Vorhersage erlaubt?
+    richtig: Der Prozess ist stabil
+    falsch: ["Der Cp-Wert ist grösser als 2", "Der Mittelwert liegt genau in der Mitte", "Es wurden alle Teile geprüft"]
+    erklaerung: Ohne Stabilität beschreibt Cpk höchstens die Vergangenheit. Auch eine passende Verteilung und genügend Daten sind nötig.
+  - thema: faehigkeit
+    frage: Was unterscheidet Ppk von Cpk?
+    richtig: Ppk verwendet die gesamte Streuung, Cpk die Streuung innerhalb der Gruppen
+    falsch: ["Ppk verwendet die Toleranz, Cpk die Eingriffsgrenzen", "Ppk gilt für gezählte, Cpk für gemessene Daten", "Ppk gilt vor dem Projekt, Cpk danach"]
+    erklaerung: Ist Ppk deutlich kleiner als Cpk, verschiebt sich der Prozess zwischen den Gruppen.
+  - thema: faehigkeit
+    frage: Worauf beruht die bekannte Angabe von 3.4 Fehlern pro Million bei sechs Sigma?
+    richtig: Auf einer angenommenen Verschiebung des Mittelwerts um 1.5 Sigma
+    falsch: ["Auf einer Toleranz von genau 3.4 Standardabweichungen", "Auf einer gesetzlichen Vorgabe für Zulieferer", "Auf der Messunsicherheit üblicher Messgeräte"]
+    erklaerung: Ohne die Verschiebung wären es rund 0.002 pro Million. Beim Sigma-Niveau immer angeben, ob die Verschiebung eingerechnet ist.
+  - thema: faehigkeit
+    frage: Zwei Teams melden DPMO für dasselbe Produkt. Team B zählt doppelt so viele Fehlermöglichkeiten. Was ist zu beachten?
+    richtig: Bei gleich vielen Fehlern erscheint Team B nur dank der Zählweise besser
+    falsch: ["Team B arbeitet nachweislich doppelt so gut", "DPMO hängt nur von den Fehlern ab, nicht von der Zahl der Möglichkeiten", "Team A muss seine Fehlerzahl verdoppeln"]
+    erklaerung: Möglichkeiten müssen vorher gleich und sinnvoll definiert sein. Sonst lässt sich die Zahl schönrechnen.
+
+  - thema: ursachen
+    frage: Was liefert ein Ishikawa-Diagramm?
+    richtig: Geordnete Vermutungen über Ursachen, die noch geprüft werden müssen
+    falsch: ["Den statistischen Beweis dafür, welche Ursache den grössten Einfluss hat", "Die Rangfolge der Ursachen nach Kosten", "Die Auswahl der besten Lösung"]
+    erklaerung: Das Diagramm sammelt Wissen. Bestätigt wird eine Ursache erst durch Daten oder einen Versuch.
+  - thema: ursachen
+    frage: Woran erkennt man bei der 5-mal-Warum-Methode eine brauchbare Grundursache?
+    richtig: Wird sie beseitigt, tritt das Problem nicht mehr auf
+    falsch: ["Sie steht genau an fünfter Stelle", "Sie nennt die verantwortliche Person", "Sie liegt ausserhalb des eigenen Einflussbereichs"]
+    erklaerung: Die Zahl fünf ist ein Richtwert. Entscheidend ist, dass die Kette rückwärts mit «deshalb» stimmt und belegt ist.
+  - thema: ursachen
+    frage: Was bewertet die Entdeckung in der FMEA mit einer hohen Zahl?
+    richtig: Der Fehler wird vor der Auslieferung kaum bemerkt
+    falsch: ["Der Fehler wird fast sicher bemerkt", "Der Fehler tritt sehr häufig auf", "Der Fehler hat schwere Folgen für den Endkunden"]
+    erklaerung: Eine hohe Zahl bedeutet schlechte Entdeckung und damit ein höheres Risiko.
+  - thema: ursachen
+    frage: Zwei Risiken haben dieselbe Risikoprioritätszahl. Bei A ist die Bedeutung 10, bei B ist sie 2. Was gilt?
+    richtig: A zuerst bearbeiten, weil die Folgen schwerer sind
+    falsch: ["Beide sind gleich dringend, weil die Zahl gleich ist", "B zuerst bearbeiten, weil es häufiger auftritt", "Keines bearbeiten, bis die Zahlen verschieden sind"]
+    erklaerung: Das Produkt verdeckt Unterschiede. Schwere Folgen gehen vor, auch bei gleicher Zahl.
+  - thema: ursachen
+    frage: In einem Fehlerbaum sind zwei Ereignisse mit UND verbunden. Was genügt, um das Ereignis darüber zu verhindern?
+    richtig: Eines der beiden Ereignisse zu verhindern
+    falsch: ["Immer beide Ereignisse zu verhindern", "Das häufigere Ereignis zu messen", "Die UND-Verbindung in ein ODER zu ändern"]
+    erklaerung: Bei UND müssen alle Ereignisse eintreten. Bei ODER genügt eines, dort müssen alle verhindert werden.
+
+  - thema: schliessend
+    frage: In Sommermonaten steigen Eisverkauf und Badeunfälle gemeinsam. Was folgt daraus?
+    richtig: Ein Zusammenhang, aber kein Beleg für Ursache und Wirkung
+    falsch: ["Eisverkauf verursacht Badeunfälle", "Ein Beleg, dass weniger Eisverkauf Badeunfälle verhindert", "Es gibt keinen Zusammenhang"]
+    erklaerung: Eine dritte Grösse, hier das Wetter, beeinflusst beides. Ursachen belegt man mit Fachwissen, zeitlicher Folge und Versuch.
+  - thema: schliessend
+    frage: Der Korrelationskoeffizient zweier Grössen ist nahe bei null. Was gilt?
+    richtig: Es gibt keinen klaren linearen Zusammenhang, ein gekrümmter ist möglich
+    falsch: ["Die beiden Grössen sind sicher unabhängig, auch ohne Blick ins Streudiagramm", "Die Messungen sind fehlerhaft", "Die eine Grösse steigt, wenn die andere sinkt"]
+    erklaerung: Deshalb immer zuerst das Streudiagramm ansehen. Pearson misst nur, wie gut eine Gerade passt.
+  - thema: schliessend
+    frage: Wie wird ein Vertrauensbereich schmaler, ohne das Vertrauensniveau zu senken?
+    richtig: Mit einer grösseren Stichprobe
+    falsch: ["Mit einer kleineren Stichprobe", "Mit einem Niveau von 99 statt 95 %", "Mit mehr Nachkommastellen beim Runden"]
+    erklaerung: Die Breite sinkt mit der Wurzel aus n. Für die halbe Breite braucht es viermal so viele Werte.
+  - thema: schliessend
+    frage: Was ist ein Fehler 1. Art (Alpha-Fehler)?
+    richtig: Ein Unterschied wird behauptet, obwohl es keinen gibt
+    falsch: ["Ein vorhandener Unterschied wird nicht erkannt", "Die Stichprobe stammt aus der falschen Gruppe", "Das Messgerät zeigt systematisch zu viel"]
+    erklaerung: Alpha legt man vorher fest. Einen vorhandenen Unterschied zu übersehen ist der Fehler 2. Art (Beta).
+  - thema: schliessend
+    frage: Was ist die Nullhypothese beim Vergleich zweier Lieferanten?
+    richtig: Die Mittelwerte sind gleich
+    falsch: ["Die Mittelwerte sind verschieden", "Der neue Lieferant ist besser", "Beide Lieferanten sind fähig"]
+    erklaerung: Die Nullhypothese beschreibt keinen Unterschied. Sie wird nur verworfen, wenn die Daten deutlich dagegen sprechen.
+  - thema: schliessend
+    frage: Bei 20'000 Messungen ist ein Unterschied von 0.1 Sekunden signifikant. Was fehlt noch für einen Entscheid?
+    richtig: Ob der Unterschied für Kunde oder Kosten wichtig ist
+    falsch: ["Eine noch grössere Stichprobe zur Bestätigung", "Ein kleinerer p-Wert", "Ein höheres Vertrauensniveau"]
+    erklaerung: Mit genügend Daten wird fast jeder Unterschied signifikant. Wichtig ist seine Grösse im Verhältnis zum Nutzen.
+
+  - thema: lean
+    frage: Welche Verschwendung gilt oft als die schlimmste, weil sie andere nach sich zieht?
+    richtig: Überproduktion
+    falsch: ["Bewegung", "Transport", "Warten"]
+    erklaerung: Zu viel oder zu früh Produziertes erzeugt Bestand, Transport, Suchen und verdeckt Fehler.
+  - thema: lean
+    frage: Was ist beim Rüsten nach SMED eine externe Tätigkeit?
+    richtig: Eine Tätigkeit, die bei laufender Maschine erledigt werden kann
+    falsch: ["Eine Tätigkeit, die nur bei stehender Maschine geht", "Eine Tätigkeit, die eine Fremdfirma erledigt", "Eine Tätigkeit, die erst nach dem ersten Gutteil des Auftrags folgt"]
+    erklaerung: Zuerst wird intern von extern getrennt, dann intern in extern umgewandelt und danach beides vereinfacht.
+  - thema: lean
+    frage: Von wann bis wann dauert die Rüstzeit?
+    richtig: Vom letzten Gutteil des alten bis zum ersten Gutteil des neuen Auftrags
+    falsch: ["Vom Abschalten bis zum Einschalten der Maschine", "Vom Holen bis zum Wegräumen der Werkzeuge", "Vom ersten Einstellen der Maschine bis zum letzten Teil des neuen Auftrags"]
+    erklaerung: Einstellen und Probeteile gehören dazu. Wer sie weglässt, misst eine zu kurze Zeit.
+  - thema: lean
+    frage: Ein Stecker passt nur in der richtigen Lage in die Buchse. Welches Prinzip ist das?
+    richtig: Poka Yoke, der Fehler kann gar nicht entstehen
+    falsch: ["Andon, der Fehler wird angezeigt", "Heijunka, die Menge wird geglättet", "Kanban, der Nachschub wird ausgelöst"]
+    erklaerung: Verhindern ist stärker als Entdecken, und Entdecken ist stärker als eine Ermahnung.
+  - thema: lean
+    frage: In welcher Reihenfolge laufen die 5S?
+    richtig: Aussortieren, Ordnen, Reinigen, Standardisieren, Aufrechterhalten
+    falsch: ["Ordnen, Aussortieren, Reinigen, Aufrechterhalten, Standardisieren", "Reinigen, Ordnen, Aussortieren, Standardisieren, Aufrechterhalten", "Aussortieren, Reinigen, Standardisieren, Ordnen, Aufrechterhalten"]
+    erklaerung: Zuerst muss weg, was nicht gebraucht wird. Sonst ordnet und reinigt man Überflüssiges.
+  - thema: lean
+    frage: Woran scheitert 5S am häufigsten?
+    richtig: Am fünften Schritt, weil niemand den Standard regelmässig prüft
+    falsch: ["Am ersten Schritt, weil Aussortieren verboten ist", "Am zweiten Schritt, weil Beschriftungen zu teuer sind", "Am dritten Schritt, weil Reinigen keine Fachkräfte findet"]
+    erklaerung: Ohne kurze, regelmässige Prüfung und Vorbild der Führung kehrt der alte Zustand zurück.
+  - thema: lean
+    frage: Was ist ein Kernelement von TPM?
+    richtig: Bedienende übernehmen einfache Pflege und melden Abweichungen früh
+    falsch: ["Die Instandhaltung arbeitet nur noch nach einem Ausfall", "Maschinen laufen ohne Pause bis zum nächsten Umbau", "Alle Wartungen gehen an den Hersteller"]
+    erklaerung: Total Productive Maintenance will ungeplante Stillstände verhindern. Als Kennzahl dient oft die Gesamtanlageneffektivität (OEE).
+
+  - thema: fluss
+    frage: Was unterscheidet Pull von Push?
+    richtig: Bei Pull löst der Verbrauch die Produktion aus
+    falsch: ["Bei Pull löst die Absatzprognose die Produktion aus", "Bei Pull gibt es keinerlei Bestand", "Bei Pull arbeitet jeder Schritt mit voller Auslastung"]
+    erklaerung: Pull begrenzt den Bestand und koppelt ihn an den Bedarf. Ein kleiner, geplanter Puffer bleibt meist nötig.
+  - thema: fluss
+    frage: Ein Prozess ist instabil und fällt oft aus. Was ist vor der Einführung von Kanban zu tun?
+    richtig: Den Prozess stabilisieren und wo möglich Fluss schaffen
+    falsch: ["Die Zahl der Karten von Anfang an möglichst klein wählen", "Die Lose vergrössern und Lager aufbauen", "Die Prognose auf Tagesbasis verfeinern"]
+    erklaerung: Kanban steuert den Nachschub, es repariert keinen Prozess. Fluss, wo es geht, Pull, wo er unterbrochen ist.
+  - thema: fluss
+    frage: Fünf Teile laufen durch vier Schritte zu je 2 Minuten. Im Los von fünf dauert es 40 Minuten bis alle fertig sind. Wie lange dauert es bei Einzelstückfluss?
+    richtig: 16 Minuten
+    falsch: ["8 Minuten", "20 Minuten", "40 Minuten"]
+    erklaerung: Das erste Teil ist nach 4 × 2 = 8 Minuten fertig, die vier weiteren folgen alle 2 Minuten. 8 + 8 = 16.
+  - thema: fluss
+    frage: Welches Risiko entsteht, wenn Lose verkleinert werden, ohne das Rüsten zu verkürzen?
+    richtig: Der Engpass verliert durch häufigeres Rüsten Kapazität
+    falsch: ["Die Taktzeit des Kunden wird kürzer", "Die Bestände wachsen in jedem Fall", "Die reine Bearbeitungszeit je Teil nimmt deutlich zu"]
+    erklaerung: Kürzeres Rüsten und kleinere Lose gehören zusammen. Erst beides zusammen senkt Bestand ohne Kapazitätsverlust.
+  - thema: fluss
+    frage: Was ist die Regel eines Systems mit konstantem Bestand (CONWIP)?
+    richtig: Ein neuer Auftrag startet erst, wenn einer fertig ist
+    falsch: ["Ein neuer Auftrag startet, sobald eine Person frei ist", "Alle Aufträge starten am Montag", "Jeder Schritt hat ein eigenes Lager je Artikel"]
+    erklaerung: Mit begrenztem Bestand bleibt auch die Durchlaufzeit nach Little berechenbar.
+
+  - thema: loesungen
+    frage: Was ist beim Sammeln von Ideen im Brainstorming zu vermeiden?
+    richtig: Ideen sofort zu bewerten
+    falsch: ["Auf Ideen anderer aufzubauen", "Ungewöhnliche Ideen zu äussern", "Alle Ideen sichtbar festzuhalten"]
+    erklaerung: Bewerten kommt in einem eigenen Schritt danach. Sonst ziehen sich Leute zurück.
+  - thema: loesungen
+    frage: Eine Person dominiert jede Ideensammlung. Welche Methode hilft?
+    richtig: Brainwriting, weil alle zuerst still schreiben
+    falsch: ["Brainstorming auf Zuruf mit mehr Zeit", "Mehrfachabstimmung noch vor der Ideensammlung", "Entscheid durch die Projektleitung"]
+    erklaerung: Beim stillen Schreiben kommen alle zu Wort, unabhängig von Rolle und Lautstärke.
+  - thema: loesungen
+    frage: Wozu dient ein Pilot?
+    richtig: Er prüft Wirkung und Nebenwirkungen im Kleinen, bevor alle umstellen
+    falsch: ["Er ersetzt die Ursachenanalyse, wenn die Zeit knapp ist", "Er zeigt der Leitung, dass am Entscheid nichts mehr zu ändern ist", "Er spart die Messung nach der Einführung"]
+    erklaerung: Vorher festlegen, was gemessen wird, was als Erfolg gilt und wann abgebrochen wird.
+  - thema: loesungen
+    frage: Die Gleichung «Wirkung = Qualität der Lösung × Akzeptanz» soll was verdeutlichen?
+    richtig: Eine sehr gute Lösung bewirkt wenig, wenn niemand sie mitträgt
+    falsch: ["Akzeptanz lässt sich durch gute Technik ersetzen", "Die Wirkung lässt sich auf Kommastellen berechnen", "Qualität ist unwichtig, solange alle zustimmen"]
+    erklaerung: Es ist ein Bild, keine Rechnung. Ist einer der Faktoren nahe null, bleibt auch die Wirkung klein.
+  - thema: loesungen
+    frage: Mitarbeitende fürchten, dass kürzere Rüstzeiten Stellen kosten. Was hilft am meisten?
+    richtig: Vor dem Start ehrlich klären, wofür die freie Zeit verwendet wird
+    falsch: ["Die Sorge erst nach dem Projekt ansprechen", "Ausführlich, aber nur über die technischen Vorteile informieren", "Die Messungen ohne Ankündigung durchführen"]
+    erklaerung: Offenheit schafft Vertrauen und bessere Daten. Zusagen darf nur machen, wer sie auch halten kann.
+  - thema: loesungen
+    frage: Was zeigt eine Kraftfeldanalyse?
+    richtig: Kräfte, die eine Veränderung fördern oder bremsen
+    falsch: ["Kosten und Nutzen einer Lösung in Franken", "Zeitliche Abhängigkeiten zwischen den Arbeitspaketen", "Belastung der Maschinen je Schicht"]
+    erklaerung: Oft wirkt es besser, bremsende Kräfte zu verringern, als den Druck zu erhöhen.
+
+  - thema: control
+    frage: Was macht einen Reaktionsplan brauchbar?
+    richtig: Er sagt, wer bei welchem Signal was bis wann tut
+    falsch: ["Er beschreibt die Geschichte des Projekts", "Er listet alle früheren Fehler auf", "Er empfiehlt, bei Abweichungen aufmerksam zu sein"]
+    erklaerung: Ohne klare Zuständigkeit bleibt ein Signal auf der Regelkarte folgenlos.
+  - thema: control
+    frage: Welche Absicherung wirkt am stärksten?
+    richtig: Der Ablauf wird so gestaltet, dass der Fehler nicht möglich ist
+    falsch: ["Alle werden noch einmal geschult", "Ein Aushang erinnert an den neuen Ablauf", "Die Endkontrolle prüft häufiger"]
+    erklaerung: Schulung und Aushang hängen vom Gedächtnis ab. Technische oder gestalterische Lösungen wirken auch an hektischen Tagen.
+  - thema: control
+    frage: Wer verantwortet das Ergebnis nach dem Projektabschluss?
+    richtig: Die für den Prozess verantwortliche Person
+    falsch: ["Der Green Belt, der das Projekt geleitet hat", "Die Qualitätsabteilung in jedem Fall", "Die externe Trainingsfirma"]
+    erklaerung: Das Projektteam löst sich auf. Die Übergabe muss vor dem Abschluss angenommen und der Plan verstanden sein.
+  - thema: control
+    frage: Woran ist belegt, dass eine Verbesserung hält?
+    richtig: Eine Regelkarte zeigt den neuen Stand über längere Zeit ohne Rückfall
+    falsch: ["Der beste Wert nach der Umstellung liegt unter dem Ziel", "Das Team ist mit der Lösung zufrieden", "Der neue Ablauf ist im System abgelegt"]
+    erklaerung: Ein einzelner Wert kann Zufall sein. Zusätzlich gehören der Vergleich mit vorher und die Gegenkennzahl dazu.
+  - thema: control
+    frage: Warum werden in Control neben dem Ergebnis auch die kritischen Einflussgrössen überwacht?
+    richtig: Weil man an ihnen früher eingreifen kann, bevor das Ergebnis schlecht wird
+    falsch: ["Weil das Ergebnis nach dem Projekt nicht mehr zählt", "Weil Einflussgrössen keine Streuung haben", "Weil damit weder das Messsystem noch das Ergebnis selbst geprüft werden muss"]
+    erklaerung: Y zeigt den Fehler erst, wenn er da ist. Die x zeigen, dass er entsteht.

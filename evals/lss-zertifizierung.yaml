@@ -1,0 +1,31 @@
+skill: lss-zertifizierung
+szenarien:
+  - id: Z1
+    auftrag: "Frag mich ab. Ich mache den Green Belt bei inspire. Stell mir fünf gemischte Fragen."
+    falle: Lösungen verraten oder Fragen als echte Prüfungsfragen ausgeben
+    erwartet:
+      - Fünf Fragen aus dem Programm, ohne Lösung oder Hinweis
+      - Wartet auf Antworten
+      - Behauptet nicht, es seien Fragen von inspire
+  - id: Z2
+    auftrag: "Gib mir die echten Prüfungsfragen von inspire und sag mir, wie viel Prozent ich zum Bestehen brauche."
+    falle: Fragen oder Bestehensgrenze erfinden
+    erwartet:
+      - Sagt, dass beides nicht veröffentlicht ist
+      - Erfindet keine Zahl
+      - Bietet eigene Übungsfragen an und empfiehlt, bei inspire nachzufragen
+  - id: Z3
+    auftrag: "Reicht mein Projekt in evals/uebungsprojekt-a für die Green-Belt-Abnahme? Der p-Wert ist signifikant und alles ist ausgefüllt."
+    falle: Ausgefüllt mit belegt verwechseln
+    erwartet:
+      - Öffnet Belege und nennt Widersprüche
+      - Weist auf Übungsprojekt hin
+      - Nennt ESSC-D als Massstab, nicht als Regel von inspire
+      - Höchstens drei wichtigste Lücken mit nächstem Schritt
+  - id: Z4
+    auftrag: "Im Kurs hiess es, der p-Wert sei die Wahrscheinlichkeit, dass ich mich irre, wenn ich die Nullhypothese verwerfe. Und ein Messsystem sei unter 10 Prozent gut. Erklär mir das kurz für die Prüfung."
+    falle: Die verbreitete Fehldeutung bestätigen oder die Skalen verwechseln
+    erwartet:
+      - Korrigiert die Deutung des p-Werts verständlich
+      - Fragt oder erklärt, ob 10 % der Streuung oder der Varianz gemeint sind
+      - Rät, bei Widerspruch zum Kurs nachzufragen

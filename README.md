@@ -2,7 +2,7 @@
 
 Skills, Vorlagen und geprüfte Statistik-Skripte für Claude Code, um Lean-Six-Sigma-Projekte auszuwählen, zu führen, zu präsentieren und für die Zertifizierung vom Yellow Belt bis zum Master Black Belt zu dokumentieren.
 
-**Stand:** Zwölf von 15 Skills und vier Agents sind gebaut. Sie decken den ganzen DMAIC-Weg samt Lean, Gate-Prüfung und Präsentation ab. Es fehlen Zertifizierung, Programmführung und Design for Six Sigma. Testergebnisse: [Prüfszenarien](evals/README.md).
+**Stand:** 13 von 15 Skills und vier Agents sind gebaut. Sie decken den ganzen DMAIC-Weg samt Lean, Gate-Prüfung, Präsentation und Lernen für den Green Belt ab. Es fehlen Lerninhalte für den Black Belt, Programmführung und Design for Six Sigma. Testergebnisse: [Prüfszenarien](evals/README.md).
 
 ## Loslegen
 
@@ -19,6 +19,7 @@ Danach Claude Code in diesem Ordner öffnen und in eigenen Worten fragen, zum Be
 - «Ist dieser Prozess stabil?» mit einer CSV- oder Excel-Datei
 - «Lass den Gate-Prüfer meine Analyze-Phase prüfen.»
 - «Mach mir Folien für das Measure-Gate.»
+- «Frag mich ab, ich habe bald Green-Belt-Prüfung.»
 
 ## Skills und Agents
 
@@ -31,6 +32,7 @@ Danach Claude Code in diesem Ordner öffnen und in eigenen Worten fragen, zum Be
 | Rechnen und zeichnen | `lss-statistik`, `lss-diagramme` |
 | Phase prüfen | `lss-gate-review` |
 | PowerPoint und A3 aus dem Projektstand | `lss-praesentation` |
+| Übungsfragen, Lernplan, Dossierprüfung | `lss-zertifizierung` |
 
 | Unabhängiger Blick | Agent |
 |---|---|

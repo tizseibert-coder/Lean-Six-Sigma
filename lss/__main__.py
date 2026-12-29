@@ -7,7 +7,7 @@ import sys
 
 import numpy as np
 
-from . import auswahl, bewertung, daten, fallzahl, faehigkeit, hypothesen, lean, msa, projekt, regelkarten, regression
+from . import auswahl, bewertung, daten, fallzahl, faehigkeit, hypothesen, lean, lernen, msa, projekt, regelkarten, regression
 from .daten import DatenFehler, lade, zahlen
 
 
@@ -27,6 +27,42 @@ def _bereinige(o):
     if isinstance(o, (float, np.floating)):
         return None if not np.isfinite(o) else float(f"{o:.6g}")
     return o
+
+
+def _lernen(a):
+    if a.aktion == "themen":
+        for k, (titel, skill) in lernen.THEMEN.items():
+            print(f"{k:18} {titel} ({skill})")
+    elif a.aktion == "stand":
+        e = lernen.stand(a.ablage)
+        if a.json:
+            return ausgabe(e, True)
+        print("ERGEBNIS:", e["aussage"])
+        for x in e["themen"]:
+            print(f"  {x['thema']:18} {x['stufe']:20} zuletzt {x['zuletzt_richtig']} richtig")
+        for w in e["warnungen"]:
+            print("ACHTUNG:", w)
+    elif a.aktion == "quiz":
+        e = lernen.quiz(a.anzahl, a.thema, a.seed, a.ablage, a.fragen)
+        print(f"QUIZ: {e['datei']} (enthält die Lösungen, nicht vorher öffnen)")
+        if len(e["fragen"]) < e["gewuenscht"]:
+            print(f"ACHTUNG: Zu dieser Auswahl gibt es nur {len(e['fragen'])} Fragen.")
+        for i, q in enumerate(e["fragen"], 1):
+            print(f"\n{i}. {q['frage']}")
+            for k, v in q["antworten"].items():
+                print(f"   {k}) {v}")
+    else:
+        if not a.quizdatei or not a.antworten:
+            raise DatenFehler('Quizdatei und --antworten="1a 2c 3-" angeben.')
+        e = lernen.auswerten(a.quizdatei, a.antworten)
+        if a.json:
+            return ausgabe(e, True)
+        print("ERGEBNIS:", e["aussage"])
+        for x in e["ergebnis"]:
+            print(f"\n{x['nr']}. {'richtig' if x['richtig'] else 'FALSCH'} [{x['thema']}] {x['frage']}")
+            if not x["richtig"]:
+                print(f"   deine Antwort: {x['gegeben']}\n   richtig: {x['loesung']}")
+            print(f"   {x['erklaerung']}")
 
 
 def ausgabe(d: dict, als_json: bool):
@@ -126,6 +162,15 @@ def main(argv=None) -> int:
             q.add_argument("--untertitel", default="", help="Was, Fallzahl, Zeitraum, Quelle")
         return q
 
+    q = neu("lernen", "Übungsfragen stellen, auswerten und Lernstand zeigen", datei=False)
+    q.add_argument("aktion", choices=["themen", "quiz", "auswerten", "stand"])
+    q.add_argument("quizdatei", nargs="?", help="bei auswerten: die angelegte Quizdatei")
+    q.add_argument("--anzahl", type=int, default=10)
+    q.add_argument("--thema", action="append", help="mehrfach möglich")
+    q.add_argument("--seed", type=int, help="gleiche Zahl, gleiches Quiz")
+    q.add_argument("--ablage", default="privat/lernen", help="Ordner für Quiz und Lernstand")
+    q.add_argument("--fragen", action="append", default=[], help="zusätzliche Fragendatei")
+    q.add_argument("--antworten", help='zum Beispiel "1a 2c 3-"')
     q = neu("ansehen", "Spalten, Lücken und Kennwerte einer Datei zeigen")
     q = neu("regelkarte", "Stabilität prüfen", bild=True)
     q.add_argument("--art", choices=["imr", "xbar", "p", "np", "c", "u"], default="imr")
@@ -395,6 +440,8 @@ def _lauf(a) -> int:
         if not a.bild:
             raise DatenFehler("--bild und --titel angeben.")
         _bild(a, lambda g: g.ishikawa(d["problem"], d["ursachen"], a.titel, *([a.untertitel] if a.untertitel else [])))
+    elif b == "lernen":
+        _lernen(a)
     elif b == "auswahl":
         ausgabe(auswahl.bewerte(lade(a.datei)), a.json)
     elif b == "wertstrom":

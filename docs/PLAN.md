@@ -98,7 +98,8 @@ Zuerst entsteht ein schmaler, vollständiger Weg durch ein ganzes Projekt, danac
 | **2b Messen und Analysieren** – gebaut | Skills 4, 5 und 8 (Lean) | Offen: Übungsprojekt bis zur bestätigten Ursache. Wertstrom wird gerechnet und gezeichnet |
 | **2c Verbessern und Steuern** – gebaut | Skills 6 und 7 | Offen: ein Übungsprojekt, das von Charter bis Abschluss durchläuft |
 | **3 Präsentation** – gebaut | Skill 12 mit vier Formaten | Folien haben Aussagetitel, bearbeitbare Diagramme, und alle Zahlen stimmen mit dem Projektstand überein |
-| **4 Zertifizierung** | Skill 13: Green Belt zuerst (Multiple Choice und Projektabnahme), dann Black Belt mit Versuchsplanung (DoE) | Kursthemen vollständig zugeordnet; Dossierprüfung nach ESSC-D-Kategorien am Übungsprojekt |
+| **4a Zertifizierung Green Belt** – gebaut | Skill 13: 73 eigene Wissensfragen, 21 Rechenaufgaben mit wechselnden Zahlen, Lernstand, Dossierprüfung | Alle Kursthemen zugeordnet; Dossierprüfung nach ESSC-D-Kategorien findet die Fehler im Übungsprojekt |
+| **4b Zertifizierung Black Belt** | Versuchsplanung (DoE) und Fragen auf Stufe Black Belt | Referenzwerte für DoE stimmen; Themen zugeordnet |
 | **5 Master Black Belt** | Skills 14 und 15 | Portfolio aus mehreren Projekten und Coachingnachweise auswertbar |
 
 Das echte Projekt läuft ab Etappe 2a mit. Liegt der Prüfungstag früh, wird der Lernteil aus Etappe 4 vorgezogen. Skill 8 (Lean) kommt früher als zuerst geplant, weil Wertstrom, 7 Verschwendungsarten, 5S, Poka Yoke, TPM, SMED, One-Piece-Flow und Kanban zum Green-Belt-Kurs gehören [32].

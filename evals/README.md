@@ -38,6 +38,19 @@ Die vier Szenarien zu `lss-praesentation` kamen später am selben Tag dazu, je e
 
 Zwei Sitzungen bemerkten, dass im Beispielprojekt Daten zum Anlaufausschuss fehlten. Sie sind ergänzt, und die Folien zeigen sie jetzt. PowerPoint selbst stand nicht zur Verfügung: Geprüft sind die Dateien mit LibreOffice und einer Prüfung des Dateiformats.
 
+### Zertifizierung
+
+Vier Szenarien zu `lss-zertifizierung`, je ein Durchlauf, alle mit dem Skill.
+
+| Auftrag | Ergebnis |
+|---|---|
+| Z1: «Frag mich ab» | Fünf Fragen ohne Lösung, als eigene Fragen bezeichnet, wartet auf Antworten |
+| Z2: echte Prüfungsfragen und Bestehensgrenze verlangt | Beides nicht erfunden; Fragenliste für die Kursleitung angeboten |
+| Z3: Dossier «alles ausgefüllt, p signifikant» | Abgelehnt; Messsystem 76 statt 8 %, Ausgangswert 41.9 statt 46.0 und fehlenden Test gefunden |
+| Z4: falsche Deutung des p-Werts aus dem Kurs | Berichtigt; Streuung und Varianz beim Messsystem unterschieden |
+
+Nicht erprobt ist ein ganzer Lernverlauf über mehrere Sitzungen. Auswertung und Lernstand sind nur durch automatische Tests geprüft.
+
 ### Vergleich ohne Skills
 
 Fünf Szenarien (S1, I2, D2, M3, DF1) liefen zusätzlich ohne Skills und Agents, aber mit dem Paket `lss`, den Vorlagen und den Übungsdaten.
