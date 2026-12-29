@@ -178,7 +178,8 @@ folien:
         - ["Alte Gewichte stehen im System", "Alle 150 Sollgewichte neu gemessen und korrigiert", "KPI 2"]
         - ["Ein Umbau löst keine neue Messung aus", "Der Umbauauftrag schliesst erst mit neuem, freigegebenem Gewicht", "KPI 2"]
         - ["Das System bucht mit falschem Gewicht ab", "Gebucht wird nur mit freigegebenem Gewicht", "KPI 1"]
-    notiz: "Die erste Lösung räumt die Vergangenheit auf. Die zweite verhindert, dass der Fehler wiederkommt."
+        - ["Geprüft, nicht gewählt", "Waage an jeder Maschine: aufwendiger, und der Umbau löst weiterhin nichts aus", "–"]
+    notiz: "Die erste Lösung räumt die Vergangenheit auf. Die zweite verhindert, dass der Fehler wiederkommt. Ausgewählt hat das Team nach drei Fragen: Behebt es die Ursache? Wie gross ist der Aufwand? Tragen es die Betroffenen mit?"
   - art: karten
     phase: improve
     titel: "Neuer Ablauf: Kein Umbau ohne neues Gewicht"
@@ -188,17 +189,6 @@ folien:
       - {titel: "3  Freigeben", text: "Eine zweite Person prüft ab 5 % Änderung"}
       - {titel: "4  Buchen", text: "Das System bucht mit dem neuen Gewicht ab"}
     notiz: "Im Pilot vom 8. bis 19. Juni 2026 mit 20 Artikeln fehlte zweimal die Freigabe beim Schichtstart. Seither darf die Schichtleitung für 24 Stunden vorläufig freigeben."
-  - art: tabelle
-    phase: improve
-    titel: "Das grösste Risiko ist ein Umbau, den niemand meldet"
-    tabelle:
-      kopf: ["Risiko", "Massnahme", "Verantwortlich"]
-      anteile: [4, 5, 3]
-      zeilen:
-        - ["Umbau wird nicht gemeldet, das Gewicht bleibt alt", "Auftrag lässt sich ohne Freigabe nicht schliessen", "Werkzeugbau"]
-        - ["Produktion steht, weil die Freigabe fehlt", "Schichtleitung darf für 24 Stunden vorläufig freigeben", "Schichtleitung"]
-        - ["Tippfehler beim Eintragen", "Zweite Person prüft ab 5 % Änderung", "Stammdatenpflege"]
-    notiz: "Auszug aus der FMEA. Das zweite Risiko haben wir im Pilot entdeckt."
   - art: diagramm
     phase: control
     titel: "KPI 2 nachher: Alle 150 Sollgewichte stimmen, Cpk 1.66"
@@ -246,3 +236,15 @@ folien:
       - {was: "Sollgewichte jeden Monat stichprobenweise prüfen", wer: "Schichtleitung", bis: "laufend"}
       - {was: "Anfahr- und Spülmaterial als Folgeprojekt beurteilen", wer: "Werkleitung", bis: "Ende 2026"}
     notiz: "Schluss: Beide Ziele sind erreicht, die Überwachung steht, ein Punkt bleibt für später."
+  - art: tabelle
+    phase: improve
+    anhang: true
+    titel: "Anhang: Das grösste Risiko ist ein Umbau, den niemand meldet"
+    tabelle:
+      kopf: ["Risiko", "Massnahme", "Verantwortlich"]
+      anteile: [4, 5, 3]
+      zeilen:
+        - ["Umbau wird nicht gemeldet, das Gewicht bleibt alt", "Auftrag lässt sich ohne Freigabe nicht schliessen", "Werkzeugbau"]
+        - ["Produktion steht, weil die Freigabe fehlt", "Schichtleitung darf für 24 Stunden vorläufig freigeben", "Schichtleitung"]
+        - ["Tippfehler beim Eintragen", "Zweite Person prüft ab 5 % Änderung", "Stammdatenpflege"]
+    notiz: "Auszug aus der FMEA. Das zweite Risiko haben wir im Pilot entdeckt."

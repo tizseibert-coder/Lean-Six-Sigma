@@ -51,6 +51,7 @@ Hier reisst der Faden am häufigsten. «Gage R&R 23 %, nach Schulung 9 %» läss
 | Unterschied zwischen Personen (Reproducibility) | Jede Person misst anders | andere Reihenfolge, anderes Nullstellen, andere Ablesung, keine Arbeitsanweisung | eine gemeinsame Methode, Schulung am Arbeitsplatz |
 | Wiederholbarkeit (Repeatability) | Dieselbe Person misst nicht zweimal dasselbe | unruhige Anzeige, Luftzug, Teil liegt nicht gleich, Gerät abgenutzt oder zu grob | Vorrichtung, Umgebung, Gerät prüfen oder ersetzen |
 
+- **Zuerst den grösseren Anteil angehen,** nicht alles gleichzeitig ändern. Notizen aus der Studie sind dafür Gold wert [37].
 - **Ist das Gerät schuld?** Zuerst mit einem Prüfgewicht oder Prüfstück messen. Schulung hilft nicht gegen eine defekte Waage, eine neue Waage nicht gegen drei Methoden.
 - **Reihenfolge:** Messsystem prüfen, verbessern, nochmals prüfen, dann die Projektdaten erheben.
 - **Zählen ist auch Messen.** Bei Beständen, Fehlern oder Zeitstempeln zählen zwei Personen unabhängig dieselbe Stichprobe.
@@ -67,9 +68,15 @@ Hier reisst der Faden am häufigsten. «Gage R&R 23 %, nach Schulung 9 %» läss
 ## Improve und Control: Die Klammer schliessen
 
 - Jede Lösung nennt die bestätigte Ursache, die sie behebt. Eine Lösung ohne Ursache gehört nicht hinein.
+- **Auswahl zeigen:** Welche Ideen gab es, nach welchen Kriterien wurde gewählt, was wurde verworfen und warum? Dazu, was der Pilot gelehrt hat [39].
+- **Menschen zeigen:** Wer war skeptisch, und was hat geholfen? Eine gute Lösung ohne Akzeptanz wirkt nicht [39].
 - Reihenfolge der Ergebnisse: zuerst die Ursache (KPI 2 ist besser), dann die Folge (KPI 1 ist besser).
 - **Gegenprobe:** Erklärt die Ursache 85 %, sollte die Verbesserung in dieser Grössenordnung liegen. Ist sie viel grösser, wirkt noch etwas anderes.
 - Das Fazit greift die Zahl und die Frage vom Anfang wieder auf.
+
+## Umfang
+
+Rund 15 bis 25 Folien für die Geschichte, alles Weitere in den Anhang [39]. Was keine Frage des roten Fadens beantwortet, gehört dorthin: FMEA, RACI, Rechenwege, Datentabellen.
 
 ## Der Story-Test in fünf Durchgängen
 
@@ -94,8 +101,14 @@ Lässt sich ein Satz nicht ausfüllen, fehlt nicht die Folie, sondern die Arbeit
 
 ## Beispiel
 
-Das [Vorzeigeprojekt](../beispiele/rohmaterial/) folgt diesem Ratgeber Folie für Folie: Charter v1.0 ohne Ursache (Folie 3), VOC mit der neuen KPI 2 (4), Charter v2.0 (7), Messsystem mit Grund und Verbesserung (9 bis 11), zwei Fragen und zwei Antworten (14 bis 18), Gegenprobe (23).
+Das [Vorzeigeprojekt](../beispiele/rohmaterial/) folgt diesem Ratgeber Folie für Folie: Charter v1.0 ohne Ursache (Folie 3), VOC mit der neuen KPI 2 (4), Charter v2.0 (7), Messsystem mit Grund und Verbesserung (9 bis 11), zwei Fragen und zwei Antworten (14 bis 18), Gegenprobe (22), Risiken im Anhang (27).
 
 ## Woher das stammt
 
-Reihenfolge, Phasenfragen und Messsystem sind mit Kursunterlagen für Green Belts abgeglichen, die nicht öffentlich sind. Die Zuordnung der beiden Gage-R&R-Anteile entspricht der üblichen Lehre, siehe [Quellen](QUELLEN.md). Die Tests und die Vorlage sind eigene Arbeitshilfen.
+- **Reihenfolge mit Charter v1.0 vor und v2.0 nach der VOC:** Kursunterlagen für Green Belts, nicht öffentlich. In den öffentlichen Quellen steht nur, dass der Charter mit dem Projekt wächst und Änderungen gezeigt werden sollen [39].
+- **Problem ohne Ursache und Lösung, SIPOC für die Grenzen:** Purdue [38].
+- **Fragen statt Werkzeuglisten:** Ein Leitartikel zu DMAIC nennt genau das als häufigen Fehler: Folien, auf denen die Werkzeuge ohne Verbindung nebeneinanderstehen [36].
+- **Messsystem:** Quality Magazine [37] und Minitab [40] ordnen die beiden Anteile gleich zu.
+- **Story-Test und Vorlage** sind eigene Arbeitshilfen.
+
+Die Nummern verweisen auf die [Quellenliste](QUELLEN.md).
