@@ -65,3 +65,21 @@ gewicht = rng.normal(40, 0.8, 10)
 for name, person, wiederholung in (("messsystem_vorher.csv", (0.13, -0.10, -0.02), 0.105), ("messsystem_nachher.csv", (0.03, -0.03, 0.01), 0.05)):
     schreibe(pd.DataFrame([(t + 1, p, round(gewicht[t] + b + rng.normal(0, wiederholung), 2)) for t in range(10) for p, b in zip(("P1", "P2", "P3"), person) for _ in range(3)],
                           columns=["Teil", "Person", "Gewicht_g"]), name)
+
+# Dieselben Wägungen als Abweichung vom Mittel des Teils: zeigt, wer systematisch anders wägt
+teile = []
+for phase in ("vorher", "nachher"):
+    d = pd.read_csv(HIER / f"messsystem_{phase}.csv", sep=";")
+    d["Abweichung_g"] = (d.Gewicht_g - d.groupby("Teil").Gewicht_g.transform("mean")).round(3)
+    for p, spalte in (("vorher", "Vor der Schulung"), ("nachher", "Nach der Schulung")):
+        d[spalte] = d.Person.str.replace("P", "Person ") if p == phase else ""
+    teile.append(d)
+schreibe(pd.concat(teile), "messsystem_vergleich.csv")
+
+# Die Waage allein: 10 Wägungen eines Prüfgewichts von 40.00 g. Und die Zählung: zwei Personen, zehn Lagerplätze
+r_mess = np.random.default_rng(5)
+schreibe(pd.DataFrame({"Nr": range(1, 11), "Pruefgewicht_g": 40.0, "Anzeige_g": (40 + r_mess.normal(0.002, 0.008, 10)).round(2)}), "pruefgewicht.csv")
+platz = r_mess.normal(410, 90, 10).round(0)
+d = pd.DataFrame({"Lagerplatz": [f"L{i:02d}" for i in range(1, 11)], "Person_A_kg": platz.astype(int), "Person_B_kg": (platz + r_mess.normal(0, 1.4, 10).round(0)).astype(int)})
+d["Unterschied_pct"] = (100 * (d.Person_A_kg - d.Person_B_kg) / d.Person_B_kg).round(2)
+schreibe(d, "doppelzaehlung.csv")

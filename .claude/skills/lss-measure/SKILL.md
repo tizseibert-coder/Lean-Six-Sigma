@@ -27,6 +27,8 @@ Ergebnis: `messsystem` und `kennzahl.basis` in `projekt.yaml`, Datenplan und Aus
 | Zeitstempel oder Buchungen im System | Stichprobe gegen die Wirklichkeit prüfen: Wie viele stimmen? Wann wird gebucht, sofort oder am Schichtende? |
 | Ausgezählte Fehler | zwei Personen zählen dieselbe Stichprobe unabhängig |
 
+**Ergebnis erklären, nicht nur nennen.** Beim Messen zuschauen und je Anteil Beobachtung und Zahl festhalten: Unterschied zwischen Personen (Methode, Nullstellen, Ablesung) und Wiederholbarkeit (Gerät, Umgebung, Lage des Teils). Gerät mit Prüfgewicht oder Prüfstück ausschliessen. Danach dieselben Teile nochmals messen und zeigen, welcher Anteil durch welche Massnahme sank. Beispiel: `beispiele/rohmaterial/auswertungen/messsystem.md`.
+
 **Messsystem ungenügend:** zuerst verbessern (Definition, Schulung, Vorrichtung, Messmittel), dann neu prüfen. Bereits erhobene Daten nicht als Ausgangswert verwenden, ohne diese Einschränkung zu nennen.
 
 ## Ausgangswert

@@ -29,6 +29,7 @@ Einstieg für alle Projekte. `projekt.yaml` ist die einzige Quelle für Zahlen u
 | Rechnen und deuten | `lss-statistik` |
 | Bild für Folie oder Bericht | `lss-diagramme` |
 | Phase abschliessen | `lss-gate-review` |
+| Geschichte wirkt nicht schlüssig, vor jeder Präsentation | `lss-story` |
 | Folien, A3, Abschlusspräsentation | `lss-praesentation` |
 | Prüfung üben, Lernplan, Dossier für die Zertifizierung | `lss-zertifizierung` |
 

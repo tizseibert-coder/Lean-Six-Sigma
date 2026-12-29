@@ -20,7 +20,7 @@ Folien entstehen mit `python -m lss folien`. Die Zahlen kommen aus `projekt.yaml
 
 1. **Publikum, Entscheid, Dauer** klären. Fehlt der Entscheid, danach fragen: Er bestimmt den Aufbau. Alles andere aus dem Projektstand nehmen.
 2. **Entwurf:** `python -m lss folien entwurf ORDNER --format gate --phase measure`. Es entsteht `praesentationen/gate-measure.yaml`. Was fehlt, steht als `OFFEN` da.
-3. **Geschichte zuerst:** Nur die Titel schreiben und nacheinander lesen. Sie müssen ohne Folieninhalt eine verständliche Geschichte ergeben. Dann streichen, was sie nicht braucht.
+3. **Geschichte zuerst** mit Skill `lss-story`: Nur die Titel schreiben und nacheinander lesen. Sie müssen ohne Folieninhalt eine verständliche Geschichte ergeben. Dann streichen, was sie nicht braucht.
 4. **Folien füllen** nach [referenz/foliendatei.md](referenz/foliendatei.md). Zahlen als Platzhalter wie `{kennzahl.basis.wert}` einsetzen, nicht abtippen. Zu jeder Folie eine kurze Sprechnotiz.
 5. **Bauen:** `python -m lss folien bauen DATEI.yaml --pdf`. Jeden `MANGEL` beheben, dann erneut bauen.
 6. **Ansehen:** PDF mit dem Lesewerkzeug öffnen und jede Folie prüfen (Prüfliste). Ohne LibreOffice gibt es kein PDF: Dann sagen, dass das Bild nicht geprüft ist.

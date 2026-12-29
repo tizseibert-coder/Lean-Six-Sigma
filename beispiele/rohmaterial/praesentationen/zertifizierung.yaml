@@ -12,82 +12,113 @@ folien:
       - {zahl: "4'162 kg", text: "Granulat zeigt das System am 5. Januar 2026 an"}
       - {zahl: "3'883 kg", text: "Granulat sind gezählt"}
       - {zahl: "279 kg", text: "fehlen, das sind 7.2 %", stark: true}
-    text: "Das war kein Einzelfall: Bei jeder der 30 Zählungen seit Januar fehlte Material. Die Planung rechnet mit Granulat, das nicht da ist, und jede Differenz wird von Hand gesucht und korrigiert."
-    notiz: "Mit einem konkreten Tag einsteigen. So versteht jeder sofort, worum es geht."
+    text: "Das ist kein Einzelfall: Die Zählungen zeigen seit Januar jedes Mal dasselbe Bild. Die Planung rechnet mit Granulat, das nicht da ist, und jede Differenz wird von Hand korrigiert."
+    notiz: "Mit einem konkreten Tag einsteigen. So versteht jeder sofort, worum es geht. Aus diesem Problem entstand der Auftrag, der auf der nächsten Folie steht."
   - art: charter
     phase: define
-    titel: "Charter v1.0: Bei unserem wichtigsten Rohmaterial stimmt der Bestand im System nicht mit dem Lager überein"
+    titel: "Charter v1.0: Der Auftrag beim Start, die Ursache ist noch unbekannt"
     version: "1.0"
-    problem: "Im System steht mehr Material, als im Lager ist. Jede Differenz wird von Hand korrigiert. Das kostet Zeit, und die Planung wird unzuverlässig."
+    problem: "Beim wichtigsten Rohmaterial steht im System mehr, als im Lager ist. Jede Differenz wird von Hand korrigiert, und die Planung wird unzuverlässig."
     auftrag: "Die Ursachen der Bestandsdifferenz finden und beseitigen."
     kpi:
       - {titel: "KPI 1 Lagerbestand", frage: "Um wie viel Prozent weicht der Bestand im System vom gezählten Bestand im Lager ab?", ziel: "höchstens ±5 %"}
-      - {titel: "KPI 2 Sollgewichte", frage: "Wie viele Artikel haben im System ein falsches Gewicht (mehr als 5 % Abweichung)?", ziel: "deutlich weniger, Zielwert folgt"}
+      - {titel: "KPI 2 noch offen", frage: "Welche Grösse im Ablauf verfälscht den Bestand? Das klären wir in der Befragung.", ziel: "folgt in Version 2.0"}
     neben: "Nebenkennzahlen: Materialwert und Anzahl der Korrekturen"
-    zusammenhang: "Vermutung: Falsche Gewichte verfälschen den Bestand."
-    team: [["Sponsor", "{charter.sponsor}"], ["Projektleitung", "Green Belt"], ["Team", "Materialplanung, Werkzeugbau, Schichtleitung, Stammdatenpflege"]]
-    zeitplan: [["Start", "{charter.start}"], ["Ende", "{charter.ende}"], ["Im Umfang", "Pflege und Freigabe der Sollgewichte"], ["Nicht im Umfang", "Optimierung des Spritzgussprozesses"]]
-    notiz: "Version 1.0 entstand vor der Befragung. Dass die Gewichte schuld sind, ist hier noch eine Vermutung aus der Schichtleitung. Bewiesen wird sie erst in Analyze."
+    zusammenhang: "Nächster Schritt: Betroffene befragen (VOC)"
+    team: [["Sponsor", "{charter.sponsor}"], ["Projektleitung", "Green Belt"], ["Team", "Materialplanung, Schichtleitung"]]
+    zeitplan: [["Start", "{charter.start}"], ["Ende", "{charter.ende}"], ["Im Umfang", "Hauptgranulat im Spritzguss"], ["Nicht im Umfang", "andere Materialien, neue Software"]]
+    notiz: "Version 1.0 steht vor der Befragung. Sie enthält nur, was wir beim Start wussten: das Problem und das Ziel der Werkleitung. Eine Ursache nennen wir bewusst noch nicht."
   - art: tabelle
     phase: define
-    titel: "Drei interne Kunden sagen, was sie brauchen"
+    titel: "Die Befragung (VOC) bringt die zweite Kennzahl: das Sollgewicht"
     tabelle:
-      kopf: ["Das sagen sie (VOC)", "Das brauchen sie (CCR)", "So messen wir es"]
-      anteile: [4.2, 4, 3.8]
+      kopf: ["Das sagen sie (VOC)", "Das meinen sie (nachgefragt)", "Das brauchen sie (CCR)", "So messen wir es"]
+      anteile: [3.4, 3.2, 3.2, 2.4]
       zeilen:
-        - ["Materialplanung: «Ich kann mich auf den Bestand nicht verlassen»", "Der Bestand im System weicht höchstens 5 % von der Zählung ab", "KPI 1 Lagerbestand"]
-        - ["Schichtleitung: «Das Teil wiegt längst mehr als im System»", "Das Sollgewicht weicht höchstens 5 % vom gewogenen Teil ab", "KPI 2 Sollgewichte"]
-        - ["Controlling: «Wir korrigieren jede Woche von Hand»", "Korrekturen sind die Ausnahme", "(Nebenkennzahlen: Materialwert und Anzahl der Korrekturen)"]
-    notiz: "Von links nach rechts lesen: Zitat, Anforderung, Kennzahl. Das Zitat der Schichtleitung hat uns auf die Sollgewichte gebracht."
+        - ["Materialplanung: «Ich kann mich auf den Bestand nicht verlassen»", "Ab 5 % Differenz plane ich falsch", "Bestand im System höchstens 5 % neben der Zählung", "KPI 1 Lagerbestand"]
+        - ["Schichtleitung: «Das Teil wiegt längst mehr als im System»", "Das System bucht mit einem alten Gewicht ab", "Sollgewicht höchstens 5 % neben dem gewogenen Teil", "KPI 2 Sollgewichte (neu)"]
+        - ["Controlling: «Wir korrigieren jede Woche von Hand»", "Jede Korrektur kostet 2 Stunden", "Korrekturen sind die Ausnahme", "(Anzahl Korrekturen)"]
+    notiz: "Von links nach rechts lesen: Zitat, Bedeutung, Anforderung, Kennzahl. VOC heisst Voice of the Customer, CCR heisst Critical Customer Requirement. Das Zitat der Schichtleitung hat uns auf die Sollgewichte gebracht. Ohne die Befragung hätten wir nur im Lager gesucht."
+  - art: tabelle
+    phase: define
+    titel: "SIPOC: Der Bestand im System wird gerechnet, nicht gewogen"
+    tabelle:
+      kopf: ["Lieferant", "Input", "Prozess", "Output", "Kunde"]
+      anteile: [2.8, 2.3, 3.4, 2.3, 2.4]
+      zeilen:
+        - ["Hersteller", "Granulat, Lieferschein", "1  Einlagern und zubuchen", "Bestand steigt", "Materialplanung"]
+        - ["Materialplanung", "Auftrag", "2  Granulat zur Maschine bringen", "Maschine bereit", "Spritzguss"]
+        - ["Werkzeugbau", "Werkzeug", "3  Teile spritzen", "Teile", "Montage"]
+        - ["Spritzguss", "Stückzahl", "4  Teile zurückmelden", "Gemeldete Menge", "System"]
+        - ["Stammdatenpflege", "Sollgewicht je Teil", "5  System bucht ab: Stückzahl × Sollgewicht", "Bestand sinkt", "Materialplanung"]
+    notiz: "Der entscheidende Schritt ist der fünfte. Dort wird nichts gewogen. Das System nimmt die gemeldete Stückzahl mal das hinterlegte Sollgewicht. Stimmt das Sollgewicht nicht, stimmt der Bestand nicht. Werkzeugbau und Stammdatenpflege gehören deshalb neu ins Team."
+  - art: karten
+    phase: define
+    titel: "So kann ein falsches Gewicht eine Differenz im Lager erzeugen"
+    karten:
+      - {titel: "1  Im System stehen 30 g", text: "Für jedes gemeldete Teil bucht das System 30 g Granulat ab"}
+      - {titel: "2  Das Teil wiegt 33 g", text: "Jedes Teil braucht 10 % mehr Granulat, als das System annimmt"}
+      - {titel: "3  Nach 10'000 Teilen", text: "Abgebucht sind 300 kg, verbraucht sind 330 kg"}
+      - {titel: "4  Die Folge", text: "30 kg stehen noch im System, liegen aber nicht mehr im Lager"}
+    notiz: "Ein Rechenbeispiel mit runden Zahlen. Es verbindet KPI 2 mit KPI 1. Ob das wirklich der Hauptgrund ist, wissen wir hier noch nicht. Das prüfen wir in Analyze."
   - art: charter
     phase: define
-    titel: "Charter v2.0: Nach der Befragung sind beide Ziele messbar"
+    titel: "Charter v2.0: Neu sind KPI 2, der Umfang und das Team"
     version: "2.0"
     problem: "Bei jeder der 30 Zählungen seit Januar zeigte das System zu viel an, im Mittel {kennzahl.basis.wert} %. Jede Differenz wird von Hand korrigiert, und die Planung wird unzuverlässig."
     auftrag: "Beide KPI bis {charter.ende} ins Ziel bringen und dort halten."
     kpi:
       - {titel: "KPI 1 Lagerbestand", frage: "Um wie viel Prozent weicht der Bestand im System vom gezählten Bestand im Lager ab?", beispiel: "4'162 kg im System, 3'883 kg gezählt: 7.2 %", ziel: "höchstens ±5 % bei jeder Zählung"}
-      - {titel: "KPI 2 Sollgewichte", frage: "Wie viele Artikel haben im System ein falsches Gewicht (mehr als 5 % Abweichung)?", beispiel: "30.86 g im System, 34.11 g gewogen: 10.5 %", ziel: "höchstens 5 % der Artikel, Cpk ab 1.33"}
+      - {titel: "KPI 2 Sollgewichte (neu)", frage: "Wie viele Artikel haben im System ein falsches Gewicht (mehr als 5 % Abweichung)?", beispiel: "30 g im System, 33 g gewogen: 10 %", ziel: "höchstens 5 % der Artikel, Cpk ab 1.33"}
     neben: "Nebenkennzahlen: Materialwert und Anzahl der Korrekturen"
     zusammenhang: "Vermutung: Falsche Gewichte verfälschen den Bestand."
-    team: [["Sponsor", "{charter.sponsor}"], ["Projektleitung", "Green Belt"], ["Team", "Materialplanung, Werkzeugbau, Schichtleitung, Stammdatenpflege"]]
-    zeitplan: [["Start", "{charter.start}"], ["Ende", "{charter.ende}"], ["Im Umfang", "Pflege und Freigabe der Sollgewichte"], ["Nicht im Umfang", "Optimierung des Spritzgussprozesses"]]
-    notiz: "Neu gegenüber Version 1.0: Das Problem ist beziffert, und beide KPI haben ein Ziel und ein Beispiel. Falsch heisst bei KPI 2: mehr als 5 % Abweichung."
-  - art: karten
-    phase: measure
-    titel: "So wird aus einem falschen Gewicht eine Differenz im Lager"
-    karten:
-      - {titel: "1  Das System wiegt nicht, es rechnet", text: "Für jedes Teil von Artikel A062 bucht es das Sollgewicht ab: 30.86 g"}
-      - {titel: "2  Das Teil ist aber schwerer", text: "Auf der Waage sind es 34.11 g, also 10.5 % mehr"}
-      - {titel: "3  Nach 10'000 Teilen", text: "Abgebucht sind 308.6 kg, verbraucht sind 341.1 kg"}
-      - {titel: "4  Die Folge im Lager", text: "32.5 kg stehen noch im System, sind aber nicht mehr da"}
-    notiz: "Das ist die wichtigste Folie für das Verständnis. Sie verbindet KPI 2 mit KPI 1. Ob das wirklich der Hauptgrund ist, prüfen wir in Analyze."
+    team: [["Sponsor", "{charter.sponsor}"], ["Projektleitung", "Green Belt"], ["Team", "Materialplanung, Schichtleitung"], ["Neu", "Werkzeugbau, Stammdatenpflege"]]
+    zeitplan: [["Start", "{charter.start}"], ["Ende", "{charter.ende}"], ["Im Umfang (neu)", "Pflege und Freigabe der Sollgewichte"], ["Nicht im Umfang", "Optimierung des Spritzgussprozesses"]]
+    notiz: "Neu gegenüber Version 1.0: das Problem ist beziffert, KPI 2 kommt aus der Befragung, Umfang und Team sind angepasst. Der Zusammenhang ist noch eine Vermutung. Die Werkleitung hat diese Version am 20. April 2026 freigegeben."
   - art: tabelle
     phase: measure
-    titel: "Beide KPI sind einfach zu rechnen und eindeutig festgelegt"
+    titel: "Zuerst legen wir fest, was wir messen und wie wir rechnen"
     tabelle:
       kopf: ["", "KPI 1 Lagerbestand", "KPI 2 Sollgewichte"]
       anteile: [1.8, 5, 5]
       zeilen:
         - ["Rechnung", "(System − gezählt) ÷ gezählt", "(gewogen − Sollgewicht) ÷ Sollgewicht, je Artikel"]
-        - ["Gemessen wird", "Bestand zählen, Montag und Donnerstag vor der Frühschicht", "Teile wägen, Mittel aus fünf Schüssen"]
+        - ["Wann", "Montag und Donnerstag vor der Frühschicht", "einmal je Artikel, Mittel aus fünf Schüssen"]
         - ["Umfang", "30 Zählungen, 5. Januar bis 16. April 2026", "150 Artikel, sie machen 92 % des Verbrauchs aus"]
         - ["In Ordnung", "höchstens ±5 %", "Artikel mit höchstens ±5 %"]
         - ["Dazu erfasst", "gebuchter Verbrauch je Artikel", "Maschine, Schicht, Werkzeug"]
-    notiz: "Maschine, Schicht und Werkzeug haben wir vor der Messung festgelegt. Ohne diese Angaben könnten wir die Daten später nicht schichten."
+    notiz: "Maschine, Schicht und Werkzeug haben wir vor der Messung festgelegt. Ohne diese Angaben könnten wir die Daten später nicht schichten. Bevor wir messen, stellt sich aber eine andere Frage: Können wir den Messungen trauen?"
   - art: tabelle
     phase: measure
-    titel: "Erst nach der Nachschulung wägen alle genau genug"
+    titel: "Messsystem geprüft: Das Zählen ist gut, das Wägen noch nicht"
     tabelle:
-      kopf: ["Anteil an der Streuung", "vorher", "nachher", "Bedeutung"]
-      anteile: [3.6, 1.8, 1.8, 5]
+      kopf: ["", "KPI 1: Lager zählen", "KPI 2: Teile wägen"]
+      anteile: [1.8, 5, 5]
       zeilen:
-        - ["Gage R&R total", "23.2 %", "8.7 %", "Unter 10 % gilt als gut"]
-        - ["Unterschied zwischen Personen", "16.7 %", "3.7 %", "Alle wägen jetzt gleich"]
-        - ["Wiederholbarkeit", "16.2 %", "7.9 %", "Dieselbe Person misst wieder dasselbe"]
-        - ["Unterscheidbare Klassen", "5", "16", "Mindestens 5 sind nötig"]
-        - ["Massnahme", "–", "–", "Mitarbeitende nachgeschult: Teile entgraten, Waage auf null stellen, ruhige Anzeige abwarten"]
-    notiz: "10 Teile, 3 Personen, je 3 Wägungen. Die 150 Artikel haben wir erst nach der Nachschulung gewogen."
+        - ["Womit", "Volle Säcke zählen, angebrochene auf die Palettenwaage", "Präzisionswaage, zeigt 0.01 g an"]
+        - ["Wer", "2 Personen der Materialplanung", "3 Personen aus den Schichten"]
+        - ["Prüfung", "Zwei Personen zählen 10 Lagerplätze unabhängig", "Gage R&R: 10 Teile, 3 Personen, je 3 Wägungen"]
+        - ["Ergebnis", "Höchstens 0.5 % Unterschied", "Gage R&R 23.2 %, gut ist unter 10 %"]
+        - ["Urteil", "Gut genug", "Nicht gut genug, zuerst verbessern"]
+    notiz: "Das Messsystem ist mehr als die Waage. Dazu gehören auch Mensch, Methode und Umgebung. Die Gage R&R sagt, wie stark allein das Wägen streut, verglichen mit allen gemessenen Unterschieden. 23.2 % heisst: Das Wägen streut fast ein Viertel so stark wie alle Messwerte zusammen."
+  - art: tabelle
+    phase: measure
+    titel: "Die Waage ist genau, aber drei Personen wägen auf drei Arten"
+    tabelle:
+      kopf: ["Was wir beobachtet haben", "Warum das stört", "Was die Daten zeigen"]
+      anteile: [4.4, 3.6, 4.2]
+      zeilen:
+        - ["Auf null gestellt wird einmal pro Schicht, vor jeder Reihe oder vor jedem Teil", "Staub und Abrieb auf der Schale wiegen mit", "Person 1 wägt im Mittel 0.22 g schwerer als Person 2"]
+        - ["Abgelesen wird, bevor die Anzeige ruhig ist, der Windschutz steht offen", "Luftzug bewegt die Anzeige", "Gleiche Person, gleiches Teil: bis 0.41 g Unterschied"]
+        - ["Es gibt keine Arbeitsanweisung", "Jede Person hat ihre eigene Methode", "Beide Fehler treten zusammen auf: Gage R&R 23.2 %"]
+        - ["Die Waage selbst ist in Ordnung", "–", "Prüfgewicht 40.00 g: höchstens 0.02 g daneben"]
+    notiz: "Warum sind 0.22 g wichtig? Das leichteste Teil wiegt 4.19 g, 5 % davon sind 0.21 g. Allein der Unterschied zwischen zwei Personen hätte ein richtiges Gewicht als falsch erscheinen lassen. Darum haben wir zuerst das Wägen verbessert und erst dann die 150 Artikel gemessen. Eine neue Waage hätte nichts gebracht."
+  - art: diagramm
+    phase: measure
+    titel: "Nach der Schulung wägen alle gleich: Gage R&R 8.7 statt 23.2 %"
+    diagramm: {art: boxplot, datei: messsystem_vergleich.csv, wert: Abweichung_g, gruppe: ["Vor der Schulung", "Nach der Schulung"], hervorheben: "Nach der Schulung", einheit: "Abweichung vom Mittel des Teils in g", quelle: "10 gleiche Teile, 3 Personen, je 3 Wägungen, 23. und 30. April 2026"}
+    punkte: ["Auf null vor jedem Teil: Person 1 und 2 liegen 0.05 statt 0.22 g auseinander", "Windschutz zu, ruhige Anzeige abwarten: höchstens 0.18 statt 0.41 g Unterschied", "Erst danach haben wir die 150 Artikel gewogen"]
+    notiz: "Links vor der Schulung, rechts danach, mit denselben 10 Teilen. Zwei Dinge haben sich geändert. Erstens liegen die Mitten der drei Personen gleich hoch, der Unterschied zwischen den Personen sinkt von 16.7 auf 3.7 %. Zweitens sind die Kästen schmaler, die Wiederholbarkeit sinkt von 16.2 auf 7.9 %. Unter 10 % gilt das Messsystem als gut."
   - art: diagramm
     phase: measure
     titel: "KPI 1 vorher: 29 von 30 Zählungen liegen ausserhalb von ±5 %"
@@ -104,7 +135,7 @@ folien:
     phase: analyze
     titel: "Frage 1: Warum stimmt der Lagerbestand nicht?"
     diagramm: {art: ishikawa, datei: ishikawa_lagerbestand.yaml, quelle: "Workshop mit Materialplanung und Schichtleitung"}
-    notiz: "Das Team hat acht mögliche Ursachen gesammelt. Zuerst geprüft haben wir das falsche Sollgewicht, weil es als einzige Ursache immer in dieselbe Richtung wirkt und messbar war. Der Beleg folgt auf der nächsten Folie."
+    notiz: "Das Team hat acht mögliche Ursachen gesammelt. Zählfehler sind schon ausgeschlossen, das hat die doppelte Zählung in Measure gezeigt. Danach haben wir das falsche Sollgewicht geprüft: Es war unsere Vermutung aus der Befragung, und wir konnten es messen. Der Beleg folgt auf der nächsten Folie."
   - art: kennzahlen
     phase: analyze
     titel: "Antwort 1: Falsche Sollgewichte erklären 85 % der Differenz im Lager"
@@ -190,7 +221,7 @@ folien:
         - ["KPI 1 Lagerbestand", "höchstens ±5 %", "zweimal pro Woche", "Materialplanung", "Umbauten seit der letzten Zählung prüfen"]
         - ["KPI 2 Sollgewichte", "höchstens ±5 %", "10 Artikel im Monat", "Schichtleitung", "Artikel neu messen, Umbauliste abgleichen"]
         - ["Freigabe nach Umbau", "vor dem Start", "jeder Umbau", "Werkzeugbau", "Auftrag bleibt offen"]
-        - ["Waage", "Gage R&R unter 10 %", "einmal im Jahr", "Schichtleitung", "Nachschulen, Studie wiederholen"]
+        - ["Waage", "Gage R&R unter 10 %", "einmal im Jahr", "Schichtleitung", "Nach Arbeitsanweisung schulen, Studie wiederholen"]
     notiz: "Prozesseignerin ist die Materialplanung. Sie führt auch die Regelkarte."
   - art: nutzen
     phase: control
@@ -204,7 +235,7 @@ folien:
       - {zahl: "6.7 → 1.2 %", text: "KPI 1 Lagerbestand: mittlere Abweichung, Ziel höchstens ±5 %", stark: true}
       - {zahl: "40.7 → 0 %", text: "KPI 2 Sollgewichte: Artikel mit falschem Gewicht, Ziel höchstens 5 %", stark: true}
       - {zahl: "104 → 13", text: "Korrekturen pro Jahr, hochgerechnet (Nebenkennzahl)"}
-    text: ["Gelernt: Zuerst das Messsystem prüfen, und Merkmale wie das Werkzeug vor der Messung festlegen.", "Beim nächsten Mal: Anfahr- und Spülmaterial von Anfang an mitmessen."]
+    text: ["Gelernt: Zuerst das Messsystem prüfen. Ohne Schulung hätten wir leichte Teile falsch beurteilt.", "Beim nächsten Mal: Anfahr- und Spülmaterial von Anfang an mitmessen."]
     notiz: "Die Lösung lässt sich überall prüfen, wo ein Umbau Stammdaten verändert, zum Beispiel Zykluszeiten."
   - art: entscheid
     phase: control

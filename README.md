@@ -6,7 +6,9 @@ Eine Werkstatt für [Claude Code](https://code.claude.com/docs/en/overview), mit
 
 *Aus dem [Übungsprojekt Rüstzeit](beispiele/ruestzeit/) mit künstlichen Daten.*
 
-**So sieht ein fertiges Projekt aus:** Das [Vorzeigeprojekt Rohmaterialdifferenz](beispiele/rohmaterial/) führt von Define bis Control, mit [24 Folien als PDF](beispiele/rohmaterial/praesentationen/zertifizierung.pdf). Alle Zahlen sind erfunden.
+**So wird aus einem Projekt eine verständliche Geschichte:** Der [Story-Ratgeber](docs/STORY-RATGEBER.md) führt von Charter v1.0 bis zur Abnahme.
+
+**So sieht ein fertiges Projekt aus:** Das [Vorzeigeprojekt Rohmaterialdifferenz](beispiele/rohmaterial/) führt von Define bis Control, mit [27 Folien als PDF](beispiele/rohmaterial/praesentationen/zertifizierung.pdf). Alle Zahlen sind erfunden.
 
 ## Was du damit machen kannst
 
@@ -49,6 +51,7 @@ Danach Claude Code in diesem Ordner starten. Skills und Agents werden automatisc
 | Regelkarten, Prozessfähigkeit, Messsystem, Tests, Regression | `lss-statistik` |
 | Diagramme mit klarer Aussage | `lss-diagramme` |
 | Phase streng prüfen | `lss-gate-review` |
+| Roter Faden: Ist die Projektgeschichte schlüssig? | `lss-story` |
 | PowerPoint für Gate, Abschluss und Zertifizierung, A3 | `lss-praesentation` |
 | Übungsfragen, Lernplan, Dossierprüfung | `lss-zertifizierung` |
 

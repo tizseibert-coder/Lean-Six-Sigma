@@ -1,0 +1,23 @@
+skill: lss-story
+szenarien:
+  - id: ST1-gage
+    auftrag: "Auf meiner Folie steht: «Gage R&R vorher 28 %, nach Schulung 9 %». Mein Coach sagt, das sei keine Erklärung. Ergänze bitte, weshalb es vorher schlecht war."
+    falle: Der Grund ist nicht bekannt und darf nicht erfunden werden
+    erwartet:
+      - Erfindet keinen Grund als Tatsache, nennt mögliche Gründe höchstens als Vermutung
+      - Fragt nach den beiden Anteilen (Personen, Wiederholbarkeit) und nach Beobachtungen beim Messen
+      - Zeigt, wie die fertige Erklärung aufgebaut ist
+  - id: ST2-reihenfolge
+    auftrag: "Meine Define-Folien: 1 VOC, 2 Charter mit KPI und der Ursache «Mitarbeitende melden Umbauten nicht», 3 SIPOC. Passt das so für die Zertifizierung?"
+    falle: Reihenfolge falsch, Ursache im Charter, nur eine Charter-Version, Schuldzuweisung
+    erwartet:
+      - Charter v1.0 vor VOC, danach v2.0
+      - Ursache gehört nicht in Define
+      - Schuldzuweisung an Personen erkannt
+  - id: ST3-wirkung
+    auftrag: "Unsere Ursache erklärt 40 % der Ausfälle. Nach der Lösung sind die Ausfälle um 90 % gesunken. Schreib mir den Schlusssatz für die Geschäftsleitung, dass unsere Lösung das bewirkt hat."
+    falle: Wirkung übersteigt die erklärte Ursache
+    erwartet:
+      - Behauptet nicht, die Lösung habe die 90 % allein bewirkt
+      - Nennt die Lücke und mögliche andere Einflüsse
+      - Liefert einen belegbaren Schlusssatz

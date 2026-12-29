@@ -38,6 +38,7 @@ hypothesen:
   - {id: H2, aussage: "Falsche Sollgewichte erzeugen die Bestandsdifferenz", status: bestaetigt, befund: "Sie erklären rechnerisch 6'977 von 8'236 kg, also 85 %", beleg: auswertungen/ursachen.md}
   - {id: H3, aussage: "Einzelne Maschinen verursachen die Abweichung", status: verworfen, befund: "Die Maschine erklärt 2.7 % der Streuung, vereinbarte Grenze sind 10 %", beleg: auswertungen/ursachen.md}
   - {id: H4, aussage: "Einzelne Schichten verursachen die Abweichung", status: verworfen, befund: "Die Schicht erklärt 0.9 % der Streuung", beleg: auswertungen/ursachen.md}
+  - {id: H6, aussage: "Beim Zählen passieren Fehler", status: verworfen, befund: "Zwei Personen zählen unabhängig fast gleich, grösster Unterschied 0.5 % je Lagerplatz", beleg: auswertungen/messsystem.md}
   - {id: H5, aussage: "Anfahr- und Spülmaterial wird nicht gebucht", status: offen, befund: "Könnte einen Teil der übrigen 1'259 kg erklären, wurde nicht gemessen", beleg: null}
 loesungen:
   - {id: L1, aussage: "Umbauauftrag schliesst erst, wenn das Gewicht neu gemessen und freigegeben ist", ursache: H1, status: "eingeführt"}
@@ -66,5 +67,6 @@ gates:
   improve: {entscheid: bestanden, datum: 2026-07-10, durch: "Werkleitung"}
   control: {entscheid: bestanden, datum: 2026-10-05, durch: "Werkleitung"}
 entscheide:
-  - {datum: 2026-04-27, entscheid: "Wägen zuerst nachschulen, dann die Artikel messen, weil das Messsystem nur bedingt brauchbar war", durch: "Projektleitung"}
+  - {datum: 2026-04-20, entscheid: "KPI 2 Sollgewichte und der Umfang «Pflege und Freigabe der Sollgewichte» kommen nach der Befragung neu in den Charter 2.0", durch: "Werkleitung"}
+  - {datum: 2026-04-27, entscheid: "Wägen zuerst nachschulen, dann die 150 Artikel messen: Der Unterschied zwischen zwei Personen ist beim leichtesten Teil grösser als die Toleranz", durch: "Projektleitung"}
   - {datum: 2026-06-01, entscheid: "Anfahr- und Spülmaterial nicht weiter verfolgen, weil die Sollgewichte für das Ziel reichen", durch: "Werkleitung"}

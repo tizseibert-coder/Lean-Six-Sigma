@@ -81,6 +81,11 @@ def _el(tag, **attr):
     return e
 
 
+# Jede Phase beantwortet genau eine Frage; sie steht oben auf jeder Folie
+FRAGEN = {"define": "Was ist das Problem?", "measure": "Wie gross ist das Problem?", "analyze": "Was ist die Ursache?",
+          "improve": "Was behebt die Ursache?", "control": "Wirkt es, und bleibt es so?"}
+
+
 class Deck:
     def __init__(self, fuss: str, schrift="Arial", farben: dict | None = None, a3=False):
         self.prs = Presentation()
@@ -262,7 +267,7 @@ class Deck:
             f.text_frame.word_wrap = False
             f.text_frame.paragraphs[0].alignment = PP_ALIGN.CENTER
             self._absatz(f.text_frame.paragraphs[0], n[0].upper(), 10, "weiss" if an else ("zurueck" if dunkel else "grau"), an)
-        self.text(s, RAND + 5 * 0.36 + 0.06, 0.45, 2, 0.22, phase.capitalize(), (12,), "zurueck" if dunkel else "grau", name="Phase")
+        self.text(s, RAND + 5 * 0.36 + 0.06, 0.45, 6, 0.22, f"{phase.capitalize()}: {FRAGEN[phase]}", (12,), "zurueck" if dunkel else "grau", name="Phase")
 
     def tabelle(self, s, x, y, w, h, kopf, zeil, anteile=None, groessen=(18, 16, 14, 12), fett_spalte=0, name="Tabelle"):
         anteile = np.array(anteile or [1] * len(kopf), float)

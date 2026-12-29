@@ -59,6 +59,9 @@ Abgerufen am 28. Dezember 2026.
 | 29 | ISO, [ISO 24896:2026](https://www.iso.org/standard/88366.html); IBCS, [Standards 2.0](https://ibcs.com/standards/) | S |
 | 30 | Anthropic, [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) | O |
 | 31 | Vorhandener öffentlicher Skill als Vergleich: [Lean Six Sigma Consultant](https://takusaotome.github.io/claude-skills-library/en/skills/finance/lean-six-sigma-consultant/) | S, Code nicht geprüft |
+| 36 | iSixSigma, [The 10 Questions of DMAIC](https://www.isixsigma.com/dmaic-methodology/the-10-questions-of-dmaic/) | S |
+| 37 | Quality Magazine, [Poor GRR percentage, now what?](https://www.qualitymag.com/articles/92460-poor-grr-percentage-now-what); Statistics By Jim, [What is Gage R&R?](https://statisticsbyjim.com/basics/gage-rr/) | S |
+| 38 | Purdue MEP, [Selecting, defining and scoping projects, part 2](https://mep.purdue.edu/news-folder/selecting-defining-and-scoping-successful-lean-six-sigma-projects-part-2): Charter wird im Projektverlauf verfeinert | S |
 
 ## Software
 

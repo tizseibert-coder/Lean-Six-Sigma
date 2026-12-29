@@ -59,6 +59,7 @@ Jedes Projekt hat eine Datei `projekt.yaml` mit Charter, Zielgrösse, Hypothesen
 | 13 | `lss-zertifizierung` | Weg wählen, Lernplan, Übungsfragen, Dossierprüfung | Lücken- und Lernplan |
 | 14 | `lss-programm` | Portfolio, Coaching, Schulung, Reifegrad (Stufe MBB) | Portfolio-Übersicht, Coachingprotokoll |
 | 15 | `lss-dfss` | DMADV, QFD, Toleranzen | Designnachweis |
+| 16 | `lss-story` | Roten Faden prüfen: Charter-Versionen, Messsystem, Ursache und Wirkung | Liste der Brüche, [Story-Ratgeber](STORY-RATGEBER.md) |
 
 ### Agents
 

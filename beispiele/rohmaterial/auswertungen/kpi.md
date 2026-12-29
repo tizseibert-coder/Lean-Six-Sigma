@@ -14,10 +14,10 @@
 
 **Rechnung je Artikel:** (gewogenes Gewicht − Sollgewicht) ÷ Sollgewicht × 100. Danach werden die Artikel ausserhalb ±5 % gezählt.
 
-**Beispiel Artikel A062:** Im System stehen 30.86 g, gewogen sind 34.11 g. Das Teil ist 10.5 % schwerer, das Sollgewicht ist falsch.
+**Rechenbeispiel:** Im System stehen 30 g, gewogen sind 33 g. Das Teil ist 10 % schwerer, das Sollgewicht ist falsch.
 
 **Ziel:** höchstens 5 % der Artikel ausserhalb und Cpk mindestens 1.33.
 
 ## Wie die KPI zusammenhängen
 
-Das System wiegt nichts. Es bucht für jedes produzierte Teil das Sollgewicht vom Lager ab. Bei 10'000 Teilen des Artikels A062 bucht es 308.6 kg ab, verbraucht werden 341.1 kg. Im System stehen danach 32.5 kg, die es im Lager nicht mehr gibt.
+Das System wiegt nichts. Es bucht für jedes gemeldete Teil das Sollgewicht vom Lager ab. Rechenbeispiel: Bei 10'000 Teilen mit 30 g bucht es 300 kg ab. Wiegt das Teil 33 g, sind 330 kg verbraucht. Im System stehen danach 30 kg, die es im Lager nicht mehr gibt.

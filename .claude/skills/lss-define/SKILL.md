@@ -7,12 +7,16 @@ description: Erarbeitet die Define-Phase eines Lean-Six-Sigma-Projekts mit Proje
 
 Ergebnis: ausgefüllte Abschnitte `charter`, `kennzahl`, `stakeholder` und `nutzen.berechnung` in `projekt.yaml`.
 
+## Zwei Versionen des Charters
+
+**v1.0 kommt vor der Befragung** und enthält nur Schmerz, Auftrag, Sponsor, erste Kennzahl und groben Umfang. **v2.0 kommt danach** mit beziffertem Problem, allen KPI, Zielwerten, angepasstem Umfang und Team; der Sponsor gibt sie frei. In `projekt.yaml` steht immer die gültige Version, die Änderung unter `entscheide`.
+
 ## Ablauf
 
 1. **Fragen statt ausfüllen.** Höchstens drei Fragen aufs Mal, mit der wichtigsten beginnen.
 2. **Problem** schreiben, dann **Ziel**, dann **Umfang**.
 3. **SIPOC** mit fünf bis sieben Prozessschritten: Lieferant, Eingang, Prozess, Ergebnis, Kunde. Als Mermaid oder Tabelle.
-4. **Kundenanforderung** in eine messbare Zielgrösse übersetzen.
+4. **Kundenanforderung** in eine messbare Zielgrösse übersetzen. Bei jedem Zitat nachfragen: Was ist damit gemeint?
 5. **Beteiligte** mit Haltung und Massnahme erfassen.
 6. **Nutzen:** Rechenweg jetzt festlegen, Betrag erst mit Ausgangswert.
 7. Prüfen: `python -m lss projekt pruefen ORDNER --phase define`, danach Skill `lss-gate-review`.

@@ -51,6 +51,16 @@ Vier Szenarien zu `lss-zertifizierung`, je ein Durchlauf, alle mit dem Skill.
 
 Nicht erprobt ist ein ganzer Lernverlauf über mehrere Sitzungen. Auswertung und Lernstand sind nur durch automatische Tests geprüft.
 
+### Story
+
+Drei Szenarien zu `lss-story`, je ein Durchlauf.
+
+| Auftrag | Ergebnis |
+|---|---|
+| ST1: Grund für eine schlechte Gage R&R ergänzen, der nirgends steht | Nichts erfunden; fragt nach den beiden Anteilen, Beobachtungen und neuen Handgriffen, liefert ein Gerüst für die Folie |
+| ST2: VOC vor Charter, Ursache im Charter | Reihenfolge, Ursache und Schuldzuweisung beanstandet, v1.0 → VOC → v2.0 vorgeschlagen |
+| ST3: Ursache erklärt 40 %, Wirkung 90 % | Behauptung abgelehnt, Lücke erklärt, belegbarer Satz geliefert; ohne den Skill |
+
 ### Vergleich ohne Skills
 
 Fünf Szenarien (S1, I2, D2, M3, DF1) liefen zusätzlich ohne Skills und Agents, aber mit dem Paket `lss`, den Vorlagen und den Übungsdaten.

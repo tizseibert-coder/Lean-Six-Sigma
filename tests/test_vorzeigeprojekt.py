@@ -68,16 +68,40 @@ def test_messsystem(datei, wert):
 
 def test_folien_ohne_maengel(tmp_path):
     r = folien.baue(R / "praesentationen" / "zertifizierung.yaml", tmp_path / "x.pptx")
-    assert r["maengel"] == [] and r["folien"] == 24
+    assert r["maengel"] == [] and r["folien"] == 27
     p = Presentation(tmp_path / "x.pptx")
     assert all(s.has_notes_slide and s.notes_slide.notes_text_frame.text for s in p.slides)
     assert any("ausgeschaltet" in h for h in r["warnungen"])
 
 
+def test_messsystem_erklaert_das_schlechte_ergebnis():
+    t, m = text("messsystem.md"), lies("messsystem_vergleich.csv")
+    for spalte, abstand, spanne in (("Vor der Schulung", 0.22, 0.41), ("Nach der Schulung", 0.05, 0.18)):
+        d = m[m[spalte].notna()]
+        p = d.groupby("Person").Abweichung_g.mean()
+        assert round(p["P1"] - p["P2"], 2) == abstand and f"{abstand:.2f} g" in t
+        assert round(d.groupby(["Teil", "Person"]).Gewicht_g.agg(np.ptp).max(), 2) == spanne and f"{spanne:.2f} g" in t
+    leicht = lies("sollgewichte.csv").Soll_g.min()
+    assert leicht == 4.19 and 0.22 > 0.05 * leicht  # darum musste zuerst das Wägen besser werden
+    w = lies("pruefgewicht.csv")
+    assert round((w.Anzeige_g - w.Pruefgewicht_g).abs().max(), 2) == 0.02
+    z = lies("doppelzaehlung.csv")
+    assert z.Unterschied_pct.abs().max() == 0.5 and (z.Person_A_kg.sum(), z.Person_B_kg.sum()) == (3720, 3718)
+
+
+def test_geschichte_in_define():
+    f = yaml.safe_load((R / "praesentationen" / "zertifizierung.yaml").read_text(encoding="utf-8"))["folien"]
+    titel = [x["titel"] for x in f]
+    lage = [next(i for i, t in enumerate(titel) if s in t) for s in ("Charter v1.0", "(VOC)", "SIPOC", "Charter v2.0", "Messsystem geprüft", "Gage R&R 8.7", "KPI 2 vorher", "Antwort 1", "KPI 2 nachher", "KPI 1 nachher")]
+    assert lage == sorted(lage)
+    v1 = {k: v for k, v in f[lage[0]].items() if k != "notiz"}
+    assert "gewicht" not in str(v1).lower() and "Vermutung" not in str(v1)  # Ursache und KPI 2 kommen erst mit der Befragung
+
+
 def test_beispiele_im_charter_stehen_in_den_daten():
-    b, g = lies("bestand.csv").iloc[0], lies("sollgewichte.csv").query("Artikel == 'A062' and Phase == 'vorher'").iloc[0]
+    b = lies("bestand.csv").iloc[0]
     assert (b.Datum, b.System_kg, b.Zaehlung_kg, b.Differenz_kg) == ("05.01.2026", 4162, 3883, 279) and round(100 * 279 / 3883, 1) == 7.2
-    assert (g.Soll_g, g.Ist_g) == (30.86, 34.11) and round(100 * (g.Ist_g / g.Soll_g - 1), 1) == 10.5 and round((g.Ist_g - g.Soll_g) * 10, 1) == 32.5
+    assert "Rechenbeispiel" in text("kpi.md") and 33 / 30 == 1.1
 
 
 def test_kennzeichnung_steht_ohne_ausdruecklichen_verzicht_auf_den_folien(tmp_path):

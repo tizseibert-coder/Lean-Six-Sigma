@@ -9,23 +9,25 @@ Ein vollständiges Green-Belt-Projekt von Define bis Control. **Betrieb, Aussage
 | **KPI 1 Lagerbestand:** Bestand im System gegen gezählten Bestand | 6.7 % | 1.2 % | höchstens 5 % |
 | **KPI 2 Sollgewichte:** Artikel mit mehr als 5 % Abweichung | 40.7 % | 0 % | höchstens 5 % |
 
-**Präsentation:** [PDF ansehen](praesentationen/zertifizierung.pdf) oder [PowerPoint herunterladen](praesentationen/zertifizierung.pptx), 24 Folien mit Sprechnotizen
+**Präsentation:** [PDF ansehen](praesentationen/zertifizierung.pdf) oder [PowerPoint herunterladen](praesentationen/zertifizierung.pptx), 27 Folien mit Sprechnotizen
 
 ## Was in jeder Phase liegt
 
 | Phase | Inhalt | Dateien |
 |---|---|---|
-| Define | Auftrag in zwei Versionen, Stimmen der Betroffenen, zwei KPI mit Rechenbeispiel | [projekt.yaml](projekt.yaml), [kpi.md](auswertungen/kpi.md), Folien 2 bis 5 |
-| Measure | Messsystem vor und nach der Nachschulung, Ausgangslage mit Cpk | [messsystem.md](auswertungen/messsystem.md), [sollgewichte.md](auswertungen/sollgewichte.md), [bestand.md](auswertungen/bestand.md) |
+| Define | Charter v1.0, Befragung (VOC), SIPOC, Charter v2.0 mit zwei KPI | [projekt.yaml](projekt.yaml), [kpi.md](auswertungen/kpi.md), Folien 2 bis 7 |
+| Measure | Zwei Messsysteme, Grund für die schlechte Gage R&R, Schulung und Wirkung, Ausgangslage mit Cpk | [messsystem.md](auswertungen/messsystem.md), [sollgewichte.md](auswertungen/sollgewichte.md), [bestand.md](auswertungen/bestand.md) |
 | Analyze | Daten nach Maschine, Schicht und Werkzeug geschichtet, ein Ishikawa je KPI | [ursachen.md](auswertungen/ursachen.md), [Ishikawa Sollgewichte](ishikawa_sollgewichte.yaml), [Ishikawa Lagerbestand](ishikawa_lagerbestand.yaml) |
 | Improve | Lösung je bestätigte Ursache, Pilot, Risiken | [pilot.md](auswertungen/pilot.md), [fmea.csv](fmea.csv) |
 | Control | Regelkarte, Kontrollplan, Nutzen | [bestand.md](auswertungen/bestand.md), [kontrollplan.csv](auswertungen/kontrollplan.csv) |
 
 ## Worauf du achten kannst
 
-- **Die Geschichte folgt zwei Fragen.** Warum stimmt der Bestand nicht? Weil die Gewichte falsch sind. Warum sind die Gewichte falsch? Weil ein Umbau keine neue Messung auslöst. Das Ergebnis kommt erst am Schluss.
+- **Der rote Faden** folgt dem [Story-Ratgeber](../../docs/STORY-RATGEBER.md).
+- **Analyze folgt zwei Fragen.** Warum stimmt der Bestand nicht? Weil die Gewichte falsch sind. Warum sind die Gewichte falsch? Weil ein Umbau keine neue Messung auslöst. Das Ergebnis kommt erst am Schluss.
 - **Merkmale vor der Messung festlegen.** Ohne die Spalte «Werkzeug» wäre die Ursache unsichtbar geblieben.
-- **Messsystem zuerst.** Gemessen wurde erst nach der Nachschulung, mit 8.7 statt 23.2 % Gage R&R.
+- **Charter v1.0 kennt die Ursache noch nicht.** KPI 2, der engere Umfang und zwei Teammitglieder kommen erst nach der Befragung dazu. Darum gibt es zwei Versionen.
+- **Messsystem mit Grund.** Die Waage war genau, aber drei Personen wägten auf drei Arten. Mit gemeinsamer Arbeitsanweisung sank die Gage R&R von 23.2 auf 8.7 %. Erst danach wurden die Artikel gewogen.
 - **Ursache und Wirkung passen zusammen.** Die falschen Gewichte erklären 85 % der Differenz, nach der Korrektur sinkt sie um 83 %. Der Rest wird als offen ausgewiesen.
 - **Der Cpk vorher ist nur eine Grössenordnung,** weil zwei Gruppen gemischt sind. Massgebend ist der Anteil ausserhalb.
 - **Der Nutzen ist nicht der Materialwert.** Das Material wurde verbraucht, nur falsch gebucht. Frei wird Arbeitszeit.

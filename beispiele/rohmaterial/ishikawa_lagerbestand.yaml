@@ -4,7 +4,7 @@ ursachen:
     - {text: "Abbuchung mit falschem Sollgewicht", status: bestaetigt, beleg: auswertungen/ursachen.md}
     - "Korrektur ohne Suche nach der Ursache"
   Messung:
-    - "Zählfehler im Silo"
+    - {text: "Zählfehler im Lager", status: verworfen, beleg: auswertungen/messsystem.md}
   Material:
     - "Anfahr- und Spülmaterial nicht gebucht"
     - "Mahlgut nicht erfasst"
