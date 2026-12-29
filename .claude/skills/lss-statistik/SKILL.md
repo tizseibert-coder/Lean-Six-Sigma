@@ -51,7 +51,7 @@ Jedem Befehl `python -m lss` voranstellen. Alle Optionen: `python -m lss BEFEHL 
 - **Ohne zeitliche Reihenfolge keine Aussage zur Stabilität.** Nach der Reihenfolge fragen.
 - **Spezifikationsgrenzen kommen vom Kunden, Regelgrenzen vom Prozess.** Nie vertauschen, nie Grenzen annehmen.
 - **Fallzahl vor der Messung planen**, mit dem kleinsten wichtigen Unterschied.
-- **Ausreisser** bleiben drin, bis eine belegte Ursache gefunden ist. Sonst mit und ohne rechnen und beides zeigen.
+- **Ausreisser** bleiben drin, bis eine belegte Ursache gefunden ist. Als Gegenprobe mit `--ohne-zeilen` rechnen und beide Ergebnisse zeigen.
 - **Alle geprüften Hypothesen nennen**, auch verworfene. Ab zwei Tests derselben Frage `holm` verwenden.
 - **Zusammenhang ist keine Ursache.** Als Ursache bestätigt gilt erst ein Versuch oder ein Vorher-Nachher-Nachweis mit Regelkarte.
 - **Sigma-Niveau** immer mit dem Zusatz «mit» oder «ohne Verschiebung von 1.5».

@@ -155,9 +155,9 @@ def pareto(kategorien, anzahl, titel: str, untertitel="", hervorheben: int | Non
         paare.append(("Übrige", sum(b for _, b in rest)))  # immer zuletzt
     namen, w = [a for a, _ in paare], np.array([b for _, b in paare]) / n.sum() * 100
     kum = np.cumsum(w)
-    if hervorheben is None:
+    if hervorheben is None:  # wenige Gründe, die zusammen rund 80 % ausmachen (ab 75 %)
         echt = len(paare) - bool(rest)
-        hervorheben = min(int(np.searchsorted(kum, 80 - 1e-9) + 1), echt)
+        hervorheben = min(int(np.searchsorted(kum, 75 - 1e-9) + 1), echt)
     fig, (ax,) = _rahmen(titel, untertitel or f"Anteil am Total, n = {zahl(n.sum())}", 1, 5.0, rechts=0.95)
     x = np.arange(len(w))
     ax.bar(x, w, width=0.5, color=[REIHEN[0] if i < hervorheben else ZURUECK for i in x], zorder=3)

@@ -26,7 +26,7 @@ Diagramme entstehen mit dem Paket `lss`, damit Zahlen und Bild zusammenpassen. I
 | Gruppen unterscheiden sich | Boxplot mit Einzelwerten | `vergleich D --wert W --gruppe G` |
 | Zwei Messgrössen hängen zusammen | Streudiagramm | `streudiagramm D --x X --y Y` |
 | Fluss, Bestände, Durchlaufzeit | Wertstrom | `wertstrom DATEI.yaml` (Skill `lss-lean`) |
-| Mögliche Ursachen ordnen | Ishikawa | Python, siehe unten |
+| Mögliche Ursachen ordnen | Ishikawa | `ishikawa DATEI.yaml` (Vorlage `vorlagen/ishikawa.yaml`) |
 
 Für zwei oder drei Zahlen genügt ein Satz oder eine kleine Tabelle. Für Prozesse und Zeitachsen im Text eignet sich Mermaid.
 
@@ -36,13 +36,9 @@ python -m lss pareto daten.csv --kategorie Grund --bild auswertungen/pareto.png 
   --untertitel "Hauptgrund je Rüstvorgang, März bis Mai 2026, n = 80"
 ```
 
-```python
-from lss import diagramme as d
-fig = d.ishikawa("Rüstzeit zu lang", {
-    "Mensch": ["Reihenfolge verschieden", ("Einarbeitung fehlt", "verworfen")],
-    "Methode": [("Werkzeug wird im Stillstand geholt", "bestaetigt")],
-}, titel="Das Holen der Werkzeuge ist als Ursache bestätigt")
-d.speichere(fig, "auswertungen/ishikawa.png")
+```bash
+python -m lss ishikawa auswertungen/ishikawa.yaml --bild auswertungen/ishikawa.png \
+  --titel "Das Holen der Werkzeuge ist als Ursache bestätigt"
 ```
 
 Status `bestaetigt` nur setzen, wenn in `projekt.yaml` ein Beleg steht. Ohne Daten bleibt eine Ursache offen.

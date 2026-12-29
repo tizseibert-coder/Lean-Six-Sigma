@@ -53,3 +53,25 @@ def test_status_nennt_naechsten_schritt(tmp_path):
     assert s["phase"] == "define" and "lss-define" in s["aussage"]
     d["gates"]["define"]["entscheid"] = "bestanden"
     assert "früherer Phasen" in projekt.status(d)["aussage"]
+
+
+def test_ishikawa_befehl(tmp_path, capsys):
+    from lss.__main__ import main
+
+    f, b = tmp_path / "i.yaml", tmp_path / "i.png"
+    f.write_text('problem: P\nursachen:\n  Mensch: ["a"]\n  Methode: [{text: b, status: bestaetigt, beleg: x.md}]\n', encoding="utf-8")
+    assert main(["ishikawa", str(f), "--bild", str(b), "--titel", "T"]) == 0 and b.exists()
+    f.write_text("problem: P\nursachen:\n  Mensch: [a]\n  Methode: [{text: b, status: bestaetigt}]\n", encoding="utf-8")
+    assert main(["ishikawa", str(f), "--bild", str(b), "--titel", "T"]) == 2
+    assert "Beleg" in capsys.readouterr().err
+
+
+def test_gegenprobe_ohne_zeilen(tmp_path, capsys):
+    from lss.__main__ import main
+
+    f = tmp_path / "d.csv"
+    f.write_text("G;W\nA;1\nA;2\nA;3\nA;99\nB;4\nB;5\nB;7\n")
+    assert main(["vergleich", str(f), "--wert", "W", "--gruppe", "G", "--ohne-zeilen", "5"]) == 0
+    aus = capsys.readouterr().out
+    assert "GEGENPROBE" in aus and "mittelwerte: [2.0," in aus
+    assert main(["vergleich", str(f), "--wert", "W", "--gruppe", "G", "--ohne-zeilen", "1"]) == 2

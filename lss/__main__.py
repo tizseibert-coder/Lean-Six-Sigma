@@ -46,6 +46,15 @@ def ausgabe(d: dict, als_json: bool):
 
 def _tabelle(a):
     df = lade(a.datei)
+    if getattr(a, "ohne_zeilen", None):
+        try:
+            weg = sorted({int(x) for x in a.ohne_zeilen.split(",")})
+        except ValueError:
+            raise DatenFehler("--ohne-zeilen als Zahlen mit Komma angeben, z. B. 5,12") from None
+        if weg[0] < 2 or weg[-1] > len(df) + 1:
+            raise DatenFehler(f"--ohne-zeilen: Zeilen 2 bis {len(df) + 1} möglich (Zeile 1 ist die Kopfzeile).")
+        print(f"GEGENPROBE ohne Dateizeile {', '.join(map(str, weg))}. Immer zusammen mit dem Ergebnis aus allen Daten berichten.")
+        df = df.drop(index=[z - 2 for z in weg])
     if getattr(a, "zeit", None):
         if a.zeit not in df:
             raise DatenFehler(f"Spalte '{a.zeit}' fehlt.")
@@ -194,6 +203,9 @@ def main(argv=None) -> int:
     q.add_argument("--name")
     q.add_argument("--phase", help="Standard: aktuelle Phase")
 
+    for name in ("regelkarte", "faehigkeit", "vergleich"):
+        s.choices[name].add_argument("--ohne-zeilen", help="Gegenprobe ohne diese Dateizeilen, z. B. 5,12 (Kopf ist Zeile 1)")
+    q = neu("ishikawa", "Ursache-Wirkungs-Diagramm zeichnen (Vorlage: vorlagen/ishikawa.yaml)", bild=True)
     neu("auswahl", "Projektideen vergleichen (Vorlage: vorlagen/ideen.csv)")
     q = neu("wertstrom", "Taktzeit, Durchlaufzeit und Engpass (Vorlage: vorlagen/wertstrom.yaml)", bild=True)
     neu("fmea", "Risiken ordnen (Vorlage: vorlagen/fmea.csv)")
@@ -338,6 +350,23 @@ def _lauf(a) -> int:
         if any(not 0 <= v <= 1 for v in pw.values()):
             raise DatenFehler("p-Werte müssen zwischen 0 und 1 liegen.")
         ausgabe(hypothesen.korrigiere(pw), a.json)
+    elif b == "ishikawa":
+        import yaml
+
+        from pathlib import Path
+
+        if not Path(a.datei).exists():
+            raise DatenFehler(f"Datei nicht gefunden: {a.datei}")
+        d = yaml.safe_load(Path(a.datei).read_text(encoding="utf-8"))
+        if not isinstance(d, dict) or not d.get("problem") or not isinstance(d.get("ursachen"), dict):
+            raise DatenFehler("Datei braucht 'problem' und 'ursachen'. Vorlage: vorlagen/ishikawa.yaml")
+        if not a.bild:
+            raise DatenFehler("--bild und --titel angeben.")
+        u = {str(k): [(str(x["text"]), x.get("status") or "offen") if isinstance(x, dict) else str(x) for x in (v or [])] for k, v in d["ursachen"].items()}
+        ohne = [x["text"] for v in d["ursachen"].values() for x in (v or []) if isinstance(x, dict) and x.get("status") in {"bestaetigt", "verworfen"} and not x.get("beleg")]
+        if ohne:
+            raise DatenFehler(f"Bestätigt oder verworfen braucht einen Beleg: {', '.join(ohne)}")
+        _bild(a, lambda g: g.ishikawa(d["problem"], u, a.titel, *([a.untertitel] if a.untertitel else [])))
     elif b == "auswahl":
         ausgabe(auswahl.bewerte(lade(a.datei)), a.json)
     elif b == "wertstrom":
