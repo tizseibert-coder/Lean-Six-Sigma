@@ -1,52 +1,120 @@
 # Lean Six Sigma
 
-Skills, Vorlagen und geprüfte Statistik-Skripte für Claude Code, um Lean-Six-Sigma-Projekte auszuwählen, zu führen, zu präsentieren und für die Zertifizierung vom Yellow Belt bis zum Master Black Belt zu dokumentieren.
+Eine Werkstatt für [Claude Code](https://code.claude.com/docs/en/overview), mit der du Lean-Six-Sigma-Projekte von der Idee bis zum Abschluss führst, Präsentationen daraus erstellst und dich auf die Zertifizierung vorbereitest. Du schreibst in eigenen Worten, was du brauchst. Claude wählt das passende Vorgehen, und geprüfte Skripte rechnen.
 
-**Stand:** 13 von 15 Skills und vier Agents sind gebaut. Sie decken den ganzen DMAIC-Weg samt Lean, Gate-Prüfung, Präsentation und Lernen für den Green Belt ab. Es fehlen Lerninhalte für den Black Belt, Programmführung und Design for Six Sigma. Testergebnisse: [Prüfszenarien](evals/README.md).
+![Regelkarte der Rüstzeit vor und nach der Umstellung](docs/bilder/regelkarte.png)
 
-## Loslegen
+*Aus dem [Beispielprojekt](beispiele/ruestzeit/) mit künstlichen Daten.*
+
+## Was du damit machen kannst
+
+| Du schreibst | Du bekommst |
+|---|---|
+| «Hilf mir, mein Green-Belt-Projekt zu starten.» | Projektordner, Auftrag und den nächsten Schritt |
+| «Ist dieser Prozess stabil?» mit CSV- oder Excel-Datei | Regelkarte, Deutung und Warnungen, wenn die Daten nicht reichen |
+| «Lass den Gate-Prüfer meine Analyze-Phase prüfen.» | unabhängiges Urteil: bestanden, Auflagen oder Stopp |
+| «Mach mir Folien für das Measure-Gate.» | bearbeitbare PowerPoint-Datei aus deinem Projektstand |
+| «Frag mich ab, ich habe bald Prüfung.» | Übungsfragen mit Auswertung und Lernstand |
+
+## Einrichten
+
+Du brauchst Python ab Version 3.10 und Claude Code.
 
 ```bash
-pip install -e ".[test]"
-pytest -q
+git clone https://github.com/tizseibert-coder/Lean-Six-Sigma.git
+cd Lean-Six-Sigma
+git checkout claude/gracious-wright-75spgm   # nur nötig, bis dieser Stand in main ist
+pip install -e .
 python -m lss --help
-python -m lss projekt neu projekte/mein-projekt --name "Mein Projekt"
 ```
 
-Danach Claude Code in diesem Ordner öffnen und in eigenen Worten fragen, zum Beispiel:
+Danach Claude Code in diesem Ordner starten. Skills und Agents werden automatisch erkannt.
 
-- «Hilf mir, mein Green-Belt-Projekt zu starten.»
-- «Ist dieser Prozess stabil?» mit einer CSV- oder Excel-Datei
-- «Lass den Gate-Prüfer meine Analyze-Phase prüfen.»
-- «Mach mir Folien für das Measure-Gate.»
-- «Frag mich ab, ich habe bald Green-Belt-Prüfung.»
+## Ein Projekt führen
 
-## Skills und Agents
+1. **Starten:** «Hilf mir, mein Projekt zu starten.» Claude klärt zuerst, ob sich ein Projekt lohnt, und legt es unter `projekte/` an.
+2. **Phase bearbeiten:** Define, Measure, Analyze, Improve und Control haben je einen eigenen Skill.
+3. **Gate prüfen:** Vor jeder nächsten Phase prüft ein Agent die Belege. Den Entscheid trifft immer ein Mensch.
+4. **Weiterarbeiten:** «Wo stehen wir?» genügt. Der ganze Stand liegt in einer Datei, `projekt.yaml`.
+
+## Skills
 
 | Wofür | Skill |
 |---|---|
 | Einstieg, Stand, nächster Schritt | `lss-projekt` |
-| Idee auswählen | `lss-auswahl` |
-| DMAIC | `lss-define`, `lss-measure`, `lss-analyze`, `lss-improve`, `lss-control` |
-| Wertstrom, SMED, 5S, Kanban | `lss-lean` |
-| Rechnen und zeichnen | `lss-statistik`, `lss-diagramme` |
-| Phase prüfen | `lss-gate-review` |
-| PowerPoint und A3 aus dem Projektstand | `lss-praesentation` |
+| Projektideen vergleichen, auswählen oder ablehnen | `lss-auswahl` |
+| Die fünf DMAIC-Phasen | `lss-define`, `lss-measure`, `lss-analyze`, `lss-improve`, `lss-control` |
+| Wertstrom, Rüsten (SMED), 5S, Kanban | `lss-lean` |
+| Regelkarten, Prozessfähigkeit, Messsystem, Tests, Regression | `lss-statistik` |
+| Diagramme mit klarer Aussage | `lss-diagramme` |
+| Phase streng prüfen | `lss-gate-review` |
+| PowerPoint für Gate, Abschluss und Zertifizierung, A3 | `lss-praesentation` |
 | Übungsfragen, Lernplan, Dossierprüfung | `lss-zertifizierung` |
 
-| Unabhängiger Blick | Agent |
+## Agents
+
+Agents kennen dein Gespräch nicht und urteilen deshalb unabhängig.
+
+| Aufgabe | Agent |
 |---|---|
-| Strenger Gate-Prüfer | `lss-gate-pruefer` |
-| Datenauswertung im Hintergrund | `lss-statistiker` |
-| Sponsor und Finanzen | `lss-sponsor` |
-| Fragen zur Projektabnahme | `lss-pruefungsexperte` |
+| Öffnet die Belege, rechnet nach und empfiehlt einen Gate-Entscheid | `lss-gate-pruefer` |
+| Stellt die Fragen der Geschäftsleitung zu Nutzen und Aufwand | `lss-sponsor` |
+| Übt mit dir das Fachgespräch zur Projektabnahme | `lss-pruefungsexperte` |
+| Wertet umfangreiche Dateien aus | `lss-statistiker` |
 
-## Inhalt
+## Für die Prüfung üben
 
-- [Beispielprojekt](beispiele/ruestzeit/) mit künstlichen Daten, von der Charter bis zur Vorbereitung des Abschlusses: [Abschlusspräsentation](beispiele/ruestzeit/praesentationen/abschluss.pptx), [A3](beispiele/ruestzeit/praesentationen/a3.pptx)
-- [Analyse](docs/ANALYSE.md): Methode, Statistik, Zertifizierungen, Erfolgsfaktoren, Präsentation
-- [Plan](docs/PLAN.md): Aufbau des Repos, Skills, Etappen, Abnahmekriterien
-- [Quellen](docs/QUELLEN.md): Belege mit Angabe, wie weit sie geprüft sind
-- [Prüfszenarien](evals/README.md)
+Zurzeit gibt es Lerninhalte für den **Green Belt**: 73 Wissensfragen und 21 Rechenaufgaben mit wechselnden Zahlen zu 13 Themen. Das geht im Gespräch oder direkt:
 
-**Keine echten Projektdaten in dieses Repo legen, solange es öffentlich ist.** Siehe [Plan, Abschnitt 5](docs/PLAN.md#5-regeln-für-daten-urheberrecht-und-redlichkeit).
+```bash
+python -m lss lernen quiz --anzahl 10
+python -m lss lernen auswerten privat/lernen/quiz-NUMMER.yaml --antworten="1a 2c 3-"
+python -m lss lernen stand
+```
+
+Alle Fragen sind selbst geschrieben. Sie stammen nicht aus echten Prüfungen und sagen kein Ergebnis voraus.
+
+## Deine Daten
+
+**Dieses Repo ist öffentlich.** Zwei Ordner schliesst Git aus. Sie bleiben auf deinem Gerät und werden nicht gesichert, sorge also selbst für eine Kopie:
+
+- `projekte/` für echte Projekte
+- `privat/` für Lernstand, Kursunterlagen und eigene Fragen
+
+Lege nirgends sonst Firmendaten oder Kursunterlagen ab. Mehr dazu im [Plan, Abschnitt 5](docs/PLAN.md#5-regeln-für-daten-urheberrecht-und-redlichkeit).
+
+## Wie weit du dich darauf verlassen kannst
+
+- **Statistik:** geprüft mit Referenzwerten des US-Normeninstituts NIST, Handrechnungen und Simulationen. Die Tests laufen bei jeder Änderung automatisch.
+- **Skills und Agents:** mit Aufgaben erprobt, die absichtlich Fallen enthalten, meist je einmal. Beurteilt hat Claude selbst, keine Fachperson. Ergebnisse und Grenzen stehen in den [Prüfszenarien](evals/README.md).
+- **Noch offen:** Ein echtes Projekt ist damit noch nicht durchgelaufen.
+- **Zertifizierer** haben eigene Regeln, auch zum Einsatz von KI. Kläre sie vor der Abgabe.
+
+## Stand und nächste Etappen
+
+13 von 15 geplanten Skills sind gebaut. Es fehlen:
+
+- Versuchsplanung (DoE) und Lerninhalte für den Black Belt
+- Programmführung und Coaching für den Master Black Belt
+- Design for Six Sigma
+
+## Aufbau
+
+| Ordner | Inhalt |
+|---|---|
+| [`beispiele/ruestzeit/`](beispiele/ruestzeit/) | Übungsprojekt mit künstlichen Daten bis vor das letzte Gate, mit [Abschlusspräsentation](beispiele/ruestzeit/praesentationen/abschluss.pptx) und [A3](beispiele/ruestzeit/praesentationen/a3.pptx) |
+| [`docs/`](docs/) | [Analyse](docs/ANALYSE.md) der Methode und Zertifizierungen, [Plan](docs/PLAN.md), [Quellen](docs/QUELLEN.md) mit Prüfstand |
+| [`lernen/`](lernen/) | Übungsfragen |
+| [`vorlagen/`](vorlagen/) | Projektstand, Datenplan, FMEA, Ishikawa, Kontrollplan, Wertstrom, Ideenliste |
+| [`lss/`](lss/), [`tests/`](tests/) | Rechenprogramm und seine Tests |
+| [`evals/`](evals/) | Prüfszenarien für Skills und Agents |
+| `.claude/` | Skills und Agents |
+
+## Mitarbeiten am Code
+
+```bash
+pip install -e ".[test]"
+pytest -q
+```
+
+Regeln für Sprache, neue Rechnungen und neue Skills stehen in [CLAUDE.md](CLAUDE.md).
