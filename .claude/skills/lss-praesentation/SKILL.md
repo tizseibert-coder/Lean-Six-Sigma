@@ -57,7 +57,10 @@ Solange Mängel offen sind, steht «ENTWURF» auf jeder Folie. Der Abgleich zeig
 - [ ] Keine Mängel, kein «ENTWURF» in der Fusszeile?
 - [ ] Jede Folie angesehen: nichts überdeckt, abgeschnitten oder unlesbar?
 - [ ] Rund zwei Minuten je Folie, Zeit für Fragen eingerechnet?
-- [ ] Bei künstlichen Daten: Hinweis auf jeder Folie sichtbar?
+- [ ] Versteht jemand von aussen jede Kennzahl beim ersten Lesen? Frage in Alltagssprache, Rechenbeispiel, Ziel
+- [ ] Folgt jede Folie aus der vorherigen? Zuerst das Problem, dann die Frage «Warum?», das Ergebnis erst in Control
+- [ ] Passt die Wirkung zur Ursache? Erklärt eine Ursache 70 %, darf die Verbesserung nicht ohne Begründung 90 % sein
+- [ ] Bei künstlichen Daten: Hinweis auf jeder Folie sichtbar? Ausschalten (`kennzeichnung: false`) nur auf ausdrücklichen Wunsch und wenn die beurteilende Person weiss, dass die Zahlen angenommen sind
 
 ## Zertifizierung
 

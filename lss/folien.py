@@ -17,7 +17,7 @@ from .daten import DatenFehler, lade as lade_tabelle, zahlen
 from .diagramme import zahl
 
 FORMATE = {"gate": (5, 8), "abschluss": (8, 12), "zertifizierung": (14, 30), "a3": (1, 1)}
-ARTEN = ("kennzahlen", "karten", "tabelle", "ursachen", "diagramm", "phasen", "nutzen", "entscheid")
+ARTEN = ("charter", "kennzahlen", "karten", "tabelle", "ursachen", "diagramm", "phasen", "nutzen", "entscheid")
 STATUS = {"bestaetigt": "bestätigt", "verworfen": "verworfen", "offen": "noch offen"}
 NUTZEN_ART = {"zahlungswirksam": "zahlungswirksam", "kapazitaet": "freie Kapazität", "vermieden": "vermiedene Kosten"}
 MONATE = ("Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember")
@@ -341,6 +341,8 @@ def baue(pfad: str | Path, ziel: str | Path | None = None) -> dict:
 def _baue(sp, d, ordner, entwurf) -> dict:
     from .pptx_bau import RAND, Deck
 
+    kenn = bool(d.get("uebung")) and sp.get("kennzeichnung") is not False
+
     maengel, hinweise = [], []
     design = sp.get("design") or {}
     farben = {}
@@ -350,7 +352,7 @@ def _baue(sp, d, ordner, entwurf) -> dict:
             if not re.fullmatch(r"[0-9A-F]{6}", f):
                 raise DatenFehler(f"design.{k}: Farbe als sechs Zeichen angeben, in Anführungszeichen, z. B. \"10263A\"")
             farben[z] = f
-    fuss = "   |   ".join(t for t in (str(d.get("name") or "OFFEN: Projektname"), "Übungsprojekt, künstliche Daten" if d.get("uebung") else "", "ENTWURF" if entwurf else "") if t)
+    fuss = "   |   ".join(t for t in (str(d.get("name") or "OFFEN: Projektname"), "Übungsprojekt, künstliche Daten" if kenn else "", "ENTWURF" if entwurf else "") if t)
     deck = Deck(fuss, design.get("schrift") or "Arial", farben, a3=sp["format"] == "a3")
     bel = Belege(d, ordner, sp.get("quellen") or [])
     alle = []  # (Ort, Texte)
@@ -365,7 +367,7 @@ def _baue(sp, d, ordner, entwurf) -> dict:
             deck.ort = "Titelfolie"
             s = deck.folie("titel", kopf["titel"] or "OFFEN: Titel", kopf["notiz"])
             unter = [kopf["untertitel"] or ""]
-            if d.get("uebung"):
+            if kenn:
                 unter.append("Übungsprojekt mit künstlichen Daten")
             s.placeholders[1].text_frame.text = "\n".join(u for u in unter if u)
             alle.append((deck.ort, [kopf["titel"], kopf["untertitel"], kopf["notiz"]], True))
@@ -409,6 +411,8 @@ def _baue(sp, d, ordner, entwurf) -> dict:
             hinweise.append(f"Projektstand hat {len(o)} offene Punkte bis {phase}, z. B. {o[0]}")
     if d.get("uebung"):
         hinweise.append("Übungsprojekt mit künstlichen Daten: nicht als Zertifizierungsnachweis verwenden.")
+        if not kenn:
+            hinweise.append("Kennzeichnung auf den Folien ist ausgeschaltet: Wer die Arbeit beurteilt, muss wissen, dass Projekt und Zahlen angenommen sind.")
     if ohne_notiz:
         hinweise.append(f"Ohne Sprechnotiz: Folie {', '.join(ohne_notiz)}")
     return {"deck": deck, "folien": len(folien) + (sp["format"] != "a3"), "maengel": list(dict.fromkeys(maengel)), "warnungen": hinweise}
@@ -452,6 +456,71 @@ def _f_diagramm(k, s, f):
     _diagramm(k, s, sp, RAND, OBEN - 0.05, w, UNTEN - OBEN + 0.05)
     if p:
         k["deck"].text(s, RAND + w + 0.45, OBEN + 0.15, BREITE - 2 * RAND - w - 0.45, UNTEN - OBEN - 0.5, p, (18, 16, 14), abstand=12, name="Deutung")
+
+
+def _f_charter(k, s, f):
+    """Projektauftrag auf einen Blick: Problem und Auftrag links, ein oder zwei KPI in der Mitte, Team und Zeitplan rechts."""
+    from pptx.enum.text import MSO_ANCHOR
+    from pptx.util import Pt
+    from .pptx_bau import BREITE, RAND, _setze_farbe, texthoehe
+
+    deck, kpi = k["deck"], f.get("kpi") or []
+    if not 1 <= len(kpi) <= 2:
+        raise DatenFehler(f"{deck.ort}: 'kpi' braucht 1 oder 2 Einträge mit titel, frage und ziel.")
+    fehlt = [x for x in ("problem", "auftrag", "team", "zeitplan") if not f.get(x)] + [f"kpi {i}: {x}" for i, e in enumerate(kpi, 1) for x in ("titel", "frage", "ziel") if not e.get(x)]
+    if fehlt:
+        k["maengel"].append(f"{deck.ort}: OFFEN: {', '.join(fehlt)} ergänzen")
+    if f.get("version"):
+        deck.flaeche(s, BREITE - RAND - 1.6, 0.36, 1.6, 0.4, "dunkel", name="Version Fläche")
+        deck.text(s, BREITE - RAND - 1.6, 0.36, 1.6, 0.4, f"Version {f['version']}", (14,), "weiss", True, mitte=True, anker=MSO_ANCHOR.MIDDLE, name="Version")
+
+    def karte(x, y, b, h, name, stark=False):
+        r = deck.flaeche(s, x, y, b, h, "flaeche" if stark else "weiss", name=f"Karte {name}")
+        r.line.width = Pt(1.75 if stark else 1)
+        _setze_farbe(r.line.color, "dunkel" if stark else "zurueck")
+        deck.text(s, x + 0.2, y + 0.16, b - 0.4, 0.28, name, (14,), "dunkel", True, name=f"Titel {name}")
+
+    def zeilen_(x, y, b, h, name, texte, groessen=(16, 15, 14, 13, 12), fett=False):
+        """Text; bei Paaren [Begriff, Inhalt] steht der Begriff fett voran."""
+        paare = [t for t in texte if isinstance(t, (list, tuple))]
+        roh = [f"{t[0]}: {_text(t[1])}" if isinstance(t, (list, tuple)) else _text(t) for t in texte]
+        deck.text(s, x + 0.2, y, b - 0.4, h, roh, groessen, fett=fett, name=name)
+        if paare:
+            for p, t in zip(s.shapes[-1].text_frame.paragraphs, texte):
+                if isinstance(t, (list, tuple)):
+                    r, pt = p.runs[0], p.runs[0].font.size.pt
+                    ganz = r.text
+                    r.text, r.font.bold = ganz[: len(str(t[0])) + 1], True
+                    deck._absatz(p, ganz[len(str(t[0])) + 1:], pt, "tinte", False)
+
+    liste = lambda v: v if isinstance(v, list) else [v or ""]
+    g, y0 = 0.2, OBEN - 0.05
+    ganz = UNTEN - y0
+    bl, br = 3.15, 3.15
+    bm = BREITE - 2 * RAND - bl - br - 2 * g
+    xm, xr = RAND + bl + g, RAND + bl + bm + 2 * g
+    hh = (ganz - g) / 2
+    for x, b, felder in ((RAND, bl, (("Problem", "problem"), ("Auftrag", "auftrag"))), (xr, br, (("Team", "team"), ("Zeitplan und Umfang", "zeitplan")))):
+        for i, (titel, feld) in enumerate(felder):
+            y = y0 + i * (hh + g)
+            karte(x, y, b, hh, titel)
+            zeilen_(x, y + 0.52, b, hh - 0.62, titel, liste(f.get(feld)))
+    unten = [t for t in (f.get("neben") and f"({f['neben']})", f.get("zusammenhang")) if t]
+    hz = texthoehe([f["zusammenhang"]], bm, 14, True) if f.get("zusammenhang") else 0
+    hu = (0.1 + (0.28 if f.get("neben") else 0) + hz) if unten else 0
+    hk = (ganz - hu - g * (len(kpi) - 1)) / len(kpi)
+    for i, e in enumerate(kpi):
+        y = y0 + i * (hk + g)
+        karte(xm, y, bm, hk, str(e.get("titel") or "OFFEN"), True)
+        zeilen_(xm, y + 0.48, bm, hk - 0.95, f"Frage {i + 1}", [e.get("frage") or "OFFEN", *([["Beispiel", e["beispiel"]]] if e.get("beispiel") else [])], (15, 14, 13, 12))
+        zeilen_(xm, y + hk - 0.42, bm, 0.32, f"Ziel {i + 1}", [["Ziel", e.get("ziel") or "OFFEN"]], (16, 15, 14), True)
+        for r in s.shapes[-1].text_frame.paragraphs[0].runs:
+            r.font.bold = True
+            _setze_farbe(r.font.color, "dunkel")
+    if f.get("neben"):
+        deck.text(s, xm, UNTEN - hu + 0.1, bm, 0.24, f"({f['neben']})", (12, 11), "grau", name="Nebenkennzahlen")
+    if f.get("zusammenhang"):
+        deck.text(s, xm, UNTEN - hz, bm, hz, f["zusammenhang"], (14,), "dunkel", True, name="Zusammenhang")
 
 
 def _f_kennzahlen(k, s, f):
@@ -613,7 +682,7 @@ def _a3(k, alle):
     deck, sp, d = k["deck"], setze_ein(k["sp"], k["d"]), k["d"]
     deck.ort = "A3"
     s = deck.folie("inhalt", sp.get("titel") or "OFFEN: Titel", None)
-    kopf = " | ".join(t for t in (sp.get("untertitel"), "Übungsprojekt mit künstlichen Daten" if d.get("uebung") else None) if t)
+    kopf = " | ".join(t for t in (sp.get("untertitel"), "Übungsprojekt mit künstlichen Daten" if d.get("uebung") and sp.get("kennzeichnung") is not False else None) if t)
     deck.text(s, RAND, 1.12, deck.b - 2 * RAND, 0.3, kopf, (14, 12), "grau", name="Untertitel")
     felder = sp["felder"]
     b, oben, unten = (deck.b - 2 * RAND - 0.4) / 2, 1.65, deck.h - 0.65

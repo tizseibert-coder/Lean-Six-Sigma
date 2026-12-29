@@ -1,4 +1,4 @@
-# KPI 2 Sollgewichte (erfundene Übungsdaten)
+# KPI 2 Sollgewichte
 
 `sollgewichte.csv`: 150 Artikel, je Artikel ein Mittel aus fünf Schüssen. Sie machen 92 % des Verbrauchs aus. Toleranz ±5 % um das Sollgewicht.
 

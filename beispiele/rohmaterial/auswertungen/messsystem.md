@@ -1,4 +1,4 @@
-# Messsystem (erfundene Übungsdaten)
+# Messsystem
 
 10 Teile, 3 Personen, je 3 Wägungen: `python -m lss gage messsystem_vorher.csv --teil Teil --pruefer Person --wert Gewicht_g`
 

@@ -1,8 +1,16 @@
-# Ursachen (erfundene Übungsdaten)
+# Ursachen
+
+## 1. Erklären falsche Sollgewichte die Differenz im Lager?
+
+Je Artikel: gebuchter Verbrauch x Abweichung vom Sollgewicht, dann über alle 150 Artikel summiert. Das ergibt 6'977 kg, die verbraucht, aber nicht abgebucht wurden. Gezählt wurden im selben Zeitraum 8'236 kg Differenz. Die Sollgewichte erklären damit **85 %**.
+
+Offen bleiben 1'259 kg oder 15 %. Mögliche Gründe sind nicht gebuchtes Anfahr- und Spülmaterial und die 8 % des Verbrauchs, die nicht gemessen wurden. Beides wurde nicht untersucht.
+
+**Gegenprobe in Control:** Nach der Korrektur der Gewichte sank die Abweichung um 83 %, von 6.7 auf 1.2 %. Das passt zu den erklärten 85 %. Übrig bleibt etwa der Teil, den die Gewichte nie erklärt haben.
+
+## 2. Bei welchen Artikeln ist das Sollgewicht falsch?
 
 Vor der Auswertung vereinbart: Ein Merkmal gilt als wesentlich, wenn es mindestens 10 % der Streuung erklärt.
-
-## Stratifizierung der Abweichung vom Sollgewicht, 150 Artikel vorher
 
 | Merkmal | Gruppen | Mittel je Gruppe | erklärt von der Streuung |
 |---|---|---|---|
@@ -12,12 +20,8 @@ Vor der Auswertung vereinbart: Ein Merkmal gilt als wesentlich, wenn es mindeste
 
 Ausserhalb ±5 %: 60 von 63 Artikeln mit umgebautem Werkzeug, 1 von 87 ohne Umbau.
 
-«Umgebaut» heisst: Der Werkzeugbau hat das Werkzeug seit der letzten Pflege des Sollgewichts geändert. Quelle ist die Liste der Umbauaufträge, nicht die Messung selbst.
+«Umgebaut» heisst: Der Werkzeugbau hat das Werkzeug seit der letzten Pflege des Sollgewichts nachgearbeitet, zum Beispiel eine verschlissene Kavität oder den Anguss. Der Hohlraum wird dabei grösser, das Teil schwerer. Quelle ist die Liste der Umbauaufträge, nicht die Messung selbst.
 
-## Erklären die Sollgewichte die Differenz im Lager?
+## 3. Warum steht nach dem Umbau das alte Gewicht im System?
 
-Je Artikel: gebuchter Verbrauch x Abweichung vom Sollgewicht, dann summiert. Das ergibt 6'779 kg zu wenig gebuchtes Material. Gezählt wurden im selben Zeitraum 9'399 kg Differenz. Die Sollgewichte erklären damit **72 %**.
-
-Offen bleiben 2'620 kg oder 28 %. Mögliche Gründe sind nicht gebuchtes Anfahr- und Spülmaterial und die 8 % des Verbrauchs, die nicht gemessen wurden. Beides wurde nicht untersucht.
-
-Gegenprobe in Control: Nach der Korrektur der Sollgewichte fiel die Differenz von 7.5 auf 0.8 %. Das ist mehr als die erklärten 72 %. Ein Teil der Wirkung kommt also vermutlich daher, dass im selben Zeitraum sorgfältiger gebucht wurde. Belegen lässt sich das mit diesen Daten nicht.
+Durchsicht der 63 Umbauaufträge: Auf keinem steht ein neues Gewicht. Das Formular hat dafür kein Feld, und niemand ist zuständig.

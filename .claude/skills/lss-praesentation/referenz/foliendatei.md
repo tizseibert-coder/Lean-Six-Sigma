@@ -8,6 +8,7 @@ phase: measure          # nur bei gate
 titel: "Aussage des Vortrags"
 untertitel: "Lenkungsausschuss, 14. März 2027"
 design: {dunkel: "10263A", akzent: "257DE0", schrift: Arial}   # freiwillig, Farben der Firma
+kennzeichnung: false    # freiwillig, nur Übungsprojekte: kein Hinweis «künstliche Daten» auf den Folien
 quellen: [daten/notiz.md]   # weitere Textdateien für den Zahlenabgleich; auswertungen/*.md zählt immer
 folien: [...]
 ```
@@ -18,6 +19,7 @@ Jede Folie: `art`, `titel`, dazu freiwillig `phase` (Punkt oben links), `notiz` 
 
 | Art | Felder | Wofür |
 |---|---|---|
+| `charter` | `version`, `problem`, `auftrag`, `kpi: [{titel, frage, beispiel, ziel}]` (1 oder 2), `neben`, `zusammenhang`, `team` und `zeitplan` als Liste von `[Begriff, Inhalt]` | Projektauftrag auf einen Blick, v1.0 vor und v2.0 nach der Kundenstimme |
 | `kennzahlen` | `werte: [{zahl, text, stark}]` (1 bis 4), `text` | Ergebnis, Ausgangslage |
 | `karten` | `karten: [{titel, text}]` (2 bis 6), `text` auch als Liste | Messsystem, Absicherung, Lehren |
 | `tabelle` | `tabelle: {kopf, zeilen, anteile}` | Auftrag, SIPOC, Betroffene, Risiken, Lösungen |

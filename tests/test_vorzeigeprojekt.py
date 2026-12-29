@@ -37,11 +37,13 @@ def test_kpi_1_und_zusammenhang_mit_kpi_2():
     for x, k in ((v, "basis"), (n, "ergebnis")):
         assert round(x.Abweichung_pct.mean(), 1) == D["kennzahl"][k]["wert"] and len(x) == D["kennzahl"][k]["n"]
     assert ((b.System_kg - b.Zaehlung_kg) == b.Differenz_kg).all()
-    assert (v.Abweichung_pct > 5).sum() == 29 and (n.Abweichung_pct.abs() <= 5).all()
+    assert (v.Abweichung_pct > 5).sum() == 29 and (v.Differenz_kg > 0).all() and (n.Abweichung_pct.abs() <= 5).all()
     assert regelkarten.imr(b.Abweichung_pct, b.Phase.to_numpy()).stabil
     gv = g[g.Phase == "vorher"]
     kg = (gv.Verbrauch_kg * gv.Abweichung_pct / 100).sum()
-    assert round(kg) == 6779 and v.Differenz_kg.sum() == 9399 and round(100 * kg / 9399) == 72
+    assert round(kg) == 6977 and v.Differenz_kg.sum() == 8236 and round(100 * kg / 8236) == 85
+    gesunken = 100 * (1 - n.Abweichung_pct.mean() / v.Abweichung_pct.mean())
+    assert round(gesunken) == 83  # Wirkung passt zur erklärten Ursache
     assert round(100 * gv.Verbrauch_kg.sum() / v.Gebucht_kg.sum()) == 92
     assert [(x.Abweichung_pct.abs() > 2).sum() for x in (v, n)] == [30, 3]
 
@@ -69,7 +71,33 @@ def test_folien_ohne_maengel(tmp_path):
     assert r["maengel"] == [] and r["folien"] == 24
     p = Presentation(tmp_path / "x.pptx")
     assert all(s.has_notes_slide and s.notes_slide.notes_text_frame.text for s in p.slides)
-    assert any("künstliche Daten" in s.text_frame.text for l in p.slide_layouts for s in l.shapes if s.name == "Fusszeile")
+    assert any("ausgeschaltet" in h for h in r["warnungen"])
+
+
+def test_beispiele_im_charter_stehen_in_den_daten():
+    b, g = lies("bestand.csv").iloc[0], lies("sollgewichte.csv").query("Artikel == 'A062' and Phase == 'vorher'").iloc[0]
+    assert (b.Datum, b.System_kg, b.Zaehlung_kg, b.Differenz_kg) == ("05.01.2026", 4162, 3883, 279) and round(100 * 279 / 3883, 1) == 7.2
+    assert (g.Soll_g, g.Ist_g) == (30.86, 34.11) and round(100 * (g.Ist_g / g.Soll_g - 1), 1) == 10.5 and round((g.Ist_g - g.Soll_g) * 10, 1) == 32.5
+
+
+def test_kennzeichnung_steht_ohne_ausdruecklichen_verzicht_auf_den_folien(tmp_path):
+    import shutil
+
+    shutil.copytree(R, tmp_path / "p")
+    f = tmp_path / "p" / "praesentationen" / "zertifizierung.yaml"
+    f.write_text(f.read_text(encoding="utf-8").replace("kennzeichnung: false\n", ""), encoding="utf-8")
+    folien.baue(f, tmp_path / "x.pptx")
+    assert any("künstliche Daten" in s.text_frame.text for l in Presentation(tmp_path / "x.pptx").slide_layouts for s in l.shapes if s.name == "Fusszeile")
+
+
+def test_charter_meldet_luecken(tmp_path):
+    f = tmp_path / "praesentationen" / "t.yaml"
+    f.parent.mkdir()
+    (tmp_path / "projekt.yaml").write_text((R / "projekt.yaml").read_text(encoding="utf-8"), encoding="utf-8")
+    c = {"art": "charter", "titel": "Der Bestand im System stimmt nicht", "problem": "P", "auftrag": "A", "kpi": [{"titel": "KPI 1", "frage": "F"}], "team": [["Sponsor", "Werkleitung"]]}
+    f.write_text(yaml.safe_dump({"format": "abschluss", "titel": "Titel als ganze Aussage", "folien": [c]}, allow_unicode=True), encoding="utf-8")
+    m = " ".join(folien.baue(f, tmp_path / "t.pptx")["maengel"])
+    assert "zeitplan" in m and "kpi 1: ziel" in m and "frage" not in m.split("ergänzen")[0]
 
 
 def test_histogramm_kante_liegt_auf_der_toleranz():

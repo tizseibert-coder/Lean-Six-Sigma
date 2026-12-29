@@ -1,4 +1,4 @@
-# Pilot (erfundene Übungsdaten)
+# Pilot
 
 8. bis 19. Juni 2026, 20 Artikel an zwei Maschinen. Geprüft wurde der Ablauf, nicht die Wirkung: Umbau melden, messen, freigeben, eintragen.
 
