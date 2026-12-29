@@ -252,22 +252,18 @@ class Deck:
         return s
 
     def dmaic(self, s, phase, dunkel=False):
-        """Fünf Punkte zeigen, zu welcher Phase die Folie gehört."""
-        namen = ("define", "measure", "analyze", "improve", "control")
-        if phase not in namen:
+        """Leiste über dem Titel: alle fünf Phasen, die aktuelle hervorgehoben, daneben ihre Frage."""
+        if phase not in FRAGEN:
             return
-        d = 0.27
-        for i, n in enumerate(namen):
+        b = 1.24
+        for i, n in enumerate(FRAGEN):
             an = n == phase
-            f = self.flaeche(s, RAND + i * 0.36, 0.42, d, d, "akzent" if an else ("dunkel" if dunkel else "flaeche"), MSO_SHAPE.OVAL, f"Phase {n.capitalize()}")
+            f = self.flaeche(s, RAND + i * b, 0.36, b, 0.34, "akzent" if an else ("dunkel" if dunkel else "flaeche"), MSO_SHAPE.PENTAGON if i == 0 else MSO_SHAPE.CHEVRON, f"Phase {n.capitalize()}")
             if dunkel and not an:
                 f.line.width = Pt(0.75)
                 _setze_farbe(f.line.color, "grau")
-            self._ohne_rand(f.text_frame, MSO_ANCHOR.MIDDLE)
-            f.text_frame.word_wrap = False
-            f.text_frame.paragraphs[0].alignment = PP_ALIGN.CENTER
-            self._absatz(f.text_frame.paragraphs[0], n[0].upper(), 10, "weiss" if an else ("zurueck" if dunkel else "grau"), an)
-        self.text(s, RAND + 5 * 0.36 + 0.06, 0.45, 6, 0.22, f"{phase.capitalize()}: {FRAGEN[phase]}", (12,), "zurueck" if dunkel else "grau", name="Phase")
+            self.text(s, RAND + i * b + 0.1, 0.36, b - 0.2, 0.34, n.capitalize(), (12,), "weiss" if an else ("zurueck" if dunkel else "grau"), an, mitte=True, anker=MSO_ANCHOR.MIDDLE, name=n.capitalize())
+        self.text(s, RAND + 5 * b + 0.2, 0.36, 3.4, 0.34, FRAGEN[phase], (14, 12), "zurueck" if dunkel else "tinte", True, anker=MSO_ANCHOR.MIDDLE, name="Phasenfrage")
 
     def tabelle(self, s, x, y, w, h, kopf, zeil, anteile=None, groessen=(18, 16, 14, 12), fett_spalte=0, name="Tabelle"):
         anteile = np.array(anteile or [1] * len(kopf), float)

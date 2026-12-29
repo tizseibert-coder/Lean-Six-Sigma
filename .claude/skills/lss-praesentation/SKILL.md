@@ -13,7 +13,7 @@ Folien entstehen mit `python -m lss folien`. Die Zahlen kommen aus `projekt.yaml
 |---|---|---|
 | Phase abnehmen lassen | `gate` (mit `--phase`) | 5 bis 8 Folien, endet mit einem Antrag |
 | Ergebnis vor der Leitung | `abschluss` | 8 bis 12 Folien, Ergebnis zuerst |
-| Projekt für die Zertifizierung zeigen | `zertifizierung` | ganzer DMAIC-Weg, Form beim Anbieter klären |
+| Projekt für die Zertifizierung zeigen | `zertifizierung` | ganzer DMAIC-Weg, 12 bis 14 Folien für 10 bis 15 Minuten, Einzelheiten in einer Anhangdatei. Form beim Anbieter klären |
 | Team, Werkstatt, schneller Überblick | `a3` | eine Seite A3 quer |
 
 ## Ablauf
@@ -40,10 +40,11 @@ Solange Mängel offen sind, steht «ENTWURF» auf jeder Folie. Der Abgleich zeig
 ## Regeln
 
 - **Titel = Aussage** als Satz, höchstens zwei Zeilen, ohne Punkt. Nicht «Analyse», sondern «Werkzeuge holen braucht ein Drittel der Rüstzeit».
-- **Jede Phase hat Anfang und Schluss:** Führt die Präsentation durch mehrere Phasen, beginnt jede mit einem Deckblatt (`phase`) und endet mit einer Zusammenfassung (`mitnehmen`). Beim Format `zertifizierung` ist das Pflicht, sonst meldet das Programm einen Mangel. Bei `gate` und `abschluss` genügt die Phasenanzeige oben, ausser die Person wünscht es.
+- **Redezeit bestimmt den Umfang:** höchstens eine Folie pro Minute. `dauer: 15` in der Foliendatei setzen, dann prüft das Programm Folienzahl und Länge der Sprechnotizen. Den Aufbau für 10 bis 15 Minuten gibt der [Story-Ratgeber](../../../docs/STORY-RATGEBER.md) vor.
+- **Jede Phase hat Anfang und Schluss:** Die Leiste oben zeigt die Phase, die letzte Folie der Phase trägt einen `merksatz`. Bei `zertifizierung` über 20 Minuten oder ohne `dauer` verlangt das Programm eigene Deckblätter (`phase`) und eine Zusammenfassung (`mitnehmen` oder `merksatz`).
 - **Eine Aussage je Folie,** darunter der Beleg: Diagramm, Zahl oder kurze Tabelle.
 - **Entscheid zuerst denken:** Die letzte Folie sagt, wer was bis wann freigibt und was ohne Entscheid geschieht.
-- **Werkzeuge gehören in den Anhang.** Die Leitung will Problem, Ursache, Wirkung, Geld und Risiko sehen. Nachweise mit `anhang: true` ans Ende stellen.
+- **Werkzeuge gehören in den Anhang.** Die Leitung will Problem, Ursache, Wirkung, Geld und Risiko sehen. Nachweise mit `anhang: true` ans Ende stellen, bei mehr als drei in eine eigene Datei `NAME_anhang.yaml`.
 - **Verlauf statt zwei Balken:** Eine Regelkarte über die Umstellung hinweg ist der stärkste Beleg.
 - **Gegenkennzahl zeigen:** Verlangt das Ziel «ohne mehr Ausschuss», gehört die Zahl dazu auf die Wirkungsfolie. Fehlt sie, das auf der Folie sagen.
 - **Nutzen getrennt zeigen:** erwartet oder bestätigt, zahlungswirksam oder freie Kapazität. Beträge nie zusammenzählen.
@@ -57,7 +58,7 @@ Solange Mängel offen sind, steht «ENTWURF» auf jeder Folie. Der Abgleich zeig
 - [ ] Ist nach einer Minute klar, was entschieden werden soll?
 - [ ] Keine Mängel, kein «ENTWURF» in der Fusszeile?
 - [ ] Jede Folie angesehen: nichts überdeckt, abgeschnitten oder unlesbar?
-- [ ] Rund zwei Minuten je Folie, Deckblätter wenige Sekunden, Zeit für Fragen eingerechnet?
+- [ ] Nicht mehr Folien als Minuten, Zeit für Fragen eingerechnet?
 - [ ] Versteht jemand von aussen jede Kennzahl beim ersten Lesen? Frage in Alltagssprache, Rechenbeispiel, Ziel
 - [ ] Folgt jede Folie aus der vorherigen? Zuerst das Problem, dann die Frage «Warum?», das Ergebnis erst in Control
 - [ ] Passt die Wirkung zur Ursache? Erklärt eine Ursache 70 %, darf die Verbesserung nicht ohne Begründung 90 % sein

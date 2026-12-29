@@ -9,13 +9,13 @@ Ein vollständiges Green-Belt-Projekt von Define bis Control. **Betrieb, Aussage
 | **KPI 1 Lagerbestand:** Bestand im System gegen gezählten Bestand | 6.7 % | 1.2 % | höchstens 5 % |
 | **KPI 2 Sollgewichte:** Artikel mit mehr als 5 % Abweichung | 40.7 % | 0 % | höchstens 5 % |
 
-**Präsentation:** [PDF ansehen](praesentationen/zertifizierung.pdf) oder [PowerPoint herunterladen](praesentationen/zertifizierung.pptx), 36 Folien mit Sprechnotizen
+**Präsentation:** [PDF ansehen](praesentationen/zertifizierung.pdf) oder [PowerPoint herunterladen](praesentationen/zertifizierung.pptx), 14 Folien für 10 bis 15 Minuten, mit Sprechnotizen. Einzelheiten für Rückfragen: [Anhang als PDF](praesentationen/zertifizierung_anhang.pdf) oder [PowerPoint](praesentationen/zertifizierung_anhang.pptx)
 
 ## Was in jeder Phase liegt
 
 | Phase | Inhalt | Dateien |
 |---|---|---|
-| Define | Charter v1.0, Befragung (VOC), SIPOC, Charter v2.0 mit zwei KPI | [projekt.yaml](projekt.yaml), [kpi.md](auswertungen/kpi.md), Folien 2 bis 9 |
+| Define | Charter v1.0, Befragung (VOC), SIPOC, Charter v2.0 mit zwei KPI | [projekt.yaml](projekt.yaml), [kpi.md](auswertungen/kpi.md), Folien 2 bis 5 |
 | Measure | Zwei Messsysteme, Grund für die schlechte Gage R&R, Schulung und Wirkung, Ausgangslage mit Cpk | [messsystem.md](auswertungen/messsystem.md), [sollgewichte.md](auswertungen/sollgewichte.md), [bestand.md](auswertungen/bestand.md) |
 | Analyze | Daten nach Maschine, Schicht und Werkzeug geschichtet, ein Ishikawa je KPI | [ursachen.md](auswertungen/ursachen.md), [Ishikawa Sollgewichte](ishikawa_sollgewichte.yaml), [Ishikawa Lagerbestand](ishikawa_lagerbestand.yaml) |
 | Improve | Lösung je bestätigte Ursache, Pilot, Risiken | [pilot.md](auswertungen/pilot.md), [fmea.csv](fmea.csv) |
@@ -23,7 +23,7 @@ Ein vollständiges Green-Belt-Projekt von Define bis Control. **Betrieb, Aussage
 
 ## Worauf du achten kannst
 
-- **Jede Phase** beginnt mit einem Deckblatt und endet mit einer Zusammenfassung zum Mitnehmen.
+- **Jede Phase** ist oben in der Leiste sichtbar und endet mit einem Satz zum Mitnehmen. Folie 14 zeigt die ganze Methodik auf einen Blick.
 - **Der rote Faden** folgt dem [Story-Ratgeber](../../docs/STORY-RATGEBER.md).
 - **Analyze folgt zwei Fragen.** Warum stimmt der Bestand nicht? Weil die Gewichte falsch sind. Warum sind die Gewichte falsch? Weil ein Umbau keine neue Messung auslöst. Das Ergebnis kommt erst am Schluss.
 - **Merkmale vor der Messung festlegen.** Ohne die Spalte «Werkzeug» wäre die Ursache unsichtbar geblieben.

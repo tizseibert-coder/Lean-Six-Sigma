@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 from datetime import date
 from functools import lru_cache
+from contextlib import contextmanager
 from pathlib import Path
 
 import numpy as np
@@ -16,12 +17,15 @@ from . import diagramme as dg, projekt, regelkarten
 from .daten import DatenFehler, lade as lade_tabelle, zahlen
 from .diagramme import zahl
 
-FORMATE = {"gate": (5, 8), "abschluss": (8, 12), "zertifizierung": (14, 30), "a3": (1, 1)}
+FORMATE = {"gate": (5, 8), "abschluss": (8, 12), "zertifizierung": (12, 30), "a3": (1, 1)}
 ARTEN = ("phase", "mitnehmen", "charter", "kennzahlen", "karten", "tabelle", "ursachen", "diagramm", "phasen", "nutzen", "entscheid")
 STATUS = {"bestaetigt": "bestätigt", "verworfen": "verworfen", "offen": "noch offen"}
 NUTZEN_ART = {"zahlungswirksam": "zahlungswirksam", "kapazitaet": "freie Kapazität", "vermieden": "vermiedene Kosten"}
 MONATE = ("Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember")
 OBEN, UNTEN = 2.15, 6.75
+MERK = 0.6  # Höhe der Leiste «Zum Mitnehmen» samt Abstand
+KURZ = 20  # bis zu dieser Dauer in Minuten ersetzen Phasenleiste und Merksatz die Deckblätter
+WOERTER = 120  # Sprechtempo je Minute, ruhig vorgetragen
 
 
 # --- Zahlen und Platzhalter --------------------------------------------------------------
@@ -267,6 +271,8 @@ def _zeichne(deck, s, sp, ordner, x, y, w, h, tmp: Path):
         fig = dg.histogramm(v, "", "", sp.get("usg"), sp.get("osg"), einheit=sp.get("einheit", ""))
         m, n = {"alle": float(v.mean())}, len(v)
         werte = [float(v.mean()), float(v.std()), float(n)]
+        if w < 7:  # halbe Folie: kleinere Zeichenfläche, damit die Schrift lesbar bleibt
+            fig.set_size_inches(w, h)
     elif art == "streudiagramm":
         a, b = zahlen(df, sp.get("x")), zahlen(df, sp.get("y"))
         fig, m, n = dg.streudiagramm(a, b, "", "", sp["x"], sp["y"]), {}, len(a)
@@ -389,16 +395,21 @@ def _baue(sp, d, ordner, entwurf) -> dict:
                     maengel.append(f"{deck.ort}: Titel «{titel}» ist ein Thema, keine Aussage")
                 s = deck.folie("entscheid" if f["art"] == "entscheid" else "inhalt", titel, f.get("notiz"))
                 deck.dmaic(s, f.get("phase") or sp.get("phase"), f["art"] == "entscheid")
-                globals()[f"_f_{f['art']}"](kontext, s, f)
+                with _platz(deck, titel, bool(f.get("merksatz")) and f["art"] != "mitnehmen"):
+                    globals()[f"_f_{f['art']}"](kontext, s, f)
+                    if f.get("merksatz") and f["art"] != "mitnehmen":
+                        _merksatz(deck, s, f["merksatz"])
                 alle.append((deck.ort, list(_alle_texte(f)), True))
                 if not f.get("notiz") and not f.get("anhang"):
                     ohne_notiz.append(str(i))
             haupt = [f for f in folien if not f.get("anhang")]
             if sp["format"] == "zertifizierung":
-                maengel += _rahmen_je_phase(haupt)
+                maengel += _rahmen_je_phase(haupt, sp.get("dauer"))
             lo, hi = FORMATE[sp["format"]]
             n = sum(f["art"] not in {"phase", "mitnehmen"} for f in haupt) + 1  # Deckblätter und Zusammenfassungen brauchen kaum Zeit
-            if not lo <= n <= hi:
+            if sp.get("dauer") and haupt:
+                hinweise += _passt_zur_dauer(n, sprechzeit([kopf["notiz"], *(f.get("notiz") for f in haupt)]), sp["dauer"])
+            if haupt and not lo <= n <= hi:
                 hinweise.append(f"{n} Folien ohne Anhang, Deckblätter und Zusammenfassungen; üblich sind für dieses Format {lo} bis {hi}.")
             if sp["format"] == "gate" and (not haupt or haupt[-1].get("art") != "entscheid"):
                 maengel.append("Ein Gate-Review endet mit einer Folie der Art «entscheid»")
@@ -424,15 +435,56 @@ def _baue(sp, d, ordner, entwurf) -> dict:
     return {"deck": deck, "folien": len(folien) + (sp["format"] != "a3"), "maengel": list(dict.fromkeys(maengel)), "warnungen": hinweise}
 
 
-def _rahmen_je_phase(folien) -> list[str]:
-    """Jede Phase beginnt mit dem Deckblatt und endet mit der Zusammenfassung; danach darf nur ein Entscheid stehen."""
+def sprechzeit(notizen) -> float:
+    """Minuten, um die Sprechnotizen ruhig vorzutragen, mit fünf Sekunden je Folienwechsel."""
+    return sum(len(str(n or "").split()) for n in notizen) / WOERTER + len(notizen) * 5 / 60
+
+
+def _passt_zur_dauer(n, minuten, dauer) -> list[str]:
+    m = []
+    if n > dauer:
+        m.append(f"{n} Folien für {zahl(dauer)} Minuten sind zu viele, rund eine Folie pro Minute rechnen. Zusammenlegen oder in den Anhang.")
+    if minuten > dauer:
+        m.append(f"Die Sprechnotizen dauern rund {minuten:.0f} Minuten, vorgesehen sind {zahl(dauer)}.")
+    return m
+
+
+@contextmanager
+def _platz(deck, titel, merksatz):
+    """Schafft Platz für den Merksatz: Bei einzeiligem Titel rückt der Inhalt nach oben, sonst wird er niedriger."""
+    from .pptx_bau import BREITE, RAND, zeilen
+
+    global OBEN, UNTEN
+    alt = OBEN, UNTEN
+    if merksatz:
+        OBEN, UNTEN = OBEN - (MERK if zeilen(titel, BREITE - 2 * RAND, 26, True) == 1 else 0), UNTEN - MERK
+    try:
+        yield
+    finally:
+        OBEN, UNTEN = alt
+
+
+def _merksatz(deck, s, text):
+    """Schluss einer Phase in der Kurzfassung: eine Leiste unter dem Inhalt."""
+    from pptx.enum.text import MSO_ANCHOR
+    from .pptx_bau import BREITE, RAND
+
+    y = UNTEN + 0.12
+    deck.flaeche(s, RAND, y, BREITE - 2 * RAND, MERK - 0.1, "dunkel", name="Leiste Zum Mitnehmen")
+    deck.text(s, RAND + 0.2, y, 1.7, MERK - 0.1, "Zum Mitnehmen", (14,), "zurueck", True, anker=MSO_ANCHOR.MIDDLE, name="Titel Zum Mitnehmen")
+    deck.text(s, RAND + 1.95, y, BREITE - 2 * RAND - 2.15, MERK - 0.1, text, (18, 16, 15), "weiss", True, anker=MSO_ANCHOR.MIDDLE, name="Zum Mitnehmen")
+
+
+def _rahmen_je_phase(folien, dauer=None) -> list[str]:
+    """Jede Phase endet mit etwas zum Mitnehmen: eigene Folie oder Merksatz. Lange Präsentationen brauchen dazu ein Deckblatt."""
     m = []
     for p in projekt.PHASEN:
         arten = [f["art"] for f in folien if f.get("phase") == p and f["art"] != "entscheid"]
-        if arten and arten[0] != "phase":
+        if arten and arten[0] != "phase" and not (dauer and dauer <= KURZ):
             m.append(f"Phase {p.capitalize()}: Deckblatt fehlt am Anfang (art: phase)")
-        if arten and arten[-1] != "mitnehmen":
-            m.append(f"Phase {p.capitalize()}: Zusammenfassung fehlt am Schluss (art: mitnehmen)")
+        letzte = [f for f in folien if f.get("phase") == p and f["art"] != "entscheid"]
+        if letzte and letzte[-1]["art"] != "mitnehmen" and not letzte[-1].get("merksatz"):
+            m.append(f"Phase {p.capitalize()}: Zusammenfassung fehlt am Schluss (art: mitnehmen, in der Kurzfassung 'merksatz' auf der letzten Folie)")
     return m
 
 
@@ -518,12 +570,30 @@ def _diagramm(k, s, sp, x, y, w, h):
 def _f_diagramm(k, s, f):
     from .pptx_bau import BREITE, RAND
 
+    if f.get("diagramme"):
+        return _zwei_diagramme(k, s, f["diagramme"])
     p = f.get("punkte") or []
     w = 8.35 if p else BREITE - 2 * RAND
     sp = f.get("diagramm") or {}
     _diagramm(k, s, sp, RAND, OBEN - 0.05, w, UNTEN - OBEN + 0.05)
     if p:
         k["deck"].text(s, RAND + w + 0.45, OBEN + 0.15, BREITE - 2 * RAND - w - 0.45, UNTEN - OBEN - 0.5, p, (18, 16, 14), abstand=12, name="Deutung")
+
+
+def _zwei_diagramme(k, s, liste):
+    """Zwei Diagramme nebeneinander, je mit eigener Aussage darüber."""
+    from .pptx_bau import BREITE, RAND
+
+    deck = k["deck"]
+    if len(liste) != 2:
+        raise DatenFehler(f"{deck.ort}: 'diagramme' braucht genau zwei Einträge.")
+    b = (BREITE - 2 * RAND - 0.5) / 2
+    for i, sp in enumerate(liste):
+        x = RAND + i * (b + 0.5)
+        deck.text(s, x, OBEN, b, 0.65, sp.get("titel") or "OFFEN: Aussage", (18, 16), "tinte", True, name=f"Aussage {i + 1}")
+        if not sp.get("titel"):
+            k["maengel"].append(f"{deck.ort}: OFFEN: 'titel' je Diagramm ergänzen")
+        _diagramm(k, s, {**sp, "alt": sp.get("alt") or sp.get("titel")}, x, OBEN + 0.72, b, UNTEN - OBEN - 0.72)
 
 
 def _f_charter(k, s, f):

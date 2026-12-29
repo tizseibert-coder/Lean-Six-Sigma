@@ -66,9 +66,11 @@ def test_messsystem(datei, wert):
     assert round(r["prozent_streuung"]["gage_rr"], 1) == wert and f"{wert} %" in text("messsystem.md")
 
 
-def test_folien_ohne_maengel(tmp_path):
-    r = folien.baue(R / "praesentationen" / "zertifizierung.yaml", tmp_path / "x.pptx")
-    assert r["maengel"] == [] and r["folien"] == 36
+@pytest.mark.parametrize("name,n", [("zertifizierung", 14), ("zertifizierung_anhang", 10)])
+def test_folien_ohne_maengel(name, n, tmp_path):
+    r = folien.baue(R / "praesentationen" / f"{name}.yaml", tmp_path / "x.pptx")
+    assert r["maengel"] == [] and r["folien"] == n
+    assert not any("Minuten" in h or "ohne Anhang" in h for h in r["warnungen"])
     p = Presentation(tmp_path / "x.pptx")
     assert all(s.has_notes_slide and s.notes_slide.notes_text_frame.text for s in p.slides)
     assert any("ausgeschaltet" in h for h in r["warnungen"])
@@ -92,7 +94,7 @@ def test_messsystem_erklaert_das_schlechte_ergebnis():
 def test_geschichte_in_define():
     f = yaml.safe_load((R / "praesentationen" / "zertifizierung.yaml").read_text(encoding="utf-8"))["folien"]
     titel = [x.get("titel", "") for x in f]
-    lage = [next(i for i, t in enumerate(titel) if s in t) for s in ("Charter v1.0", "(VOC)", "SIPOC", "Charter v2.0", "Messsystem geprüft", "Gage R&R 8.7", "KPI 2 vorher", "Antwort 1", "KPI 2 nachher", "KPI 1 nachher")]
+    lage = [next(i for i, t in enumerate(titel) if s in t) for s in ("Charter v1.0", "(VOC)", "SIPOC", "Charter v2.0", "Gage R&R 8.7", "Ausgangslage", "KPI 1:", "KPI 2:", "Stratifizierung", "Lösung", "Wirkung", "Kontrollen", "Auf einen Blick")]
     assert lage == sorted(lage)
     v1 = {k: v for k, v in f[lage[0]].items() if k != "notiz"}
     assert "gewicht" not in str(v1).lower() and "Vermutung" not in str(v1)  # Ursache und KPI 2 kommen erst mit der Befragung
@@ -157,11 +159,11 @@ def test_ishikawa_auf_folie_verkleinert_statt_abzubrechen():
     assert any("Korrektur" in t.get_text() for t in fig.axes[0].texts)
 
 
-def _mit_folien(tmp_path, folien_, fmt="zertifizierung"):
+def _mit_folien(tmp_path, folien_, fmt="zertifizierung", **k):
     f = tmp_path / "praesentationen" / "t.yaml"
     f.parent.mkdir(exist_ok=True)
     (tmp_path / "projekt.yaml").write_text((R / "projekt.yaml").read_text(encoding="utf-8"), encoding="utf-8")
-    f.write_text(yaml.safe_dump({"format": fmt, "titel": "Titel als ganze Aussage", "folien": folien_}, allow_unicode=True), encoding="utf-8")
+    f.write_text(yaml.safe_dump({"format": fmt, "titel": "Titel als ganze Aussage", "folien": folien_, **k}, allow_unicode=True), encoding="utf-8")
     return folien.baue(f, tmp_path / "t.pptx")
 
 
@@ -175,6 +177,29 @@ def test_jede_phase_hat_deckblatt_und_zusammenfassung(tmp_path):
     assert s[1].shapes.title.text_frame.text == "Measure" and s[1].placeholders[1].text_frame.text == "Wie gross ist das Problem?"
     assert any("Weiter mit Analyze" in x.text_frame.text for x in s[3].shapes if x.has_text_frame)
     assert not any("Deckblatt" in m for m in _mit_folien(tmp_path, [inhalt], "abschluss")["maengel"])
+    assert _mit_folien(tmp_path, [{**inhalt, "merksatz": "Zuerst das Messen prüfen"}], dauer=15)["maengel"] == []  # kurz: Leiste und Merksatz genügen
+    assert any("Zusammenfassung fehlt" in m for m in _mit_folien(tmp_path, [inhalt], dauer=15)["maengel"])
+    assert any("Deckblatt fehlt" in m for m in _mit_folien(tmp_path, [{**inhalt, "merksatz": "Zuerst das Messen prüfen"}], dauer=45)["maengel"])
     assert any("merksatz" in m for m in _mit_folien(tmp_path, [{"art": "phase", "phase": "measure"}, inhalt, {**schluss, "merksatz": None}])["maengel"])
     with pytest.raises(DatenFehler, match="phase"):
         _mit_folien(tmp_path, [{"art": "phase", "phase": "messen"}])
+
+
+def test_dauer_prueft_folienzahl_und_sprechzeit(tmp_path):
+    f = {"art": "karten", "phase": "measure", "titel": "Das Messsystem ist gut genug", "karten": [{"titel": "A", "text": "a"}, {"titel": "B", "text": "b"}], "merksatz": "Zuerst das Messen prüfen"}
+    assert round(folien.sprechzeit(["wort " * 120, None]), 2) == 1.17
+    w = _mit_folien(tmp_path, [{**f, "notiz": "wort " * 120}] * 5, dauer=5)["warnungen"]
+    assert any("6 Folien für 5 Minuten" in x for x in w) and any("Sprechnotizen dauern" in x for x in w)
+
+
+def test_merksatz_und_zwei_diagramme(tmp_path):
+    (tmp_path / "s.csv").write_text((R / "sollgewichte.csv").read_text(encoding="utf-8"), encoding="utf-8")
+    h = {"titel": "Aussage", "art": "histogramm", "datei": "s.csv", "wert": "Abweichung_pct", "quelle": "Q"}
+    f = {"art": "diagramm", "phase": "measure", "titel": "Beide Bilder zeigen dasselbe Problem", "diagramme": [h, h], "merksatz": "Der Fehler ist gross"}
+    vorher = folien.OBEN, folien.UNTEN
+    assert _mit_folien(tmp_path, [f], dauer=15)["maengel"] == [] and (folien.OBEN, folien.UNTEN) == vorher
+    s = Presentation(tmp_path / "t.pptx").slides[1]
+    assert len([x for x in s.shapes if x.shape_type == 13]) == 2 and any(x.name == "Zum Mitnehmen" for x in s.shapes)
+    with pytest.raises(DatenFehler, match="genau zwei"):
+        _mit_folien(tmp_path, [{**f, "diagramme": [h]}], dauer=15)
+    assert (folien.OBEN, folien.UNTEN) == vorher

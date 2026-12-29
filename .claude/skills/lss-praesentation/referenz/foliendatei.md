@@ -5,6 +5,7 @@ Die Datei liegt unter `projekte/NAME/praesentationen/`. Pfade gelten ab dem Proj
 ```yaml
 format: gate            # gate, abschluss, zertifizierung oder a3
 phase: measure          # nur bei gate
+dauer: 15               # Redezeit in Minuten, freiwillig: prüft Folienzahl und Sprechnotizen
 titel: "Aussage des Vortrags"
 untertitel: "Lenkungsausschuss, 14. März 2027"
 design: {dunkel: "10263A", akzent: "257DE0", schrift: Arial}   # freiwillig, Farben der Firma
@@ -13,20 +14,21 @@ quellen: [daten/notiz.md]   # weitere Textdateien für den Zahlenabgleich; auswe
 folien: [...]
 ```
 
-Jede Folie: `art`, `titel`, dazu freiwillig `phase` (Punkt oben links), `notiz` (Sprechnotiz) und `anhang: true`.
+Jede Folie: `art`, `titel`, dazu freiwillig `phase` (Leiste oben), `merksatz` (Leiste «Zum Mitnehmen» unten, ein kurzer Satz), `notiz` (Sprechnotiz) und `anhang: true`.
 
 ## Arten
 
 | Art | Felder | Wofür |
 |---|---|---|
-| `phase` | nur `phase: define` | Deckblatt am Anfang einer Phase, Name und Frage setzt das Programm |
-| `mitnehmen` | `gemacht` (2 bis 4 Punkte), `merksatz` | Schluss einer Phase: was gemacht wurde, was man sich merken soll; die nächste Frage setzt das Programm |
+| `phase` | nur `phase: define` | für lange Präsentationen: Deckblatt am Anfang einer Phase, Name und Frage setzt das Programm |
+| `mitnehmen` | `gemacht` (2 bis 4 Punkte), `merksatz` | für lange Präsentationen: Schluss einer Phase: was gemacht wurde, was man sich merken soll; die nächste Frage setzt das Programm |
 | `charter` | `version`, `problem`, `auftrag`, `kpi: [{titel, frage, beispiel, ziel}]` (1 oder 2), `neben`, `zusammenhang`, `team` und `zeitplan` als Liste von `[Begriff, Inhalt]` | Projektauftrag auf einen Blick, v1.0 vor und v2.0 nach der Kundenstimme |
 | `kennzahlen` | `werte: [{zahl, text, stark}]` (1 bis 4), `text` | Ergebnis, Ausgangslage |
 | `karten` | `karten: [{titel, text}]` (2 bis 6), `text` auch als Liste | Messsystem, Absicherung, Lehren |
 | `tabelle` | `tabelle: {kopf, zeilen, anteile}` | Auftrag, SIPOC, Betroffene, Risiken, Lösungen |
 | `ursachen` | `nur: [H1, H2]` freiwillig | Hypothesen mit Status und `befund` aus `projekt.yaml` |
 | `diagramm` | `diagramm: {...}`, `punkte: [...]` | Beleg mit Deutung; ohne `punkte` volle Breite |
+| `diagramm` | `diagramme: [{titel, ...}, {titel, ...}]` | zwei Diagramme nebeneinander, je mit eigener Aussage |
 | `phasen` | `schritte: {define: ..., control: ...}` | Weg durch DMAIC, Gate-Daten kommen aus dem Projektstand |
 | `nutzen` | `text` freiwillig | Erwarteter und bestätigter Nutzen aus `projekt.yaml` |
 | `entscheid` | `antrag`, `punkte: [{was, wer, bis}]`, `folgen` | Schluss jedes Gates |

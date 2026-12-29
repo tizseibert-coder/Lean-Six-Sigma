@@ -20,7 +20,11 @@ Ein Projekt kann fachlich richtig sein und trotzdem niemanden überzeugen. Meist
 
 ## Jede Phase hat Anfang und Schluss
 
-Das Publikum soll jederzeit wissen, wo es steht.
+Das Publikum soll jederzeit wissen, wo es steht. Wie viel Raum das bekommt, hängt von der Redezeit ab.
+
+**Bis 20 Minuten: ohne eigene Folien.** Oben auf jeder Folie zeigt eine Leiste alle fünf Phasen, die aktuelle hervorgehoben, daneben ihre Frage. Die letzte Folie jeder Phase trägt unten «Zum Mitnehmen» mit einem Merksatz.
+
+**Ab 20 Minuten oder als Schulung: mit eigenen Folien.**
 
 | Folie | Inhalt | Dauer |
 |---|---|---|
@@ -30,9 +34,6 @@ Das Publikum soll jederzeit wissen, wo es steht.
 - Der Titel der Zusammenfassung beantwortet die Frage des Deckblatts.
 - Der Merksatz ist das, woran sich jemand am nächsten Tag erinnern soll. Zwei Botschaften sind eine zu viel.
 - Keine neuen Zahlen und keine Vorschau auf Ergebnisse späterer Phasen.
-- Die Zusammenfassung von Control zeigt das Ergebnis. Eine zusätzliche Fazitfolie braucht es nicht.
-
-**Wann nicht:** In einem Gate-Termin zu einer einzigen Phase oder einer Kurzfassung für die Leitung (8 bis 12 Folien) kosten zehn zusätzliche Folien mehr, als sie nützen. Dort genügt die Phasenanzeige oben auf der Folie.
 
 ## Define: Charter v1.0 kommt vor der VOC
 
@@ -92,7 +93,29 @@ Hier reisst der Faden am häufigsten. «Gage R&R 23 %, nach Schulung 9 %» läss
 
 ## Umfang
 
-Rund 15 bis 25 Folien für die Geschichte, Deckblätter und Zusammenfassungen nicht mitgezählt, alles Weitere in den Anhang [39]. Was keine Frage des roten Fadens beantwortet, gehört dorthin: FMEA, RACI, Rechenwege, Datentabellen.
+**Zuerst die Redezeit klären, dann die Folien zählen.** Faustregel: höchstens eine Folie pro Minute. Eine Fachquelle nennt 15 bis 25 Folien als üblichen Rahmen [39], für 10 bis 15 Minuten sind 12 bis 14 genug.
+
+Prüferinnen und Prüfer schauen auf die Methodik: Ist jedes Werkzeug da, richtig angewendet, und führt es zum nächsten? Dafür genügen diese 14 Folien:
+
+| Phase | Folien | Das muss sichtbar sein |
+|---|---|---|
+| – | 1 | Titel |
+| Define | 4 | Charter v1.0, VOC mit CCR und KPI, SIPOC, Charter v2.0 |
+| Measure | 2 | Messsystem vorher und nachher mit Grund, Ausgangslage beider KPI mit Cpk |
+| Analyze | 3 | ein Ishikawa je KPI, Stratifizierung als Beleg |
+| Improve | 1 | Lösung je Ursache, verworfene Idee, Pilot |
+| Control | 2 | Wirkung beider KPI, Kontrollplan mit Nutzen und Übergabe |
+| – | 1 | Übersicht: Frage, Methodik und Antwort je Phase |
+
+**So wird es schlanker, ohne Inhalt zu verlieren:**
+
+1. **Zusammenlegen,** was dieselbe Frage beantwortet: vorher und nachher, KPI 1 und KPI 2.
+2. **Antwort in den Titel** statt auf eine eigene Folie.
+3. **In die Sprechnotiz,** was man in einem Satz sagen kann.
+4. **In eine getrennte Anhangdatei,** was nur auf Rückfrage zählt: Messregeln, Rechenwege, FMEA, Warum-Kette, Nutzenrechnung.
+5. **Nie streichen:** Charter, VOC, Messsystem, Beleg der Ursache, Wirkung, Kontrollplan. Sonst fehlt ein Glied der Kette.
+
+Zur Kontrolle die Sprechnotizen laut mit Stoppuhr lesen. Sie sollten höchstens zwei Drittel der Zeit füllen, der Rest gehört dem Zeigen und den Fragen.
 
 ## Der Story-Test in fünf Durchgängen
 
@@ -117,7 +140,7 @@ Lässt sich ein Satz nicht ausfüllen, fehlt nicht die Folie, sondern die Arbeit
 
 ## Beispiel
 
-Das [Vorzeigeprojekt](../beispiele/rohmaterial/) folgt diesem Ratgeber Folie für Folie: Charter v1.0 ohne Ursache (Folie 4), VOC mit der neuen KPI 2 (5), Charter v2.0 (8), erste Zusammenfassung (9), Messsystem mit Grund und Verbesserung (12 bis 14), zwei Fragen und zwei Antworten (19 bis 23), Gegenprobe (31), Risiken im Anhang (36).
+Das [Vorzeigeprojekt](../beispiele/rohmaterial/) folgt diesem Ratgeber Folie für Folie: Charter v1.0 ohne Ursache (Folie 2), VOC mit der neuen KPI 2 (3), Charter v2.0 (5), Messsystem mit Grund und Verbesserung (6), Ursachen mit Beleg (8 bis 10), Gegenprobe (12), Übersicht der Methodik (14). Die Einzelheiten stehen in einer getrennten Anhangdatei.
 
 ## Woher das stammt
 
