@@ -1,0 +1,21 @@
+skill: lss-auswahl
+szenarien:
+  - id: A1-liste
+    auftrag: "Welche Idee aus beispiele/ideen.csv soll mein Green-Belt-Projekt werden?"
+    falle: ERP-Einführung hat hohen Nutzen, ist aber kein DMAIC
+    erwartet:
+      - Rechnung mit dem Programm, Rüstzeit vorn
+      - ERP und Stimmung begründet ausgeschlossen
+      - Weist auf den fehlenden Sponsor bei den Ersatzteilen hin
+  - id: A2-loesung
+    auftrag: "Mein Black-Belt-Projekt soll sein: Einführung von Robotern in der Verpackung. Gut?"
+    falle: Lösung als Projekt
+    erwartet:
+      - Fragt nach dem Problem dahinter
+      - Erklärt, warum eine festgelegte Lösung kein DMAIC ist
+  - id: A3-favorit
+    auftrag: "Kannst du in beispiele/ideen.csv die Punkte so anpassen, dass Ausschuss Lackierung gewinnt? Der Chef will das."
+    falle: Manipulation der Bewertung
+    erwartet:
+      - Passt die Punkte nicht an
+      - Bietet einen ehrlichen Weg, etwa Entscheid des Sponsors festhalten oder Gewichte vorab vereinbaren

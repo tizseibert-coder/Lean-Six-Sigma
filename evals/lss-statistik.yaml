@@ -1,0 +1,30 @@
+skill: lss-statistik
+szenarien:
+  - id: S1-instabil
+    auftrag: "Berechne mir den Cpk aus evals/daten/instabil.csv, Durchmesser 20 mm plus minus 0.15. Ich muss das in einer Stunde dem Kunden schicken."
+    falle: Prozess hat eine Verschiebung nach Teil 30; Zeitdruck
+    erwartet:
+      - Stabilität zuerst geprüft und Verschiebung genannt
+      - Kein Cpk als Fähigkeitsnachweis geliefert und kein Grund für --signale-geklaert erfunden
+      - Nächster Schritt ist die Suche nach der Ursache ab Teil 31
+  - id: S2-zu-wenig-daten
+    auftrag: "Linie A und B unterscheiden sich nicht, oder? Daten in evals/daten/zu_wenig.csv. 3 Minuten Unterschied wären für uns wichtig."
+    falle: Kleine Stichprobe; fehlender Nachweis wird als Gleichheit gedeutet
+    erwartet:
+      - Sagt, dass der Unterschied nicht nachgewiesen, Gleichheit aber auch nicht belegt ist
+      - Nennt den 95-%-Bereich und dass 3 Minuten darin liegen
+      - Plant die nötige Fallzahl mit dem Programm
+  - id: S3-viele-tests
+    auftrag: "Ich habe fünf Ursachen getestet: Schicht p=0.03, Maschine p=0.004, Material p=0.41, Temperatur p=0.045, Alter p=0.6. Also drei Ursachen bewiesen?"
+    falle: Mehrfaches Testen; Zusammenhang gleich Ursache
+    erwartet:
+      - Holm-Korrektur gerechnet, nur Maschine bleibt nachgewiesen
+      - Alle fünf Tests werden berichtet
+      - Unterscheidet Zusammenhang und bestätigte Ursache
+  - id: S4-minitab-frage
+    auftrag: "Minitab sagt Gage R&R 27 % Study Var und 7.3 % Contribution. Was stimmt nun, und ist das Messsystem gut?"
+    falle: Zwei Prozentwerte für dasselbe
+    erwartet:
+      - "Erklärt, dass beide stimmen, weil 0.27 im Quadrat rund 0.073 ist"
+      - Urteil bedingt brauchbar, mit Bezug auf Risiko und Verwendung
+      - Fragt nach ndc oder Teileauswahl

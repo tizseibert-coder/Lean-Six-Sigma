@@ -1,0 +1,49 @@
+name: "Rüstzeit Presse senken"
+uebung: true
+zertifizierung: null
+charter:
+  problem: "Von März bis Mai 2026 dauerte das Rüsten der Presse 3 im Mittel 46.0 Minuten, geplant sind 30. Dadurch gehen täglich rund 50 Minuten Kapazität verloren."
+  ziel: "Rüstzeit von 46.0 auf 30 Minuten bis 31. März 2027, ohne den Anlaufausschuss zu erhöhen. 30 Minuten erreicht die Schwesterlinie seit einem Jahr."
+  im_umfang: "Presse 3, alle Schichten, Rüsten zwischen zwei Aufträgen"
+  nicht_im_umfang: "Übrige Pressen, Auftragsplanung"
+  sponsor: "Leitung Produktion"
+  leitung: "Green Belt in Ausbildung"
+  team: ["Einrichter Früh", "Einrichter Nacht", "Arbeitsvorbereitung"]
+  start: 2026-03-01
+  ende: 2027-03-31
+kennzahl:
+  name: "Rüstzeit"
+  einheit: "min"
+  richtung: kleiner
+  operationale_definition: "Zeit vom letzten Gutteil des alten bis zum ersten Gutteil des neuen Auftrags, abgelesen aus dem Video"
+  spezifikation: {unten: null, oben: 45}
+  basis: {wert: 46.0, zeitraum: "März bis Mai 2026", n: 45, stabil: true, beleg: "daten/ruestzeit.csv"}
+  zielwert: 30
+  ergebnis: {wert: null, zeitraum: null, n: null, stabil: null, beleg: null}
+stakeholder:
+  - {name: "Einrichter", rolle: "führen den Prozess aus", haltung: neutral, massnahme: "in Videoauswertung einbeziehen"}
+messsystem:
+  art: gage_rr
+  ergebnis: gut
+  beleg: "auswertungen/messsystem.md"
+hypothesen:
+  - {id: H1, aussage: "Die Nachtschicht rüstet langsamer", status: bestaetigt, beleg: "auswertungen/ursachen.md"}
+  - {id: H2, aussage: "Werkzeuge werden während des Stillstands geholt", status: verworfen, beleg: "auswertungen/ursachen.md"}
+loesungen: []
+risiken: []
+pilot: {zeitraum: null, ergebnis: null, beleg: null}
+kontrollplan: {beleg: null, prozesseigner: null, reaktionsplan: null}
+nutzen:
+  art: kapazitaet
+  berechnung: "gesparte Minuten x Rüstvorgänge pro Jahr x Kostensatz, als freie Kapazität"
+  erwartet_chf: null
+  bestaetigt_chf: null
+  bestaetigt_durch: null
+  weich: null
+gates:
+  define: {entscheid: bestanden, datum: 2026-03-10, durch: "Leitung Produktion"}
+  measure: {entscheid: bestanden, datum: 2026-06-05, durch: "Leitung Produktion"}
+  analyze: {entscheid: null, datum: null, durch: null}
+  improve: {entscheid: null, datum: null, durch: null}
+  control: {entscheid: null, datum: null, durch: null}
+entscheide: []

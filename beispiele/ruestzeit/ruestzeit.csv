@@ -1,0 +1,81 @@
+Nr;Phase;Ruestzeit_min;Schicht;Hauptgrund
+1;vorher;38.7;Früh;Werkzeug suchen
+2;vorher;43.0;Spät;Werkzeug suchen
+3;vorher;34.0;Nacht;Justieren
+4;vorher;47.9;Früh;Werkzeug suchen
+5;vorher;44.7;Spät;Werkzeug suchen
+6;vorher;40.8;Nacht;Justieren
+7;vorher;40.7;Früh;Papiere
+8;vorher;43.3;Spät;Papiere
+9;vorher;40.9;Nacht;Werkzeug suchen
+10;vorher;41.1;Früh;Reinigen
+11;vorher;45.0;Spät;Werkzeug suchen
+12;vorher;44.2;Nacht;Reinigen
+13;vorher;41.7;Früh;Werkzeug suchen
+14;vorher;41.6;Spät;Warten auf Kran
+15;vorher;42.7;Nacht;Warten auf Kran
+16;vorher;39.4;Früh;Reinigen
+17;vorher;40.3;Spät;Material fehlt
+18;vorher;44.3;Nacht;Werkzeug suchen
+19;vorher;41.5;Früh;Justieren
+20;vorher;36.2;Spät;Warten auf Kran
+21;vorher;40.0;Nacht;Werkzeug suchen
+22;vorher;44.8;Früh;Warten auf Kran
+23;vorher;41.0;Spät;Werkzeug suchen
+24;vorher;41.4;Nacht;Werkzeug suchen
+25;vorher;44.7;Früh;Justieren
+26;vorher;49.7;Spät;Justieren
+27;vorher;39.0;Nacht;Justieren
+28;vorher;47.7;Früh;Justieren
+29;vorher;36.8;Spät;Justieren
+30;vorher;42.7;Nacht;Papiere
+31;vorher;37.1;Früh;Werkzeug suchen
+32;vorher;47.7;Spät;Werkzeug suchen
+33;vorher;45.5;Nacht;Werkzeug suchen
+34;vorher;46.8;Früh;Warten auf Kran
+35;vorher;38.3;Spät;Justieren
+36;vorher;44.9;Nacht;Werkzeug suchen
+37;vorher;39.8;Früh;Warten auf Kran
+38;vorher;40.1;Spät;Warten auf Kran
+39;vorher;44.1;Nacht;Warten auf Kran
+40;vorher;45.7;Früh;Werkzeug suchen
+41;vorher;42.9;Spät;Werkzeug suchen
+42;vorher;39.4;Nacht;Papiere
+43;vorher;38.5;Früh;Reinigen
+44;vorher;48.1;Spät;Werkzeug suchen
+45;vorher;44.5;Nacht;Justieren
+46;nachher;32.9;Früh;Werkzeug suchen
+47;nachher;29.6;Spät;Werkzeug suchen
+48;nachher;33.5;Nacht;Werkzeug suchen
+49;nachher;28.2;Früh;Werkzeug suchen
+50;nachher;26.0;Spät;Werkzeug suchen
+51;nachher;23.3;Nacht;Papiere
+52;nachher;25.9;Früh;Justieren
+53;nachher;31.3;Spät;Werkzeug suchen
+54;nachher;24.9;Nacht;Justieren
+55;nachher;27.7;Früh;Justieren
+56;nachher;34.9;Spät;Justieren
+57;nachher;31.4;Nacht;Justieren
+58;nachher;34.0;Früh;Justieren
+59;nachher;26.2;Spät;Werkzeug suchen
+60;nachher;22.1;Nacht;Justieren
+61;nachher;33.2;Früh;Material fehlt
+62;nachher;25.0;Spät;Justieren
+63;nachher;29.3;Nacht;Reinigen
+64;nachher;29.6;Früh;Werkzeug suchen
+65;nachher;26.3;Spät;Werkzeug suchen
+66;nachher;33.3;Nacht;Reinigen
+67;nachher;33.3;Früh;Justieren
+68;nachher;30.5;Spät;Justieren
+69;nachher;28.9;Nacht;Werkzeug suchen
+70;nachher;29.5;Früh;Werkzeug suchen
+71;nachher;25.9;Spät;Warten auf Kran
+72;nachher;28.3;Nacht;Werkzeug suchen
+73;nachher;28.7;Früh;Justieren
+74;nachher;26.6;Spät;Warten auf Kran
+75;nachher;31.4;Nacht;Papiere
+76;nachher;25.0;Früh;Material fehlt
+77;nachher;27.7;Spät;Justieren
+78;nachher;22.7;Nacht;Werkzeug suchen
+79;nachher;30.4;Früh;Werkzeug suchen
+80;nachher;31.1;Spät;Justieren

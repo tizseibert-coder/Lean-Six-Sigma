@@ -1,0 +1,3 @@
+prozessschritt;merkmal;vorgabe;messmethode;stichprobe;haeufigkeit;regelkarte;verantwortlich;reaktion_bei_signal;ablage
+Rüsten Presse 1;Rüstzeit;höchstens 30 min im Mittel;Zeitstempel letztes und erstes Gutteil;jeder Rüstvorgang;laufend, Durchsicht jede Woche;Einzelwerte;Leitung Schicht;Wagen und Anschlag am selben Tag prüfen;Schichtbuch
+Werkzeugwagen;Wagen vollständig;alle Plätze belegt;Sichtprüfung mit Foto;jeder Wagen;vor jedem Rüstvorgang;keine;Einrichten;fehlendes Werkzeug vor dem Stopp ergänzen;Checkliste am Wagen

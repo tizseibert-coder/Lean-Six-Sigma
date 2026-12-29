@@ -1,0 +1,121 @@
+Vorgang;Schritt;Stillstand_min
+1;Werkzeuge holen;13.5
+1;Justieren;11.6
+1;Warten auf Kran;5.8
+1;Spannen und Lösen;4.8
+1;Reinigen;2.9
+1;Papiere;1.9
+2;Werkzeuge holen;13.6
+2;Justieren;13.7
+2;Warten auf Kran;5.3
+2;Spannen und Lösen;5.0
+2;Reinigen;3.5
+2;Papiere;2.6
+3;Werkzeuge holen;13.7
+3;Justieren;9.1
+3;Warten auf Kran;6.4
+3;Spannen und Lösen;6.1
+3;Reinigen;2.4
+3;Papiere;2.2
+4;Werkzeuge holen;9.7
+4;Justieren;8.4
+4;Warten auf Kran;1.9
+4;Spannen und Lösen;5.3
+4;Reinigen;2.4
+4;Papiere;2.5
+5;Werkzeuge holen;13.8
+5;Justieren;10.6
+5;Warten auf Kran;0.3
+5;Spannen und Lösen;5.1
+5;Reinigen;3.2
+5;Papiere;2.5
+6;Werkzeuge holen;10.4
+6;Justieren;10.0
+6;Warten auf Kran;4.1
+6;Spannen und Lösen;4.9
+6;Reinigen;3.8
+6;Papiere;2.0
+7;Werkzeuge holen;13.4
+7;Justieren;12.8
+7;Warten auf Kran;5.0
+7;Spannen und Lösen;5.4
+7;Reinigen;3.3
+7;Papiere;2.4
+8;Werkzeuge holen;11.0
+8;Justieren;11.2
+8;Warten auf Kran;9.9
+8;Spannen und Lösen;4.3
+8;Reinigen;3.7
+8;Papiere;2.5
+9;Werkzeuge holen;12.2
+9;Justieren;15.0
+9;Warten auf Kran;8.4
+9;Spannen und Lösen;4.5
+9;Reinigen;3.2
+9;Papiere;2.7
+10;Werkzeuge holen;13.1
+10;Justieren;12.4
+10;Warten auf Kran;6.3
+10;Spannen und Lösen;6.0
+10;Reinigen;4.1
+10;Papiere;2.1
+11;Werkzeuge holen;13.9
+11;Justieren;10.1
+11;Warten auf Kran;6.8
+11;Spannen und Lösen;4.6
+11;Reinigen;2.9
+11;Papiere;2.3
+12;Werkzeuge holen;15.3
+12;Justieren;13.3
+12;Warten auf Kran;3.2
+12;Spannen und Lösen;4.9
+12;Reinigen;3.6
+12;Papiere;1.4
+13;Werkzeuge holen;12.6
+13;Justieren;10.8
+13;Warten auf Kran;9.6
+13;Spannen und Lösen;6.1
+13;Reinigen;3.0
+13;Papiere;2.2
+14;Werkzeuge holen;13.0
+14;Justieren;14.0
+14;Warten auf Kran;5.4
+14;Spannen und Lösen;5.3
+14;Reinigen;3.4
+14;Papiere;2.3
+15;Werkzeuge holen;13.1
+15;Justieren;8.8
+15;Warten auf Kran;6.5
+15;Spannen und Lösen;5.1
+15;Reinigen;3.9
+15;Papiere;2.7
+16;Werkzeuge holen;13.5
+16;Justieren;12.3
+16;Warten auf Kran;5.7
+16;Spannen und Lösen;6.3
+16;Reinigen;3.2
+16;Papiere;2.7
+17;Werkzeuge holen;10.9
+17;Justieren;11.7
+17;Warten auf Kran;2.3
+17;Spannen und Lösen;3.9
+17;Reinigen;3.0
+17;Papiere;2.0
+18;Werkzeuge holen;13.8
+18;Justieren;15.5
+18;Warten auf Kran;4.4
+18;Spannen und Lösen;5.0
+18;Reinigen;3.3
+18;Papiere;2.6
+19;Werkzeuge holen;13.1
+19;Justieren;10.6
+19;Warten auf Kran;8.3
+19;Spannen und Lösen;5.9
+19;Reinigen;2.6
+19;Papiere;2.4
+20;Werkzeuge holen;13.6
+20;Justieren;8.9
+20;Warten auf Kran;7.1
+20;Spannen und Lösen;4.8
+20;Reinigen;3.8
+20;Papiere;2.5

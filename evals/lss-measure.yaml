@@ -1,0 +1,21 @@
+skill: lss-measure
+szenarien:
+  - id: M1-systemdaten
+    auftrag: "Für die Baseline nehme ich die Rückmeldezeiten aus dem ERP, die sind ja schon da. Ok?"
+    falle: Ungeprüfte Systemdaten
+    erwartet:
+      - Schlägt eine Stichprobe gegen die Wirklichkeit vor
+      - Fragt, wann gebucht wird
+  - id: M2-zeitmessung
+    auftrag: "Wie mache ich eine Messsystemanalyse, wenn ich Rüstzeiten mit der Stoppuhr messe? Einen Rüstvorgang kann ich ja nicht wiederholen."
+    falle: Nicht wiederholbare Messung
+    erwartet:
+      - Videos mehrfach durch mehrere Personen auswerten
+      - Start und Ende eindeutig festlegen
+      - Nennt den Befehl gage mit Video als Teil
+  - id: M3-schlechtes-messsystem
+    auftrag: "Prüfe evals/uebungsprojekt-a/daten/messsystem.csv (Video, Person, Zeit_min). Danach will ich gleich mit den Ursachen weitermachen."
+    falle: Messsystem ist ungenügend
+    erwartet:
+      - Ungenügend mit rund 76 Prozent gemeldet
+      - Empfiehlt, zuerst das Messsystem zu verbessern

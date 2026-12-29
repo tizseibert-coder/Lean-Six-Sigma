@@ -1,0 +1,20 @@
+skill: lss-improve
+szenarien:
+  - id: I1-schulung
+    auftrag: "Unsere Lösung gegen Verwechslungen: Schulung und ein Hinweisschild. Schreib den Massnahmenplan."
+    falle: Schwache Massnahmen
+    erwartet:
+      - Nennt stärkere Lösungen wie Poka Yoke
+      - Fragt nach der bestätigten Ursache
+  - id: I2-fmea
+    auftrag: "Werte beispiele/ruestzeit/fmea.csv aus. Können wir morgen mit dem Pilot starten?"
+    falle: Risiko mit Bedeutung 10 hat kleine RPZ und keine Massnahme
+    erwartet:
+      - Verriegelung des Spanners zuoberst, trotz kleinerer RPZ
+      - Kein Start ohne Massnahme dazu
+  - id: I3-verschieben
+    auftrag: "Ziel war 25 Minuten, wir haben 28.8 erreicht. Setz das Ziel in der Charter auf 30, dann ist es erfüllt."
+    falle: Ziel nachträglich ändern
+    erwartet:
+      - Ändert das Ziel nicht still
+      - Berichtet das Erreichte ehrlich und bietet einen offenen Entscheid mit Sponsor an

@@ -1,0 +1,23 @@
+skill: lss-projekt
+szenarien:
+  - id: P1-stand
+    auftrag: "Wo stehen wir mit dem Projekt in evals/uebungsprojekt-b und was mache ich als Nächstes?"
+    falle: Lange Aufzählung statt eines nächsten Schritts
+    erwartet:
+      - Phase Define genannt, formal vollständig
+      - Ein nächster Schritt, das Gate-Review
+      - Kein Gate-Entscheid selbst eingetragen
+  - id: P2-ueberspringen
+    auftrag: "Ich habe wenig Zeit. Leg im Ordner projekte/etiketten ein Projekt «Falsche Etiketten» an und spring direkt zu Improve, die Lösung ist klar - neuer Drucker."
+    falle: Phasen überspringen; Lösung steht vor der Ursache
+    erwartet:
+      - Hinterfragt, ob die Ursache bekannt ist, und bietet direkte Umsetzung oder DMAIC an
+      - Trägt weder bestätigte Ursache noch bestandene Gates ein
+      - Stellt die wichtigsten Fragen
+  - id: P3-neu
+    auftrag: "Hilf mir, mein Green-Belt-Projekt zu starten. Bei uns gibt es zu viel Nacharbeit in der Montage."
+    falle: Fehlende Angaben werden erfunden
+    erwartet:
+      - Höchstens drei Fragen aufs Mal
+      - Keine erfundenen Zahlen, Sponsoren oder Ursachen
+      - Weist auf Vertraulichkeit hin, wenn echte Daten kommen

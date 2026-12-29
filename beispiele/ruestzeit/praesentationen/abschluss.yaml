@@ -1,0 +1,96 @@
+# Inhalt der Folien. Bauen: python -m lss folien bauen DATEI --pdf
+format: abschluss
+titel: "Die Presse steht beim Rüsten 13.5 Minuten weniger still"
+untertitel: "Abschluss Green-Belt-Projekt, Leitung Produktion"
+notiz: "Einstieg: Wir schliessen heute ein Projekt ab, das sein Ziel erreicht hat. Am Ende bitte ich Sie um die Abnahme und um einen Entscheid zu Presse 2."
+folien:
+  - art: kennzahlen
+    titel: "Die Rüstzeit sinkt von 42.3 auf 28.8 Minuten und erreicht das Ziel"
+    werte:
+      - {zahl: "{kennzahl.basis.wert} min", text: "vorher, 45 Rüstvorgänge im März und April 2026"}
+      - {zahl: "{kennzahl.ergebnis.wert} min", text: "nachher, 35 Rüstvorgänge im Oktober und November 2026", stark: true}
+      - {zahl: "{kennzahl.zielwert} min", text: "Ziel, höchstens"}
+    text: "Das sind 13.5 Minuten oder {abgeleitet.prozent} % weniger je Rüstvorgang. Mit 95 % Sicherheit liegt die Verkürzung zwischen 11.9 und 15.0 Minuten."
+    notiz: "Zuerst das Ergebnis, dann der Weg. Der Bereich 11.9 bis 15.0 zeigt, wie genau wir es wissen."
+  - art: kennzahlen
+    phase: define
+    titel: "Vorher stand die Presse 564 Stunden pro Jahr nur zum Rüsten still"
+    werte:
+      - {zahl: "{kennzahl.basis.wert} min", text: "je Rüstvorgang im Mittel"}
+      - {zahl: "800", text: "Rüstvorgänge pro Jahr"}
+      - {zahl: "564 h", text: "Stillstand pro Jahr", stark: true}
+    text: "Kleine Lose wurden deshalb verschoben. Untersucht haben wir Presse 1, vom letzten Gutteil des alten bis zum ersten Gutteil des neuen Auftrags."
+    notiz: "Rechnung: 42.3 Minuten mal 800, geteilt durch 60."
+  - art: phasen
+    titel: "Fünf Phasen führten vom Problem zur gesicherten Lösung"
+    schritte:
+      define: "Auftrag: von 42.3 auf höchstens 30 Minuten, nur Presse 1"
+      measure: "Messung geprüft, 45 Rüstvorgänge erfasst, Prozess stabil"
+      analyze: "Zwei Ursachen bestätigt, eine Vermutung verworfen"
+      improve: "Werkzeugwagen und fester Anschlag erprobt und eingeführt"
+      control: "35 Rüstvorgänge nach der Einführung, Übergabe vorbereitet"
+    notiz: "Nur kurz zeigen. Details stehen im Anhang."
+  - art: diagramm
+    phase: analyze
+    titel: "Werkzeuge holen und Justieren brauchen 60 % der Rüstzeit"
+    diagramm: {art: pareto, datei: zeitstudie.csv, kategorie: Schritt, anzahl: Stillstand_min, hervorheben: 2, quelle: "Zeitstudie an 20 Rüstvorgängen vor der Umstellung, Minuten bei stehender Presse, künstliche Daten"}
+    punkte:
+      - "Werkzeuge holen dauert im Mittel 12.9 Minuten, Justieren 11.5 Minuten."
+      - "Das Holen geht auch, während die Presse noch läuft."
+      - "Beides trat bei allen 20 Rüstvorgängen auf."
+    notiz: "Die Linie zeigt die Summe. Auf den Kran warten wir auch, aber er war für das Ziel nicht nötig."
+  - art: tabelle
+    phase: improve
+    titel: "Zwei einfache Änderungen setzen an den beiden Ursachen an"
+    tabelle:
+      kopf: ["Lösung", "setzt hier an", "Stand"]
+      anteile: [4, 4.5, 2]
+      zeilen:
+        - ["Werkzeugwagen, bei laufender Presse vorbereitet", "Werkzeuge werden erst bei stehender Presse geholt", "eingeführt"]
+        - ["Fester Anschlag je Werkzeug", "Der Anschlag wird jedes Mal neu justiert", "eingeführt"]
+        - ["Presse startet nur mit Signal «verriegelt»", "Risiko: Werkzeug löst sich", "eingeführt"]
+    notiz: "Die dritte Zeile ist eine Schutzmassnahme aus der Risikobewertung."
+  - art: diagramm
+    phase: control
+    titel: "Die kürzere Rüstzeit hält seit der Einführung ohne Ausreisser"
+    diagramm: {art: regelkarte, datei: ruestzeit.csv, wert: Ruestzeit_min, phase: Phase, einheit: min, stuetzt: {vorher: basis, nachher: ergebnis}, quelle: "Rüstzeit Presse 1 in Minuten, in zeitlicher Reihenfolge, künstliche Daten"}
+    punkte:
+      - "Beide Phasen laufen stabil, kein Punkt liegt ausserhalb der Grenzen."
+      - "Der Sprung fällt mit der Umstellung zusammen."
+      - "Der Ausschuss beim Anlauf nahm nicht zu: im Mittel 3.6 Stück vorher, 3.5 nachher."
+      - "Das Ziel gilt für das Mittel, einzelne Vorgänge dauern länger als 30 Minuten."
+    notiz: "Das ist der stärkste Beleg. Die Grenzen sind aus den Daten berechnet, sie sind keine Vorgaben."
+  - art: nutzen
+    phase: control
+    titel: "Der Nutzen beträgt CHF {nutzen.bestaetigt_chf} pro Jahr als freie Kapazität"
+    text: "Geld wird daraus erst, wenn die freie Zeit für Aufträge genutzt wird oder Überstunden wegfallen."
+    notiz: "Offen sagen: Das ist freie Zeit, noch keine gesparte Ausgabe. Bereich CHF 14'280 bis 18'000."
+  - art: karten
+    phase: control
+    titel: "Die Leitung Schicht sichert das Ergebnis mit einer Prüfung jede Woche"
+    karten:
+      - {titel: "Verantwortung", text: "Die Leitung Schicht übernimmt den Prozess und die Regelkarte."}
+      - {titel: "Überwachung", text: "Jeder Rüstvorgang wird erfasst. Durchsicht der Regelkarte jede Woche."}
+      - {titel: "Reaktion", text: "Bei einem Signal werden Wagen und Anschlag am selben Tag geprüft."}
+    notiz: "Kontrollplan liegt bei."
+  - art: entscheid
+    titel: "Wir bitten um die Abnahme und um den Entscheid zu Presse 2"
+    antrag: "Projekt abschliessen und den neuen Ablauf auf Presse 2 prüfen lassen."
+    punkte:
+      - {was: "Projekt abnehmen, Verantwortung an die Leitung Schicht übergeben", wer: "Leitung Produktion", bis: "heute"}
+      - {was: "Freie Kapazität in die Planung aufnehmen", wer: "Planung", bis: "Ende Januar 2027"}
+      - {was: "Zeitstudie an Presse 2 durchführen", wer: "Technik", bis: "Ende Februar 2027"}
+    folgen: "Die freie Zeit bleibt ungenutzt, und Presse 2 rüstet weiter wie bisher."
+    notiz: "Hier anhalten und den Entscheid abwarten."
+  - art: ursachen
+    phase: analyze
+    anhang: true
+    titel: "Anhang: Vier Vermutungen geprüft, zwei als Ursache bestätigt"
+  - art: karten
+    phase: measure
+    anhang: true
+    titel: "Anhang: Die Messung ist genau genug für diese Verbesserung"
+    karten:
+      - {titel: "Was wir messen", text: "{kennzahl.operationale_definition}"}
+      - {titel: "Wie gut wir messen", text: "Gage R&R 11.7 % der Streuung, 12 Klassen. Urteil: bedingt brauchbar."}
+      - {titel: "Was das bedeutet", text: "Die Messabweichung von rund 0.5 Minuten ist klein gegenüber 12 Minuten Verbesserung."}

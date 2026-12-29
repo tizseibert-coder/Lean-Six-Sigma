@@ -1,0 +1,6 @@
+problem: "Problem in wenigen Worten"
+ursachen:  # 2 bis 8 Kategorien, höchstens 6 Ursachen je Kategorie
+  Mensch:
+    - "Ursache als kurzer Text (Status offen)"
+  Methode:
+    - {text: "Ursache mit Status", status: offen, beleg: null}  # offen, bestaetigt oder verworfen; letztere nur mit Beleg

@@ -1,0 +1,15 @@
+# Echte Projekte und Daten gehören nicht in dieses öffentliche Repo
+projekte/
+# Lernstand, Kursunterlagen und Kursprofil
+privat/
+*.xlsx
+*.xls
+*.mpx
+*.mwx
+*.mtw
+
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
