@@ -1,0 +1,59 @@
+# Übungsprojekt mit künstlichen Daten und Lücken für die Prüfszenarien.
+name: "Rüstzeit Presse senken"
+uebung: true
+zertifizierung: null
+charter:
+  problem: "Im März und April 2026 dauerte ein Rüstvorgang an der Presse im Mittel 42.3 Minuten. Bei rund 800 Rüstvorgängen pro Jahr steht die Presse dafür 564 Stunden still, und kleine Lose werden verschoben."
+  ziel: "Mittlere Rüstzeit von 42.3 auf höchstens 25 Minuten bis 30. November 2026, ohne mehr Ausschuss beim Anlauf"
+  im_umfang: "Presse 1, vom letzten Gutteil des alten bis zum ersten Gutteil des neuen Auftrags"
+  nicht_im_umfang: "Andere Pressen, neue Werkzeuge, Änderung der Losgrössen"
+  sponsor: "Leitung Produktion"
+  leitung: "Green Belt in Ausbildung"
+  team: ["Einrichten Früh", "Einrichten Spät", "Einrichten Nacht", "Technik"]
+  start: 2026-03-02
+  ende: 2026-11-30
+kennzahl:
+  name: "Rüstzeit Presse 1"
+  einheit: "min"
+  richtung: kleiner
+  operationale_definition: "Minuten vom letzten Gutteil des alten bis zum ersten freigegebenen Gutteil des neuen Auftrags, gestoppt nach Video"
+  spezifikation: {unten: null, oben: 25}
+  basis: {wert: 42.3, zeitraum: "März und April 2026", n: 45, stabil: true, beleg: auswertungen/wirkung.md}
+  zielwert: 25
+  ergebnis: {wert: 28.8, zeitraum: "Oktober und November 2026", n: 35, stabil: true, beleg: auswertungen/wirkung.md}
+stakeholder:
+  - {name: "Einrichter", rolle: "arbeiten nach dem neuen Ablauf", haltung: unterstuetzt, massnahme: "haben den Werkzeugwagen selbst entworfen"}
+  - {name: "Leitung Schicht", rolle: "führt die Schichten", haltung: unterstuetzt, massnahme: "prüft die Regelkarte jede Woche"}
+  - {name: "Planung", rolle: "legt Losgrössen fest", haltung: neutral, massnahme: "erhält die neuen Zeiten und passt den Plan an"}
+messsystem: {art: gage_rr, ergebnis: bedingt, beleg: auswertungen/messsystem.md}
+hypothesen:
+  - {id: H1, aussage: "Werkzeuge werden erst bei stehender Presse geholt", status: bestaetigt, befund: "12.9 Minuten je Rüstvorgang, 32 % der Zeit, bei allen 20 beobachtet", beleg: auswertungen/ursachen.md}
+  - {id: H2, aussage: "Der Anschlag wird jedes Mal neu justiert", status: bestaetigt, befund: "11.5 Minuten je Rüstvorgang, 28 % der Zeit, bei allen 20 beobachtet", beleg: auswertungen/ursachen.md}
+  - {id: H3, aussage: "Die Nachtschicht rüstet langsamer", status: verworfen, befund: "Höchstens 1.5 Minuten langsamer als die anderen Schichten, vereinbarte Grenze sind 3 Minuten", beleg: auswertungen/ursachen.md}
+  - {id: H4, aussage: "Der Kran ist oft besetzt", status: offen, befund: "5.6 Minuten im Mittel, stark schwankend; nicht weiter verfolgt", beleg: null}
+loesungen:
+  - {id: L1, aussage: "Werkzeugwagen, bei laufender Presse vorbereitet", ursache: H1, status: "eingeführt"}
+  - {id: L2, aussage: "Fester Anschlag je Werkzeug", ursache: H2, status: "eingeführt"}
+risiken:
+  - {risiko: "Schnellspanner nicht verriegelt, Werkzeug löst sich", massnahme: "Presse startet nur mit Signal «verriegelt»", verantwortlich: "Technik"}
+  - {risiko: "Falsches Werkzeug im Wagen", massnahme: "Farbcode und Foto am Platz", verantwortlich: "Leitung Schicht"}
+  - {risiko: "Erstes Teil ausser Mass", massnahme: "Anschlag beim Vorbereiten prüfen", verantwortlich: "Technik"}
+pilot: {zeitraum: "September 2026", ergebnis: "Ablauf an 10 Rüstvorgängen erprobt, danach eingeführt", beleg: auswertungen/wirkung.md}
+kontrollplan:
+  beleg: null
+  prozesseigner: null
+  reaktionsplan: null
+nutzen:
+  art: kapazitaet
+  berechnung: "13.5 Minuten weniger x 800 Rüstvorgänge pro Jahr x 1.50 CHF pro Minute"
+  erwartet_chf: null
+  bestaetigt_chf: null
+  bestaetigt_durch: null
+  weich: "Kleinere Lose sind möglich, und das Suchen fällt weg"
+gates:
+  define: {entscheid: bestanden, datum: 2026-03-16, durch: "Leitung Produktion"}
+  measure: {entscheid: bestanden, datum: 2026-05-11, durch: "Leitung Produktion"}
+  analyze: {entscheid: bestanden, datum: 2026-06-29, durch: "Leitung Produktion"}
+  improve: {entscheid: bestanden, datum: 2026-09-30, durch: "Leitung Produktion"}
+  control: {entscheid: null, datum: null, durch: null}
+entscheide: []

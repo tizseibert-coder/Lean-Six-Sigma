@@ -51,7 +51,7 @@ PFLICHT = {
         "charter.problem": "Problem beschreiben: was, wo, seit wann, wie viel", "charter.ziel": "Ziel messbar mit Termin", "charter.im_umfang": "Umfang abgrenzen",
         "charter.nicht_im_umfang": "Festhalten, was nicht dazugehört", "charter.sponsor": "Sponsor namentlich nennen", "charter.leitung": "Projektleitung nennen",
         "charter.ende": "Endtermin festlegen", "kennzahl.name": "Zielgrösse benennen", "kennzahl.richtung": "Richtung: kleiner, groesser oder zielwert",
-        "stakeholder": "Betroffene und ihre Haltung erfassen", "nutzen.berechnung": "Rechenweg für den Nutzen festlegen",
+        "stakeholder": "Betroffene und ihre Haltung erfassen", "nutzen.berechnung": "Rechenweg für den Nutzen festlegen", "nutzen.art": "Art des Nutzens: zahlungswirksam, kapazitaet oder vermieden",
     },
     "measure": {
         "kennzahl.operationale_definition": "Eindeutig festlegen, wie gemessen wird", "kennzahl.basis.wert": "Ausgangswert bestimmen", "kennzahl.basis.zeitraum": "Zeitraum des Ausgangswerts nennen",

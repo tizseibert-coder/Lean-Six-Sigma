@@ -16,7 +16,8 @@ Ergebnis: `kontrollplan`, `kennzahl.ergebnis` und `nutzen` in `projekt.yaml`.
 5. **Ergebnis messen, nachdem das Projektteam sich zurückgezogen hat,** mit gleicher Messdefinition wie der Ausgangswert.
 6. **Nutzen** nach dem Rechenweg aus Define: `python -m lss nutzen …` mit `--von` und `--bis` aus dem 95-%-Bereich. Bestätigung durch Finanzen oder Sponsor einholen.
 7. **Lehren** festhalten: Was würden wir anders machen, wo ist die Lösung übertragbar?
-8. Prüfen: `python -m lss projekt pruefen ORDNER --phase control`.
+8. **Abschlusspräsentation oder A3** mit Skill `lss-praesentation`.
+9. Prüfen: `python -m lss projekt pruefen ORDNER --phase control`.
 
 ## Regelkarte im Betrieb
 

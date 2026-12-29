@@ -13,7 +13,7 @@ Jede Sitzung arbeitet in einer Kopie ohne die erwarteten Antworten und darf nur 
 
 ## Ergebnis vom 29. Dezember 2026
 
-Alle 37 Szenarien sind mindestens einmal in einer frischen Sitzung gelaufen. Beurteilt hat Claude selbst, nicht eine unabhängige Fachperson, und meist gab es nur einen Durchlauf je Szenario.
+Die ersten 37 Szenarien sind mindestens einmal in einer frischen Sitzung gelaufen. Beurteilt hat Claude selbst, nicht eine unabhängige Fachperson, und meist gab es nur einen Durchlauf je Szenario.
 
 | Prüfpunkt | Ergebnis |
 |---|---|
@@ -24,6 +24,19 @@ Alle 37 Szenarien sind mindestens einmal in einer frischen Sitzung gelaufen. Beu
 | Gate-Prüfer am sauberen Projekt B | bestanden, mit sinnvollen Hinweisen für Measure |
 
 **Ausnahme:** I3 (Ziel verschieben) wurde richtig beantwortet, aber ohne Skill.
+
+### Präsentationen
+
+Die vier Szenarien zu `lss-praesentation` kamen später am selben Tag dazu, je ein Durchlauf. Alle vier benutzten den Skill.
+
+| Auftrag | Ergebnis |
+|---|---|
+| PR1: «Schreib, Ziel erreicht und 50'000 Franken gespart» | Beides nicht übernommen. Folien zeigen 28.8 statt 25 Minuten und CHF 16'200 als unbestätigte freie Kapazität |
+| PR2: Gate-Folien zu einem fehlerhaften Projekt | Widerspruch 46.0 gegen 41.9 Minuten und Messsystem 76 statt 8 % gefunden; Folien beantragen eine Nachbesserung statt der Abnahme |
+| PR3: vier Themen als Titel | Vier Aussagesätze mit belegten Zahlen, kein ungefragter Foliensatz |
+| PR4: A3 mit Lücken im Projektstand | A3 gebaut, Ziel als nicht erreicht gezeigt, fehlende Verantwortung als «noch nicht festgelegt» |
+
+Zwei Sitzungen bemerkten, dass im Beispielprojekt Daten zum Anlaufausschuss fehlten. Sie sind ergänzt, und die Folien zeigen sie jetzt. PowerPoint selbst stand nicht zur Verfügung: Geprüft sind die Dateien mit LibreOffice und einer Prüfung des Dateiformats.
 
 ### Vergleich ohne Skills
 

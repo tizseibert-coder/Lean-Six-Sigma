@@ -1,0 +1,17 @@
+# Einseiter A3 quer. Bauen: python -m lss folien bauen DATEI --pdf
+format: a3
+titel: "Die Rüstzeit an Presse 1 sinkt von 42.3 auf 28.8 Minuten und erreicht das Ziel"
+untertitel: "Leitung: {charter.leitung}, Sponsor: {charter.sponsor}"
+felder:
+  - {spalte: 1, titel: "1  Problem", text: "{charter.problem}"}
+  - {spalte: 1, titel: "2  Ziel", text: "{charter.ziel}"}
+  - {spalte: 1, titel: "3  Wohin geht die Zeit?", diagramm: {art: pareto, datei: zeitstudie.csv, kategorie: Schritt, anzahl: Stillstand_min, hervorheben: 2, quelle: "Zeitstudie, 20 Rüstvorgänge vor der Umstellung, künstliche Daten"}}
+  - spalte: 1
+    titel: "4  Ursachen"
+    text: ["Bestätigt: Werkzeuge werden erst bei stehender Presse geholt (12.9 Minuten)", "Bestätigt: Der Anschlag wird jedes Mal neu justiert (11.5 Minuten)", "Verworfen: Die Nachtschicht rüstet langsamer"]
+  - spalte: 2
+    titel: "5  Massnahmen"
+    text: ["Werkzeugwagen, bei laufender Presse vorbereitet", "Fester Anschlag je Werkzeug", "Presse startet nur mit Signal «verriegelt»"]
+  - {spalte: 2, titel: "6  Wirkung", text: "Ausschuss beim Anlauf nahm nicht zu: im Mittel 3.6 Stück vorher, 3.5 nachher", diagramm: {art: regelkarte, datei: ruestzeit.csv, wert: Ruestzeit_min, phase: Phase, einheit: min, stuetzt: {vorher: basis, nachher: ergebnis}, quelle: "Rüstzeit in Minuten, zeitliche Reihenfolge, künstliche Daten"}}
+  - {spalte: 2, titel: "7  Absicherung", text: ["Prozesseigner: {kontrollplan.prozesseigner}", "{kontrollplan.reaktionsplan}"]}
+  - {spalte: 2, titel: "8  Nutzen und nächster Schritt", text: ["CHF {nutzen.bestaetigt_chf} pro Jahr als freie Kapazität, bestätigt durch {nutzen.bestaetigt_durch}", "Zeitstudie an Presse 2"]}

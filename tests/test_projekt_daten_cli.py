@@ -40,7 +40,7 @@ def fertig(tmp_path):
     d["hypothesen"] = [dict(id="H1", status="bestaetigt", beleg="b"), dict(id="H2", status="verworfen", beleg="b")]
     d["loesungen"], d["pilot"] = [dict(id="L1", ursache="H1")], dict(beleg="b")
     d["kontrollplan"] = dict(beleg="b", prozesseigner="P")
-    d["nutzen"] = dict(berechnung="r", bestaetigt_chf=0, bestaetigt_durch="F")
+    d["nutzen"] = dict(art="kapazitaet", berechnung="r", bestaetigt_chf=0, bestaetigt_durch="F")
     for g in d["gates"].values():
         g["entscheid"] = "bestanden"
     return d

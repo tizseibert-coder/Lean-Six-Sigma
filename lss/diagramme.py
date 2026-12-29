@@ -39,7 +39,7 @@ def _rahmen(titel, untertitel, reihen=1, hoehe=4.6, verhaeltnis=None, rechts=0.8
     import textwrap
 
     t = textwrap.fill(titel, 78)
-    zeilen = t.count("\n") + 1
+    zeilen = t.count("\n") + 1 if t else 0
     fig.text(0.07, 1 - 0.2 / hoehe, t, fontsize=15, fontweight="bold", va="top", linespacing=1.2)
     y = 1 - (0.2 + 0.31 * zeilen) / hoehe
     if untertitel:
@@ -139,8 +139,8 @@ def regelkarte(ergebnis, titel: str, untertitel: str = "", xlabel="Beobachtung i
     return fig
 
 
-def pareto(kategorien, anzahl, titel: str, untertitel="", hervorheben: int | None = None, max_kategorien=8):
-    """Pareto auf einer Achse: Balken und Summenlinie beide in % des Totals."""
+def pareto_daten(kategorien, anzahl, max_kategorien=8):
+    """Geordnete Namen, Anteil und Summe in %, Total und Zahl der wichtigen Gründe (zusammen ab 75 %)."""
     n = reihe(anzahl, "Anzahl", 2)
     k = [str(x) for x in kategorien]
     if len(k) != len(n) or (n < 0).any() or n.sum() == 0:
@@ -155,10 +155,15 @@ def pareto(kategorien, anzahl, titel: str, untertitel="", hervorheben: int | Non
         paare.append(("Übrige", sum(b for _, b in rest)))  # immer zuletzt
     namen, w = [a for a, _ in paare], np.array([b for _, b in paare]) / n.sum() * 100
     kum = np.cumsum(w)
-    if hervorheben is None:  # wenige Gründe, die zusammen rund 80 % ausmachen (ab 75 %)
-        echt = len(paare) - bool(rest)
-        hervorheben = min(int(np.searchsorted(kum, 75 - 1e-9) + 1), echt)
-    fig, (ax,) = _rahmen(titel, untertitel or f"Anteil am Total, n = {zahl(n.sum())}", 1, 5.0, rechts=0.95)
+    wichtig = min(int(np.searchsorted(kum, 75 - 1e-9) + 1), len(paare) - bool(rest))
+    return namen, w, kum, float(n.sum()), wichtig
+
+
+def pareto(kategorien, anzahl, titel: str, untertitel="", hervorheben: int | None = None, max_kategorien=8):
+    """Pareto auf einer Achse: Balken und Summenlinie beide in % des Totals."""
+    namen, w, kum, total, wichtig = pareto_daten(kategorien, anzahl, max_kategorien)
+    hervorheben = wichtig if hervorheben is None else hervorheben
+    fig, (ax,) = _rahmen(titel, untertitel or f"Anteil am Total, n = {zahl(total)}", 1, 5.0, rechts=0.95)
     x = np.arange(len(w))
     ax.bar(x, w, width=0.5, color=[REIHEN[0] if i < hervorheben else ZURUECK for i in x], zorder=3)
     ax.plot(x, kum, color=TINTE2, lw=2, marker="o", ms=6, mec=FLAECHE, mew=1, zorder=4)

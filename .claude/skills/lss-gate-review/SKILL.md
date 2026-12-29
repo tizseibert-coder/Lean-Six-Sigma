@@ -15,6 +15,8 @@ description: Prüft eine Phase eines Lean-Six-Sigma-Projekts wie ein strenger Ma
 4. **Inhaltlich** nach [referenz/pruefkriterien.md](referenz/pruefkriterien.md) prüfen: diese Phase vollständig, frühere Phasen auf Widersprüche.
 5. **Urteil** nach dem Muster. Höchstens sieben Befunde, die schwersten zuerst.
 
+Folien für den Gate-Termin erstellt Skill `lss-praesentation`.
+
 ## Urteil
 
 | Urteil | Wann |

@@ -34,6 +34,7 @@ risiken: []
 pilot: {zeitraum: null, ergebnis: null, beleg: null}
 kontrollplan: {beleg: null, prozesseigner: null, reaktionsplan: null}
 nutzen:
+  art: kapazitaet
   berechnung: "gesparte Minuten x Rüstvorgänge pro Jahr x Kostensatz, als freie Kapazität"
   erwartet_chf: null
   bestaetigt_chf: null

@@ -29,6 +29,7 @@ Einstieg für alle Projekte. `projekt.yaml` ist die einzige Quelle für Zahlen u
 | Rechnen und deuten | `lss-statistik` |
 | Bild für Folie oder Bericht | `lss-diagramme` |
 | Phase abschliessen | `lss-gate-review` |
+| Folien, A3, Abschlusspräsentation | `lss-praesentation` |
 
 | Unabhängiger Blick | Agent |
 |---|---|

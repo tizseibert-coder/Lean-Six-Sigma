@@ -32,13 +32,14 @@ messsystem:
   ergebnis: null  # gut, bedingt oder ungenuegend
   beleg: null
 
-hypothesen: []  # - {id: H1, aussage: , status: offen|bestaetigt|verworfen, beleg: }
+hypothesen: []  # - {id: H1, aussage: , status: offen|bestaetigt|verworfen, befund: ein Satz mit Zahl, beleg: }
 loesungen: []  # - {id: L1, aussage: , ursache: H1, status: }
 risiken: []  # - {risiko: , massnahme: , verantwortlich: }
 pilot: {zeitraum: null, ergebnis: null, beleg: null}
 kontrollplan: {beleg: null, prozesseigner: null, reaktionsplan: null}
 
 nutzen:
+  art: null  # zahlungswirksam, kapazitaet oder vermieden
   berechnung: null  # Rechenweg, im Define festgelegt
   erwartet_chf: null
   bestaetigt_chf: null

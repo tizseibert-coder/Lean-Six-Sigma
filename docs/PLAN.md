@@ -97,7 +97,7 @@ Zuerst entsteht ein schmaler, vollständiger Weg durch ein ganzes Projekt, danac
 | **2a Projektstart** – gebaut | Skills 1, 2, 3 und 10, vier Agents | Offen: Define-Gate des echten Projekts mit dem Sponsor durchgeführt; der Prüfer findet absichtlich eingebaute Fehler im Übungsprojekt |
 | **2b Messen und Analysieren** – gebaut | Skills 4, 5 und 8 (Lean) | Offen: Übungsprojekt bis zur bestätigten Ursache. Wertstrom wird gerechnet und gezeichnet |
 | **2c Verbessern und Steuern** – gebaut | Skills 6 und 7 | Offen: ein Übungsprojekt, das von Charter bis Abschluss durchläuft |
-| **3 Präsentation** | Skill 12 mit vier Formaten | Folien haben Aussagetitel, bearbeitbare Diagramme, und alle Zahlen stimmen mit dem Projektstand überein |
+| **3 Präsentation** – gebaut | Skill 12 mit vier Formaten | Folien haben Aussagetitel, bearbeitbare Diagramme, und alle Zahlen stimmen mit dem Projektstand überein |
 | **4 Zertifizierung** | Skill 13: Green Belt zuerst (Multiple Choice und Projektabnahme), dann Black Belt mit Versuchsplanung (DoE) | Kursthemen vollständig zugeordnet; Dossierprüfung nach ESSC-D-Kategorien am Übungsprojekt |
 | **5 Master Black Belt** | Skills 14 und 15 | Portfolio aus mehreren Projekten und Coachingnachweise auswertbar |
 

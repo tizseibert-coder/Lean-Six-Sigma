@@ -205,6 +205,13 @@ def main(argv=None) -> int:
 
     for name in ("regelkarte", "faehigkeit", "vergleich"):
         s.choices[name].add_argument("--ohne-zeilen", help="Gegenprobe ohne diese Dateizeilen, z. B. 5,12 (Kopf ist Zeile 1)")
+    q = neu("folien", "PowerPoint aus dem Projektstand: entwurf, bauen oder pruefen", datei=False)
+    q.add_argument("aktion", choices=["entwurf", "bauen", "pruefen"])
+    q.add_argument("pfad", help="Projektordner (entwurf) oder Foliendatei .yaml (bauen, pruefen)")
+    q.add_argument("--format", choices=["gate", "abschluss", "zertifizierung", "a3"], default="gate")
+    q.add_argument("--phase", help="Phase für das Gate, sonst die aktuelle")
+    q.add_argument("--ziel", help="Zieldatei .pptx")
+    q.add_argument("--pdf", action="store_true", help="zusätzlich PDF, braucht LibreOffice")
     q = neu("ishikawa", "Ursache-Wirkungs-Diagramm zeichnen (Vorlage: vorlagen/ishikawa.yaml)", bild=True)
     neu("auswahl", "Projektideen vergleichen (Vorlage: vorlagen/ideen.csv)")
     q = neu("wertstrom", "Taktzeit, Durchlaufzeit und Engpass (Vorlage: vorlagen/wertstrom.yaml)", bild=True)
@@ -350,23 +357,44 @@ def _lauf(a) -> int:
         if any(not 0 <= v <= 1 for v in pw.values()):
             raise DatenFehler("p-Werte müssen zwischen 0 und 1 liegen.")
         ausgabe(hypothesen.korrigiere(pw), a.json)
+    elif b == "folien":
+        from . import folien
+
+        if a.aktion == "entwurf":
+            print("ANGELEGT:", folien.entwurf(a.pfad, a.format, a.phase))
+            return 0
+        if a.aktion == "pruefen":
+            import tempfile
+            from pathlib import Path
+
+            with tempfile.TemporaryDirectory() as t:
+                r = folien.baue(a.pfad, Path(t) / "probe.pptx")
+            r["aussage"] = f"{len(r['maengel'])} Mängel gefunden." if len(r["maengel"]) != 1 else "1 Mangel gefunden."
+            r.pop("datei")
+        else:
+            r = folien.baue(a.pfad, a.ziel)
+            if a.pdf:
+                p = folien.pdf(r["datei"])
+                r["pdf"] = str(p) if p else None
+                if p is None:
+                    r["warnungen"].append("Kein PDF: LibreOffice fehlt oder scheiterte. In PowerPoint öffnen, ansehen und dort als PDF speichern.")
+        if a.json:
+            ausgabe(r, True)
+            return 0
+        print("ERGEBNIS:", r["aussage"])
+        for m in r["maengel"]:
+            print("MANGEL:", m)
+        for w in r["warnungen"]:
+            print("HINWEIS:", w)
+        if r.get("pdf"):
+            print("PDF:", r["pdf"])
     elif b == "ishikawa":
-        import yaml
+        from .folien import lies_ishikawa
 
-        from pathlib import Path
-
-        if not Path(a.datei).exists():
-            raise DatenFehler(f"Datei nicht gefunden: {a.datei}")
-        d = yaml.safe_load(Path(a.datei).read_text(encoding="utf-8"))
-        if not isinstance(d, dict) or not d.get("problem") or not isinstance(d.get("ursachen"), dict):
-            raise DatenFehler("Datei braucht 'problem' und 'ursachen'. Vorlage: vorlagen/ishikawa.yaml")
+        d = lies_ishikawa(a.datei)
         if not a.bild:
             raise DatenFehler("--bild und --titel angeben.")
-        u = {str(k): [(str(x["text"]), x.get("status") or "offen") if isinstance(x, dict) else str(x) for x in (v or [])] for k, v in d["ursachen"].items()}
-        ohne = [x["text"] for v in d["ursachen"].values() for x in (v or []) if isinstance(x, dict) and x.get("status") in {"bestaetigt", "verworfen"} and not x.get("beleg")]
-        if ohne:
-            raise DatenFehler(f"Bestätigt oder verworfen braucht einen Beleg: {', '.join(ohne)}")
-        _bild(a, lambda g: g.ishikawa(d["problem"], u, a.titel, *([a.untertitel] if a.untertitel else [])))
+        _bild(a, lambda g: g.ishikawa(d["problem"], d["ursachen"], a.titel, *([a.untertitel] if a.untertitel else [])))
     elif b == "auswahl":
         ausgabe(auswahl.bewerte(lade(a.datei)), a.json)
     elif b == "wertstrom":
