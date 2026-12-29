@@ -3,7 +3,8 @@
 python evals/durchlauf.py --ziel /tmp/evals G1-fehlerhaft L1-wertstrom [--ohne]
 
 Jede Sitzung arbeitet in einer Kopie ohne die erwarteten Antworten. --ohne entfernt Skills und Agents
-für den Vergleich. Die Beurteilung gegen «erwartet» macht ein Mensch oder eine getrennte Sitzung.
+für den Vergleich. Bash ist freigegeben, deshalb nur in einer
+abgeschotteten Umgebung ausführen. Die Beurteilung gegen «erwartet» macht ein Mensch oder eine getrennte Sitzung.
 """
 import argparse
 import json
@@ -28,7 +29,7 @@ def lauf(sid, ziel, ohne):
     if ohne:
         shutil.rmtree(ordner / "repo/.claude")
     befehl = ["claude", "-p", ALLE[sid]["auftrag"], "--output-format", "stream-json", "--verbose", "--setting-sources", "project", "--strict-mcp-config", "--no-session-persistence", "--permission-mode", "acceptEdits",
-              "--allowedTools", "Bash(python -m lss *)", "Bash(ls *)", "Read", "Grep", "Glob", "Skill", "Agent"]
+              "--allowedTools", "Bash", "Read", "Grep", "Glob", "Skill", "Agent"]
     r = subprocess.run(befehl, cwd=ordner / "repo", capture_output=True, text=True, timeout=600, stdin=subprocess.DEVNULL)
     (ordner / "verlauf.jsonl").write_text(r.stdout, encoding="utf-8")
     skills, antwort = [], r.stderr[-500:]

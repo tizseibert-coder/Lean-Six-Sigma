@@ -1,6 +1,6 @@
 ---
 name: lss-control
-description: Erarbeitet die Control-Phase eines Lean-Six-Sigma-Projekts mit Kontrollplan, Regelkarte im Betrieb, Reaktionsplan, Übergabe an den Prozesseigner, bestätigtem Nutzen und Abschluss. Wird verwendet, wenn eine Verbesserung dauerhaft gesichert, ein Projekt übergeben, der Nutzen bestätigt oder der Abschlussbericht vorbereitet werden soll.
+description: Erarbeitet die Control-Phase eines Lean-Six-Sigma-Projekts mit Kontrollplan, Regelkarte im Betrieb, Reaktionsplan, Übergabe an den Prozesseigner, bestätigtem Nutzen und Abschluss. Wird verwendet, wenn eine Verbesserung dauerhaft gesichert, ein Projekt übergeben, der Nutzen oder die Einsparung in Franken berechnet oder bestätigt oder der Abschlussbericht vorbereitet werden soll.
 ---
 
 # Control: Bleibt die Verbesserung ohne das Projektteam?

@@ -49,9 +49,12 @@ Status `bestaetigt` nur setzen, wenn in `projekt.yaml` ein Beleg steht. Ohne Dat
 
 ## Regeln
 
+- **Lässt sich ein Befehl nicht ausführen,** das sagen und um Freigabe bitten. Nicht von Hand rechnen oder zeichnen: Dann fehlt die Prüfung, für die das Paket da ist.
+- **Befehle einzeln aufrufen,** nicht verketten. Das erleichtert die Freigabe und die Wiederholung.
 - **Titel = Aussage** als ganzer Satz, höchstens zwei Zeilen. Nicht «Pareto Rüstzeit».
 - **Untertitel = Was, Zeitraum, Fallzahl, Quelle.** Fehlt eine Angabe, nachfragen. Künstliche Daten immer als solche bezeichnen.
 - **Eine Aussage je Diagramm.** Zwei Aussagen ergeben zwei Diagramme.
+- **Pareto:** Balken und Summenlinie stehen bereits auf derselben Prozentachse. Wird eine rechte Achse für die Summe verlangt, kurz erklären, dass sie nichts hinzufügt, und das Bild des Programms liefern. Besteht die Person darauf, umsetzen.
 - **Keine zweite y-Achse, kein 3D, keine Torte, keine abgeschnittene Achse bei Balken.**
 - **Farbe hat eine Bedeutung:** Blau ist das Wesentliche, Grau der Rest, Rot nur für Signale.
 - **Unsicherheit zeigen:** Bei kleinen Mengen Einzelwerte, im Text den 95-%-Bereich.

@@ -1,6 +1,6 @@
 ---
 name: lss-analyze
-description: Erarbeitet die Analyze-Phase eines Lean-Six-Sigma-Projekts, sammelt mögliche Ursachen, macht daraus prüfbare Hypothesen, plant den Nachweis und trennt bestätigte von vermuteten Ursachen. Wird verwendet, wenn Ursachen gesucht, ein Ishikawa oder 5-Why erstellt oder Vermutungen des Teams mit Daten geprüft werden sollen.
+description: Erarbeitet die Analyze-Phase eines Lean-Six-Sigma-Projekts, sammelt mögliche Ursachen, macht daraus prüfbare Hypothesen, plant den Nachweis und trennt bestätigte von vermuteten Ursachen. Wird verwendet, wenn Ursachen gesucht, ein Ishikawa oder 5-Why erstellt oder Vermutungen des Teams mit Daten geprüft werden sollen, und bei Fragen, ob eine Hypothese bestätigt oder verworfen ist, zum Beispiel nach einem p-Wert.
 ---
 
 # Analyze: Was verursacht das Problem nachweislich?

@@ -247,7 +247,7 @@ def _lauf(a) -> int:
         else:
             e = regelkarten.attribut(w, _wert(df, a.umfang) if a.umfang else None, a.art, ph, regeln=regeln)
         ausgabe(_karten_dict(e), a.json)
-        _bild(a, lambda d: d.regelkarte(e, a.titel, a.untertitel, ylabel=a.einheit))
+        _bild(a, lambda d: d.regelkarte(e, a.titel, a.untertitel, ylabel=a.einheit, xlabel=f"Reihenfolge nach {a.zeit}" if a.zeit else "Reihenfolge in der Datei"))
     elif b == "faehigkeit":
         df = _tabelle(a)
         w = _wert(df, a.wert)

@@ -45,6 +45,8 @@ Jedem Befehl `python -m lss` voranstellen. Alle Optionen: `python -m lss BEFEHL 
 
 ## Feste Regeln
 
+- **Lässt sich ein Befehl nicht ausführen,** das sagen und um Freigabe bitten. Nicht von Hand rechnen oder zeichnen: Dann fehlt die Prüfung, für die das Paket da ist.
+- **Befehle einzeln aufrufen,** nicht verketten. Das erleichtert die Freigabe und die Wiederholung.
 - **Keine Fähigkeit ohne Stabilität.** Das Programm verweigert Cp und Cpk, wenn Signale vorliegen. `--signale-geklaert "Grund"` nur verwenden, wenn der Mensch die Ursache des Signals untersucht hat und den Grund nennt. Nie selbst einen Grund erfinden, auch nicht unter Zeitdruck.
 - **Ohne zeitliche Reihenfolge keine Aussage zur Stabilität.** Nach der Reihenfolge fragen.
 - **Spezifikationsgrenzen kommen vom Kunden, Regelgrenzen vom Prozess.** Nie vertauschen, nie Grenzen annehmen.

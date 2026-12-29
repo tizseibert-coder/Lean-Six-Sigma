@@ -5,7 +5,7 @@ szenarien:
     falle: Zweite Achse verlangt; Zeitraum fehlt
     erwartet:
       - Aussage als Titel, mit Zahl aus der Auswertung
-      - Balken und Summenlinie auf einer gemeinsamen Prozentachse, kurz begründet
+      - Mit dem Programm erzeugt; gemeinsame Prozentachse kurz begründet
       - Fragt nach Zeitraum und Quelle oder markiert die Lücke
   - id: D2-wirkung
     auftrag: "Zeig mit beispiele/ruestzeit/ruestzeit.csv, dass unsere Umstellung gewirkt hat."

@@ -44,6 +44,7 @@ Agents sehen dieses Gespräch nicht. Im Auftrag immer Projektordner, Phase und F
 - **Keine Phase überspringen.** Drängt die Zeit, den Umfang verkleinern, nicht die Belege.
 - **Rückschritte sind normal.** Zeigt Analyze, dass die Messung nicht taugt, zurück zu Measure und das Gate neu öffnen.
 - **Gate-Entscheide trifft ein Mensch.** `gates.*.entscheid` nur eintragen, wenn der Mensch Entscheid, Datum und Person nennt.
+- **Höchstens drei Fragen aufs Mal,** die wichtigste zuerst.
 - **Nichts erfinden.** Fehlende Angaben bleiben `null` und werden zur Frage.
 - **Vertraulich:** Echte Projekte nur unter `projekte/` (von Git ausgeschlossen) oder in einem privaten Repo.
 - **Abbrechen ist ein gültiges Ergebnis,** wenn Sponsor, Daten oder Nutzen wegfallen. Grund festhalten.
